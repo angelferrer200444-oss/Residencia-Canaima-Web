@@ -5,11 +5,17 @@
     xmlns="http://www.w3.org/2000/svg"
   >
     <defs>
-      <!-- Patrón de escaleras -->
-      <pattern id="patron-escaleras" width="5" height="10" patternUnits="userSpaceOnUse">
-        <line x1="0" y1="0" x2="0" y2="10" stroke="#0f172a" stroke-width="0.95" />
-      </pattern>
+        <!-- Patrón de escaleras -->
+        <pattern id="patron-escaleras" width="5" height="10" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#0f172a" stroke-width="0.95" />
+        </pattern>
+
+        <!-- Filtro para el humo -->
+        <filter id="halo-nublado" x="-35%" y="-35%" width="170%" height="170%">
+            <feGaussianBlur stdDeviation="5" />
+        </filter>
     </defs>
+
 
     <!-- ===================================================================== -->
     <!-- 0. TÍTULO DEL PLANO                                                   -->
@@ -623,17 +629,7 @@
     </defs>
 
     <g id="efectos-humo" pointer-events="none">
-
-      <!-- ================= TÍTULO ÁREAS COMUNES ================= -->
-      <g class="humo-construccion humo-titulo">
-        <ellipse class="nube-halo" cx="520" cy="30" rx="130" ry="18" fill="#cbd5e1" filter="url(#halo-nublado)" />
-        <path class="bocanada-a" d="M 405,34 C 400,27 410,20 418,24 C 424,17 436,20 438,28 C 444,31 442,41 434,44 C 428,48 416,47 411,41 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round" />
-        <path class="bocanada-b" d="M 460,24 C 455,17 465,10 473,14 C 479,8 490,11 492,19 C 498,22 496,32 489,35 C 483,39 471,38 466,32 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round" />
-        <path class="bocanada-c" d="M 510,30 C 505,23 515,16 522,20 C 528,14 538,17 540,25 C 546,28 544,38 537,41 C 531,45 519,44 514,38 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.15" stroke-linejoin="round" />
-        <path class="bocanada-b" d="M 558,22 C 553,15 563,8 571,12 C 577,6 587,9 589,17 C 594,20 592,30 586,33 C 580,37 568,36 563,30 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.15" stroke-linejoin="round" />
-        <path class="bocanada-a" d="M 608,34 C 603,27 613,20 621,24 C 627,17 638,20 640,28 C 646,31 644,41 637,44 C 631,48 619,47 614,41 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round" />
-      </g>
-
+    
       <!-- ================= PARKING OESTE ================= -->
       <g class="humo-construccion humo-parking-oeste">
         <ellipse class="nube-halo" cx="122" cy="265" rx="34" ry="24" fill="#cbd5e1" filter="url(#halo-nublado)" />
