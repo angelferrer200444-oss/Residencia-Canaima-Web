@@ -1,0 +1,268 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+svg#plano-svg {
+    width: 100%;
+    height: 100%;
+    max-width: 100vw;
+    max-height: 100vh;
+    display: block;
+    padding: 18px;
+    user-select: none;
+}
+
+/* Zonas interactivas puras con el mouse */
+.zona-interactiva {
+    cursor: pointer;
+}
+
+.zona-interactiva .zona-fill {
+    fill: #ffffff;
+    transition: fill 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease;
+}
+
+.zona-interactiva .contorno-principal {
+    transition: stroke 0.18s ease, stroke-width 0.18s ease;
+}
+
+/* Hover sutil por tipo de zona */
+.zona-edificio:hover .zona-fill {
+    fill: #eff6ff;
+}
+.zona-edificio:hover .contorno-principal {
+    stroke: #1d4ed8;
+    stroke-width: 2;
+}
+
+.zona-parque:hover .zona-fill {
+    fill: #f0fdf4;
+}
+.zona-parque:hover .contorno-principal {
+    stroke: #15803d;
+    stroke-width: 1.9;
+}
+
+.zona-cancha:hover .zona-fill {
+    fill: #fff7ed;
+}
+.zona-cancha:hover .contorno-principal {
+    stroke: #c2410c;
+    stroke-width: 2;
+}
+
+.zona-parking:hover .zona-fill {
+    fill: #f1f5f9;
+}
+.zona-parking:hover .contorno-principal {
+    stroke: #334155;
+    stroke-width: 1.9;
+}
+
+/* Estado seleccionado (clic alternable sin textos ni modales) */
+.zona-edificio.seleccionada .zona-fill {
+    fill: #dbeafe;
+}
+.zona-edificio.seleccionada .contorno-principal {
+    stroke: #1e40af;
+    stroke-width: 2.3;
+}
+
+.zona-parque.seleccionada .zona-fill {
+    fill: #dcfce7;
+}
+.zona-parque.seleccionada .contorno-principal {
+    stroke: #166534;
+    stroke-width: 2.2;
+}
+
+.zona-cancha.seleccionada .zona-fill {
+    fill: #ffedd5;
+}
+.zona-cancha.seleccionada .contorno-principal {
+    stroke: #9a3412;
+    stroke-width: 2.3;
+}
+
+.zona-parking.seleccionada .zona-fill {
+    fill: #e2e8f0;
+}
+.zona-parking.seleccionada .contorno-principal {
+    stroke: #0f172a;
+    stroke-width: 2.2;
+}
+
+/* =========================================
+    ANIMACIÓN DE CONSTRUCCIÓN DEL PLANO
+========================================= */
+
+/* Estado inicial y aparición progresiva */
+#perimetro-general,
+#zona-parking-oeste,
+#zona-edificio-1,
+#zona-edificio-3,
+#zona-parque,
+#zona-edificio-5,
+#zona-edificio-2,
+#zona-cancha,
+#zona-edificio-4,
+#zona-edificio-6,
+#zona-parking-este,
+#accesos-perimetrales {
+    opacity: 0;
+    animation: aparecerConstruccion 1.2s ease-out forwards;
+}
+
+/* Orden de construcción */
+#perimetro-general {
+    animation-delay: 0.2s;
+}
+
+#zona-parking-oeste {
+    animation-delay: 0.7s;
+}
+
+#zona-edificio-1 {
+    animation-delay: 1.1s;
+}
+
+#zona-edificio-3 {
+    animation-delay: 1.5s;
+}
+
+#zona-parque {
+    animation-delay: 1.9s;
+}
+
+#zona-edificio-5 {
+    animation-delay: 2.3s;
+}
+
+#zona-edificio-2 {
+    animation-delay: 2.7s;
+}
+
+#zona-cancha {
+    animation-delay: 3.1s;
+}
+
+#zona-edificio-4 {
+    animation-delay: 3.5s;
+}
+
+#zona-edificio-6 {
+    animation-delay: 3.9s;
+}
+
+#zona-parking-este {
+    animation-delay: 4.3s;
+}
+
+#accesos-perimetrales {
+    animation-delay: 4.7s;
+}
+
+/* Movimiento de aparición */
+@keyframes aparecerConstruccion {
+    0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.985);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+    HUMO Y POLVO DE CONSTRUCCIÓN
+========================================= */
+
+.humo-construccion {
+    opacity: 0;
+    pointer-events: none;
+    filter: url(#desenfoque-humo);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: humoAscendente 2.8s ease-out infinite;
+}
+
+.humo-1 {
+    animation-delay: 0.8s;
+}
+
+.humo-2 {
+    animation-delay: 1.8s;
+}
+
+.humo-3 {
+    animation-delay: 2.8s;
+}
+
+.humo-4 {
+    animation-delay: 3.8s;
+}
+
+.humo-5 {
+    animation-delay: 4.8s;
+}
+
+@keyframes humoAscendente {
+    0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.5);
+    }
+
+    25% {
+        opacity: 0.48;
+    }
+
+    65% {
+        opacity: 0.25;
+        transform: translateY(-12px) scale(1.15);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-30px) scale(1.5);
+    }
+}
+
+/* Respetar usuarios que prefieren movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    #perimetro-general,
+    #zona-parking-oeste,
+    #zona-edificio-1,
+    #zona-edificio-3,
+    #zona-parque,
+    #zona-edificio-5,
+    #zona-edificio-2,
+    #zona-cancha,
+    #zona-edificio-4,
+    #zona-edificio-6,
+    #zona-parking-este,
+    #accesos-perimetrales {
+        animation: none;
+        opacity: 1;
+    }
+
+    .humo-construccion {
+        animation: none;
+        display: none;
+    }
+}
