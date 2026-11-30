@@ -376,6 +376,15 @@ document.addEventListener('DOMContentLoaded', () => {
         slideSelector: '.character-card'
     });
 
+    // Carrusel de Norma de Convivencia / Enlace externo
+    iniciarCarruselDeslizante({
+        track: document.getElementById('convivenciaTrack'),
+        viewport: document.getElementById('convivenciaTrack') ? document.getElementById('convivenciaTrack').closest('.normas-viewport') : null,
+        prevBtn: document.getElementById('convivenciaPrevBtn'),
+        nextBtn: document.getElementById('convivenciaNextBtn'),
+        slideSelector: '.character-card'
+    });
+
     // -------------------------------------------------------------------------
     // 7. Animación de Entrada Pantalla Completa ("Encaje Perfecto")
     // -------------------------------------------------------------------------

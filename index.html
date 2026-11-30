@@ -247,19 +247,53 @@
                     </button>
                 </div>
 
-                <!-- Card 2: Norma de Convivencia -->
-                <article class="character-card" id="btnNormasConvivencia">
-                    <div class="char-thumb placeholder-thumb">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="9" cy="7" r="4"></circle>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <!-- Slot 2 (Carrusel): Norma de Convivencia / enlace externo -->
+                <div class="noticias-carousel-wrapper normas-carousel-wrapper">
+                    <button class="noticias-nav-btn prev-btn" id="convivenciaPrevBtn" aria-label="Documento anterior">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
                         </svg>
+                    </button>
+
+                    <div class="noticias-viewport normas-viewport">
+                        <div class="noticias-track normas-track" id="convivenciaTrack">
+                            <!-- Card 2A: Norma de Convivencia -->
+                            <article class="character-card" id="btnNormasConvivencia">
+                                <div class="char-thumb placeholder-thumb">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    </svg>
+                                </div>
+                                <div class="char-info">
+                                    <h3 class="char-name">Norma de Convivencia</h3>
+                                </div>
+                            </article>
+
+                            <!-- Card 2B: Enlace externo (pendiente) -->
+                            <a href="https://drive.google.com/drive/folders/1ptpamtNv5s1ikB00Tw6JxDgJ1-S9UEv6" class="character-card doc-link-card" id="btnConvivenciaLink">
+                                <div class="char-thumb placeholder-thumb">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14 2 14 8 20 8"></polyline>
+                                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    </svg>
+                                </div>
+                                <div class="char-info">
+                                    <h3 class="char-name">RIF Residencia</h3>
+                                </div>
+                            </a>
+                        </div>
                     </div>
-                    <div class="char-info">
-                        <h3 class="char-name">Norma de Convivencia</h3>
-                    </div>
-                </article>
+
+                    <button class="noticias-nav-btn next-btn" id="convivenciaNextBtn" aria-label="Siguiente documento">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
 
                 <!-- Card 3: Acta Constitutiva -->
                 <a href="https://drive.google.com/drive/folders/1717KtFkWloFKUajHKLgeZjQhRU7keg05" target="_blank" rel="noopener noreferrer" class="character-card doc-link-card" id="btnActaConstitutiva">
