@@ -114,6 +114,22 @@ svg#plano-svg {
     stroke-width: 2.2;
 }
 
+.zona-parking .arbol-parking {
+    transition: fill 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease;
+}
+
+.zona-parking:hover .arbol-parking {
+    fill: #f1f5f9;
+    stroke: #334155;
+    stroke-width: 1.9;
+}
+
+.zona-parking.seleccionada .arbol-parking {
+    fill: #e2e8f0;
+    stroke: #0f172a;
+    stroke-width: 2.2;
+}
+
 /* =========================================
     ANIMACIÓN DE CONSTRUCCIÓN DEL PLANO
 ========================================= */
@@ -326,4 +342,28 @@ svg#plano-svg {
         animation: none;
         display: none;
     }
+}
+
+/* Zonas interactivas puras con el mouse */
+.zona-interactiva {
+    cursor: pointer;
+    pointer-events: bounding-box;
+}
+
+.zona-interactiva * {
+    pointer-events: auto;
+}
+
+.zona-interactiva [pointer-events="none"],
+.zona-interactiva [pointer-events="none"] * {
+    pointer-events: none;
+}
+
+/* Al hacer clic (.seleccionada): se pinta el suelo/fondo, pero el árbol y los cuadritos de esa franja quedan blancos */
+#zona-parking-oeste.seleccionada path[d^="M 162,115"],
+#zona-parking-oeste.seleccionada rect[x="150"][y="72"],
+#zona-parking-oeste.seleccionada polygon[points^="154,302"],
+#zona-parking-oeste.seleccionada polygon[points^="155,349"],
+#zona-parking-oeste.seleccionada polygon[points^="156,397"] {
+    fill: #ffffff !important;
 }
