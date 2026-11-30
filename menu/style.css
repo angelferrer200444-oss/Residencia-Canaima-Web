@@ -1031,6 +1031,7 @@ body.intro-active .character-card {
     box-shadow: 0 6px 16px rgba(45, 107, 71, 0.12);
     transition: all 0.25s ease;
     cursor: pointer;
+    text-decoration: none;
 }
 
 .sticker-card:hover {

@@ -12,6 +12,22 @@
     </defs>
 
     <!-- ===================================================================== -->
+    <!-- 0. TÍTULO DEL PLANO                                                   -->
+    <!-- ===================================================================== -->
+    <g id="titulo-areas">
+      <text
+        x="520" y="38"
+        text-anchor="middle"
+        font-family="JetBrains Mono, monospace"
+        font-size="13"
+        font-weight="700"
+        letter-spacing="5"
+        fill="#0f172a"
+        pointer-events="none"
+      >ÁREAS COMUNES</text>
+    </g>
+
+    <!-- ===================================================================== -->
     <!-- 1. PERÍMETRO EXTERIOR CON TORSIÓN TRAPEZOIDAL EXACTA DEL CROQUIS      -->
     <!-- ===================================================================== -->
     <g id="perimetro-general">
@@ -598,50 +614,106 @@
     </g>
 
     <!-- =========================================
-      HUMO DE CONSTRUCCIÓN
+      HUMO MÚLTIPLE + EFECTO NUBLADO (CROQUIS)
     ========================================= -->
-
     <defs>
-        <filter id="desenfoque-humo">
-            <feGaussianBlur stdDeviation="3.5"/>
-        </filter>
+      <filter id="halo-nublado" x="-35%" y="-35%" width="170%" height="170%">
+        <feGaussianBlur stdDeviation="5" />
+      </filter>
     </defs>
 
     <g id="efectos-humo" pointer-events="none">
 
-        <!-- Humo cerca del Edificio 1 -->
-        <g class="humo-construccion humo-1">
-            <ellipse cx="285" cy="115" rx="12" ry="8" fill="#94a3b8" opacity="0.55"/>
-            <ellipse cx="295" cy="107" rx="10" ry="7" fill="#cbd5e1" opacity="0.7"/>
-            <ellipse cx="276" cy="104" rx="9" ry="7" fill="#94a3b8" opacity="0.5"/>
-        </g>
+      <!-- ================= TÍTULO ÁREAS COMUNES ================= -->
+      <g class="humo-construccion humo-titulo">
+        <ellipse class="nube-halo" cx="520" cy="30" rx="130" ry="18" fill="#cbd5e1" filter="url(#halo-nublado)" />
+        <path class="bocanada-a" d="M 405,34 C 400,27 410,20 418,24 C 424,17 436,20 438,28 C 444,31 442,41 434,44 C 428,48 416,47 411,41 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round" />
+        <path class="bocanada-b" d="M 460,24 C 455,17 465,10 473,14 C 479,8 490,11 492,19 C 498,22 496,32 489,35 C 483,39 471,38 466,32 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round" />
+        <path class="bocanada-c" d="M 510,30 C 505,23 515,16 522,20 C 528,14 538,17 540,25 C 546,28 544,38 537,41 C 531,45 519,44 514,38 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.15" stroke-linejoin="round" />
+        <path class="bocanada-b" d="M 558,22 C 553,15 563,8 571,12 C 577,6 587,9 589,17 C 594,20 592,30 586,33 C 580,37 568,36 563,30 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.15" stroke-linejoin="round" />
+        <path class="bocanada-a" d="M 608,34 C 603,27 613,20 621,24 C 627,17 638,20 640,28 C 646,31 644,41 637,44 C 631,48 619,47 614,41 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round" />
+      </g>
 
-        <!-- Humo cerca del Edificio 3 -->
-        <g class="humo-construccion humo-2">
-            <ellipse cx="482" cy="125" rx="13" ry="9" fill="#94a3b8" opacity="0.55"/>
-            <ellipse cx="493" cy="116" rx="10" ry="8" fill="#cbd5e1" opacity="0.7"/>
-            <ellipse cx="472" cy="113" rx="9" ry="7" fill="#94a3b8" opacity="0.5"/>
-        </g>
+      <!-- ================= PARKING OESTE ================= -->
+      <g class="humo-construccion humo-parking-oeste">
+        <ellipse class="nube-halo" cx="122" cy="265" rx="34" ry="24" fill="#cbd5e1" filter="url(#halo-nublado)" />
+        <path class="bocanada-a" d="M 96,262 C 91,254 101,245 109,249 C 115,243 127,246 129,255 C 136,258 134,269 126,271 C 120,277 107,276 102,269 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.25" stroke-linejoin="round" />
+        <path class="bocanada-b" d="M 118,252 C 114,245 123,237 130,241 C 135,236 145,239 147,247 C 153,250 151,259 144,261 C 139,266 128,265 123,259 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.15" stroke-linejoin="round" />
+        <path class="bocanada-c" d="M 114,276 C 110,269 119,262 126,265 C 131,260 141,263 143,270 C 148,273 146,282 140,284 C 135,289 124,288 119,282 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.15" stroke-linejoin="round" />
+      </g>
 
-        <!-- Humo cerca del parque -->
-        <g class="humo-construccion humo-3">
-            <ellipse cx="690" cy="112" rx="13" ry="8" fill="#94a3b8" opacity="0.55"/>
-            <ellipse cx="701" cy="104" rx="10" ry="7" fill="#cbd5e1" opacity="0.7"/>
-            <ellipse cx="680" cy="102" rx="9" ry="7" fill="#94a3b8" opacity="0.5"/>
-        </g>
+      <!-- ================= EDIFICIO 1 ================= -->
+      <g class="humo-construccion humo-edif-1">
+        <ellipse class="nube-halo" cx="310" cy="265" rx="58" ry="30" fill="#cbd5e1" filter="url(#halo-nublado)" />
+        <path class="bocanada-a" d="M 258,274 C 252,264 264,254 274,259 C 281,250 296,253 299,263 C 308,267 306,280 296,283 C 288,289 270,288 264,280 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.35" stroke-linejoin="round" />
+        <path class="bocanada-b" d="M 294,262 C 287,251 301,240 313,245 C 321,235 339,238 343,249 C 352,254 350,268 339,272 C 330,278 310,277 302,269 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.35" stroke-linejoin="round" />
+        <path class="bocanada-c" d="M 334,275 C 328,266 340,256 350,260 C 357,252 372,255 375,264 C 383,268 381,280 372,283 C 364,288 347,287 341,280 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.25" stroke-linejoin="round" />
+        <path class="bocanada-b" d="M 282,242 C 278,235 287,228 294,231 C 299,226 309,228 311,235 C 316,238 315,246 309,248 C 304,252 293,251 289,246 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.1" stroke-linejoin="round" />
+      </g>
 
-        <!-- Humo cerca del Edificio 2 -->
-        <g class="humo-construccion humo-4">
-            <ellipse cx="275" cy="310" rx="13" ry="9" fill="#94a3b8" opacity="0.55"/>
-            <ellipse cx="286" cy="301" rx="10" ry="8" fill="#cbd5e1" opacity="0.7"/>
-            <ellipse cx="265" cy="300" rx="9" ry="7" fill="#94a3b8" opacity="0.5"/>
-        </g>
+      <!-- ================= EDIFICIO 3 ================= -->
+      <g class="humo-construccion humo-edif-3">
+        <ellipse class="nube-halo" cx="520" cy="272" rx="54" ry="28" fill="#cbd5e1" filter="url(#halo-nublado)" />
+        <path class="bocanada-a" d="M 472,280 C 466,271 478,261 488,265 C 495,257 509,260 512,269 C 520,273 518,285 509,288 C 501,293 485,292 479,285 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.35" stroke-linejoin="round" />
+        <path class="bocanada-b" d="M 505,268 C 499,258 512,247 523,252 C 531,243 547,246 551,256 C 559,260 557,273 547,277 C 539,282 521,281 513,274 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.35" stroke-linejoin="round" />
+        <path class="bocanada-c" d="M 542,282 C 536,273 548,264 557,268 C 564,260 578,263 581,272 C 588,276 586,287 578,290 C 570,295 554,294 548,287 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.25" stroke-linejoin="round" />
+        <path class="bocanada-a" d="M 495,248 C 491,241 500,234 507,237 C 512,232 522,234 524,241 C 529,244 528,252 522,254 C 517,258 506,257 502,252 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.1" stroke-linejoin="round" />
+      </g>
 
-        <!-- Humo cerca del Edificio 6 -->
-        <g class="humo-construccion humo-5">
-            <ellipse cx="776" cy="322" rx="13" ry="9" fill="#94a3b8" opacity="0.55"/>
-            <ellipse cx="788" cy="313" rx="10" ry="8" fill="#cbd5e1" opacity="0.7"/>
-            <ellipse cx="766" cy="312" rx="9" ry="7" fill="#94a3b8" opacity="0.5"/>
-        </g>
+      <!-- ================= PARQUE ================= -->
+      <g class="humo-construccion humo-parque">
+        <ellipse class="nube-halo" cx="670" cy="228" rx="54" ry="30" fill="#cbd5e1" filter="url(#halo-nublado)" />
+        <path class="bocanada-a" d="M 624,235 C 618,225 630,215 640,219 C 647,211 661,214 664,223 C 672,227 670,239 661,242 C 653,247 637,246 631,239 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.35" stroke-linejoin="round" />
+        <path class="bocanada-b" d="M 656,216 C 650,206 663,195 674,200 C 682,191 698,194 702,204 C 710,208 708,221 698,225 C 690,230 672,229 664,222 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.35" stroke-linejoin="round" />
+        <path class="bocanada-c" d="M 664,246 C 658,237 670,228 679,232 C 686,224 700,227 703,236 C 710,240 708,251 700,254 C 692,259 676,258 670,251 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.25" stroke-linejoin="round" />
+      </g>
 
-  </g>
+      <!-- ================= EDIFICIO 5 ================= -->
+      <g class="humo-construccion humo-edif-5">
+        <ellipse class="nube-halo" cx="812" cy="280" rx="50" ry="26" fill="#cbd5e1" filter="url(#halo-nublado)" />
+        <path class="bocanada-a" d="M 768,288 C 763,279 774,270 783,274 C 790,266 803,269 806,277 C 813,281 811,292 803,295 C 796,300 781,299 775,292 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.3" stroke-linejoin="round" />
+        <path class="bocanada-b" d="M 798,276 C 792,267 804,257 815,261 C 822,253 837,256 841,265 C 848,269 846,281 837,284 C 829,289 813,288 806,281 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" stroke-linejoin="round" />
+        <path class="bocanada-c" d="M 832,290 C 827,282 838,273 847,277 C 853,270 866,272 869,280 C 875,284 873,294 866,297 C 859,301 844,300 839,294 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round" />
+      </g>
+
+      <!-- ================= EDIFICIO 2 ================= -->
+      <g class="humo-construccion humo-edif-2">
+        <ellipse class="nube-halo" cx="310" cy="428" rx="58" ry="28" fill="#cbd5e1" filter="url(#halo-nublado)" />
+        <path class="bocanada-a" d="M 258,436 C 252,426 264,416 274,421 C 281,412 296,415 299,425 C 308,429 306,442 296,445 C 288,451 270,450 264,442 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.35" stroke-linejoin="round" />
+        <path class="bocanada-b" d="M 294,422 C 287,411 301,400 313,405 C 321,395 339,398 343,409 C 352,414 350,428 339,432 C 330,438 310,437 302,429 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.35" stroke-linejoin="round" />
+        <path class="bocanada-c" d="M 334,436 C 328,427 340,417 350,421 C 357,413 372,416 375,425 C 383,429 381,441 372,444 C 364,449 347,448 341,441 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.25" stroke-linejoin="round" />
+      </g>
+
+      <!-- ================= CANCHA ================= -->
+      <g class="humo-construccion humo-cancha">
+        <ellipse class="nube-halo" cx="460" cy="420" rx="54" ry="28" fill="#cbd5e1" filter="url(#halo-nublado)" />
+        <path class="bocanada-a" d="M 412,430 C 406,420 418,410 428,414 C 435,406 449,409 452,418 C 460,422 458,434 449,437 C 441,442 425,441 419,434 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.35" stroke-linejoin="round" />
+        <path class="bocanada-b" d="M 446,412 C 440,402 453,391 464,396 C 472,387 488,390 492,400 C 500,404 498,417 488,421 C 480,426 462,425 454,418 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.35" stroke-linejoin="round" />
+        <path class="bocanada-c" d="M 482,432 C 476,423 488,414 497,418 C 504,410 518,413 521,422 C 528,426 526,437 518,440 C 510,445 494,444 488,437 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.25" stroke-linejoin="round" />
+      </g>
+
+      <!-- ================= EDIFICIO 4 ================= -->
+      <g class="humo-construccion humo-edif-4">
+        <ellipse class="nube-halo" cx="606" cy="426" rx="54" ry="28" fill="#cbd5e1" filter="url(#halo-nublado)" />
+        <path class="bocanada-a" d="M 558,434 C 552,425 564,415 574,419 C 581,411 595,414 598,423 C 606,427 604,439 595,442 C 587,447 571,446 565,439 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.35" stroke-linejoin="round" />
+        <path class="bocanada-b" d="M 592,420 C 586,410 599,399 610,404 C 618,395 634,398 638,408 C 646,412 644,425 634,429 C 626,434 608,433 600,426 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.35" stroke-linejoin="round" />
+        <path class="bocanada-c" d="M 628,435 C 622,426 634,417 643,421 C 650,413 664,416 667,425 C 674,429 672,440 664,443 C 656,448 640,447 634,440 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.25" stroke-linejoin="round" />
+      </g>
+
+      <!-- ================= EDIFICIO 6 ================= -->
+      <g class="humo-construccion humo-edif-6">
+        <ellipse class="nube-halo" cx="807" cy="426" rx="50" ry="26" fill="#cbd5e1" filter="url(#halo-nublado)" />
+        <path class="bocanada-a" d="M 764,434 C 759,425 770,416 779,420 C 786,412 799,415 802,423 C 809,427 807,438 799,441 C 792,446 777,445 771,438 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.3" stroke-linejoin="round" />
+        <path class="bocanada-b" d="M 794,420 C 788,411 800,401 811,405 C 818,397 833,400 837,409 C 844,413 842,425 833,428 C 825,433 809,432 802,425 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" stroke-linejoin="round" />
+        <path class="bocanada-c" d="M 828,435 C 823,427 834,418 843,422 C 849,415 862,417 865,425 C 871,429 869,439 862,442 C 855,446 840,445 835,439 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round" />
+      </g>
+
+      <!-- ================= PARKING ESTE ================= -->
+      <g class="humo-construccion humo-parking-este">
+        <ellipse class="nube-halo" cx="938" cy="310" rx="34" ry="26" fill="#cbd5e1" filter="url(#halo-nublado)" />
+        <path class="bocanada-a" d="M 915,295 C 910,287 920,279 928,283 C 934,277 945,280 947,288 C 953,291 951,301 944,303 C 939,308 927,307 922,301 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.25" stroke-linejoin="round" />
+        <path class="bocanada-b" d="M 922,318 C 917,310 927,302 935,306 C 941,300 952,303 954,311 C 960,314 958,324 951,326 C 946,331 934,330 929,324 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round" />
+        <path class="bocanada-c" d="M 920,340 C 916,333 925,326 932,329 C 937,324 947,326 949,333 C 954,336 952,345 946,347 C 941,351 931,350 927,345 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.15" stroke-linejoin="round" />
+      </g>
+    </g>
+  </svg>

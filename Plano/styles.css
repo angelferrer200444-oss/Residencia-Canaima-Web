@@ -16,6 +16,14 @@ body {
     justify-content: center;
 }
 
+#contenedor-plano {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 svg#plano-svg {
     width: 100%;
     height: 100%;
@@ -111,6 +119,7 @@ svg#plano-svg {
 ========================================= */
 
 /* Estado inicial y aparición progresiva */
+#titulo-areas,
 #perimetro-general,
 #zona-parking-oeste,
 #zona-edificio-1,
@@ -128,6 +137,10 @@ svg#plano-svg {
 }
 
 /* Orden de construcción */
+#titulo-areas {
+    animation-delay: 0.1s;
+}
+
 #perimetro-general {
     animation-delay: 0.2s;
 }
@@ -190,61 +203,109 @@ svg#plano-svg {
 }
 
 /* =========================================
-    HUMO Y POLVO DE CONSTRUCCIÓN
+    HUMO MÚLTIPLE + EFECTO NUBLADO (CROQUIS)
 ========================================= */
 
 .humo-construccion {
     opacity: 0;
     pointer-events: none;
-    filter: url(#desenfoque-humo);
+    animation: activarGrupoHumo 1.55s ease-out forwards;
+}
+
+.humo-titulo        { animation-delay: 0.2s;  --delay: 0.2s;  }
+.humo-parking-oeste { animation-delay: 0.75s; --delay: 0.75s; }
+.humo-edif-1        { animation-delay: 1.15s; --delay: 1.15s; }
+.humo-edif-3        { animation-delay: 1.55s; --delay: 1.55s; }
+.humo-parque        { animation-delay: 1.95s; --delay: 1.95s; }
+.humo-edif-5        { animation-delay: 2.35s; --delay: 2.35s; }
+.humo-edif-2        { animation-delay: 2.75s; --delay: 2.75s; }
+.humo-cancha        { animation-delay: 3.15s; --delay: 3.15s; }
+.humo-edif-4        { animation-delay: 3.55s; --delay: 3.55s; }
+.humo-edif-6        { animation-delay: 3.95s; --delay: 3.95s; }
+.humo-parking-este  { animation-delay: 4.35s; --delay: 4.35s; }
+
+.humo-construccion .nube-halo,
+.humo-construccion .bocanada-a,
+.humo-construccion .bocanada-b,
+.humo-construccion .bocanada-c {
     transform-box: fill-box;
     transform-origin: center;
-    animation: humoAscendente 2.8s ease-out infinite;
+    opacity: 0;
 }
 
-.humo-1 {
-    animation-delay: 0.8s;
+.humo-construccion .nube-halo {
+    animation: efectoNublado 1.55s ease-out forwards;
+    animation-delay: inherit;
 }
 
-.humo-2 {
-    animation-delay: 1.8s;
+.humo-construccion .bocanada-a {
+    animation: bocanadaCroquis 1.3s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+    animation-delay: inherit;
 }
 
-.humo-3 {
-    animation-delay: 2.8s;
+.humo-construccion .bocanada-b {
+    animation: bocanadaCroquis 1.35s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+    animation-delay: calc(var(--delay, 0s) + 0.08s);
 }
 
-.humo-4 {
-    animation-delay: 3.8s;
+.humo-construccion .bocanada-c {
+    animation: bocanadaCroquis 1.4s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+    animation-delay: calc(var(--delay, 0s) + 0.16s);
 }
 
-.humo-5 {
-    animation-delay: 4.8s;
+/* Variables de retardo por zona para escalonar las bocanadas internas */
+/* (combinadas con animation-delay arriba) */
+
+@keyframes activarGrupoHumo {
+    0%   { opacity: 0; }
+    10%  { opacity: 1; }
+    95%  { opacity: 1; }
+    100% { opacity: 0; }
 }
 
-@keyframes humoAscendente {
+@keyframes efectoNublado {
     0% {
         opacity: 0;
-        transform: translateY(12px) scale(0.5);
+        transform: scale(0.5);
     }
-
     25% {
-        opacity: 0.48;
+        opacity: 0.45;
+        transform: scale(1.05);
     }
-
-    65% {
+    70% {
         opacity: 0.25;
-        transform: translateY(-12px) scale(1.15);
+        transform: scale(1.3);
     }
-
     100% {
         opacity: 0;
-        transform: translateY(-30px) scale(1.5);
+        transform: scale(1.45);
     }
 }
 
-/* Respetar usuarios que prefieren movimiento reducido */
+@keyframes bocanadaCroquis {
+    0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.35);
+    }
+    20% {
+        opacity: 1;
+        transform: translateY(0px) scale(1.02);
+    }
+    70% {
+        opacity: 0.95;
+        transform: translateY(-7px) scale(1.12);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-14px) scale(0.8);
+    }
+}
+
+/* =========================================
+    MOVIMIENTO REDUCIDO
+========================================= */
 @media (prefers-reduced-motion: reduce) {
+    #titulo-areas,
     #perimetro-general,
     #zona-parking-oeste,
     #zona-edificio-1,
