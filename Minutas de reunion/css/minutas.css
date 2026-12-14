@@ -87,6 +87,13 @@
     white-space: pre-line;
 }
 
+.minute-text-link {
+    color: var(--accent);
+    display: inline-block;
+    font-weight: 700;
+    margin-top: 22px;
+}
+
 @media (max-width: 560px) {
     .minute-card {
         gap: 10px;
