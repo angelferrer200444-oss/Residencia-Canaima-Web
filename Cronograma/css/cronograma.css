@@ -56,6 +56,27 @@
     margin: 0;
 }
 
+.schedule-worker-button {
+    display: block;
+    margin: 14px auto 0;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid #b9d8b7;
+    border-radius: 8px;
+    background: var(--header-bg);
+    color: var(--header-ink);
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.schedule-worker-button:hover {
+    background: var(--total-bg);
+    transform: translateY(-1px);
+}
+
 [data-theme="dark"] .schedule-note {
     background: var(--total-bg);
     border-color: #3d5642;

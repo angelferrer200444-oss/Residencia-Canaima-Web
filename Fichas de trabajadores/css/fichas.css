@@ -1,0 +1,25 @@
+.worker-heading {
+    justify-content: center;
+}
+
+.worker-heading h2 {
+    margin-bottom: 0;
+}
+
+.worker-profile-table {
+    min-width: 0;
+    table-layout: fixed;
+    width: 100%;
+}
+
+.worker-profile-table th:first-child {
+    width: 32%;
+}
+
+.worker-profile-table th:nth-child(2) {
+    width: 68%;
+}
+
+.worker-profile-table tbody th {
+    color: var(--header-ink);
+}

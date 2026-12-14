@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f4f7">
+
+    <title>Ficha de Trabajador | Mantenimiento</title>
+
+    <link rel="stylesheet" href="../Consulta de mes/css/styles.css">
+    <link rel="stylesheet" href="../Consulta de mes/css/animations.css">
+    <link rel="stylesheet" href="../Consulta de mes/css/dark-mode.css">
+    <link rel="stylesheet" href="css/fichas.css">
+
+    <script src="../theme.js"></script>
+</head>
+
+<body>
+
+    <canvas id="natureCanvas" aria-hidden="true"></canvas>
+
+    <main class="page" style="position:relative;z-index:1;">
+
+        <header class="page-header">
+            <button
+                class="back-button"
+                type="button"
+                onclick="window.history.length > 1 ? history.back() : (window.location.href = '../index.html')"
+                aria-label="Volver a la página anterior"
+                title="Volver">
+                <span aria-hidden="true">←</span>
+            </button>
+
+            <div class="header-info">
+                <p class="eyebrow">RESIDENCIA CANAIMA</p>
+                <h1>Ficha de Trabajador</h1>
+            </div>
+        </header>
+
+        <section class="ledger-section" aria-labelledby="worker-name">
+            <div class="section-heading worker-heading">
+                <h2 id="worker-name">Mantenimiento</h2>
+            </div>
+
+            <div class="table-wrap">
+                <table class="ledger worker-profile-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Campo</th>
+                            <th scope="col">Información</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Nombre</th>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Foto</th>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Apellido</th>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Cédula</th>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Inicio de trabajo</th>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Vacaciones</th>
+                            <td>—</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <span>Residencia Canaima</span>
+            <span>Ficha de trabajador</span>
+        </footer>
+
+    </main>
+
+    <script src="../nature-leaves.js"></script>
+
+    <button class="theme-toggle" type="button"
+        aria-label="Cambiar modo" title="Cambiar modo"></button>
+
+</body>
+</html>
