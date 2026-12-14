@@ -264,6 +264,7 @@ body {
         border-radius: 9px;
         font-size: 23px;
         height: 36px;
+        top: -16px;
         width: 36px;
     }
 
@@ -294,6 +295,12 @@ body {
 
     .page-footer {
         margin-top: 40px;
+    }
+}
+
+@media (max-width: 330px) {
+    .back-button {
+        top: -36px;
     }
 }
 
