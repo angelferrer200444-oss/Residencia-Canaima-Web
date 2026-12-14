@@ -223,48 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // -------------------------------------------------------------------------
     // 6. Noticias Carousel System (< y > interactivos con deslizamiento)
     // -------------------------------------------------------------------------
-    const noticiasData = [
-        {
-            badge: "1",
-            title: "Bombas",
-            sub: "20 Nov",
-            fullTitle: "Mantenimiento de Bombas",
-            date: "20 de Noviembre",
-            fullText: "Se ejecutó la calibración y sustitución de filtros en el sistema hidroneumático principal. El suministro de agua opera con normalidad en todos los pisos."
-        },
-        {
-            badge: "2",
-            title: "Limpieza",
-            sub: "18 Nov",
-            fullTitle: "Jornada de Limpieza",
-            date: "18 de Noviembre",
-            fullText: "Agradecemos a todos los vecinos por su colaboración durante el saneamiento perimetral, poda de áreas verdes y desinfección de pasillos comunes."
-        },
-        {
-            badge: "3",
-            title: "Alícuotas",
-            sub: "15 Nov",
-            fullTitle: "Cierre de Alícuotas Mensuales",
-            date: "15 de Noviembre",
-            fullText: "Se recuerda a todos los propietarios reportar sus transferencias antes del 25 para mantener actualizada la solvencia administrativa del condominio."
-        },
-        {
-            badge: "4",
-            title: "Portón",
-            sub: "10 Nov",
-            fullTitle: "Mantenimiento del Portón Vehicular",
-            date: "10 de Noviembre",
-            fullText: "Se calibraron los motores del portón principal y se habilitó la programación de nuevos controles remotos en la administración."
-        },
-        {
-            badge: "5",
-            title: "Pintura",
-            sub: "05 Nov",
-            fullTitle: "Restauración de Fachada",
-            date: "05 de Noviembre",
-            fullText: "Inicio de las labores de impermeabilización y pintura en los accesos peatonales y barandas perimetrales."
-        }
-    ];
+    const noticiasData = window.CanaimaNoticias;
 
     function iniciarCarruselDeslizante({ track, viewport, prevBtn, nextBtn, slideSelector, gap = 8, autoMs = 0, wrapper = null }) {
         if (!track || !viewport) return null;

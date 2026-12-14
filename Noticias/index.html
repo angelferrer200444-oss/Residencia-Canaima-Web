@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f4f7">
+
+    <title>Noticias | Residencia Canaima</title>
+
+    <link rel="stylesheet" href="../Consulta de mes/css/styles.css">
+    <link rel="stylesheet" href="../Consulta de mes/css/animations.css">
+    <link rel="stylesheet" href="../Consulta de mes/css/dark-mode.css">
+    <link rel="stylesheet" href="css/noticias.css">
+
+    <script src="../theme.js"></script>
+</head>
+
+<body>
+
+    <canvas id="natureCanvas" aria-hidden="true"></canvas>
+
+    <main class="page" style="position:relative;z-index:1;">
+
+        <header class="page-header">
+            <button
+                class="back-button"
+                type="button"
+                onclick="window.history.length > 1 ? history.back() : (window.location.href = '../index.html')"
+                aria-label="Volver a la página anterior"
+                title="Volver">
+                <span aria-hidden="true">←</span>
+            </button>
+
+            <div class="header-info">
+                <p class="eyebrow">RESIDENCIA CANAIMA</p>
+                <h1>Noticias</h1>
+                <p class="subtitle">Últimas novedades de la residencia.</p>
+            </div>
+        </header>
+
+        <section class="ledger-section news-section" aria-label="Todas las noticias">
+            <div class="news-list" id="newsList"></div>
+        </section>
+
+        <dialog class="news-dialog" id="newsDialog" aria-labelledby="newsDialogTitle">
+            <div class="news-dialog-content">
+                <button class="news-dialog-close" id="newsDialogClose" type="button" aria-label="Cerrar noticia">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <p class="news-date" id="newsDialogDate"></p>
+                <h2 id="newsDialogTitle"></h2>
+                <p class="news-description" id="newsDialogDescription"></p>
+            </div>
+        </dialog>
+
+        <footer class="page-footer">
+            <span>Residencia Canaima</span>
+            <span>Noticias</span>
+        </footer>
+
+    </main>
+
+    <script src="noticias.js"></script>
+    <script src="../nature-leaves.js"></script>
+
+    <button class="theme-toggle" type="button"
+        aria-label="Cambiar modo" title="Cambiar modo"></button>
+
+</body>
+</html>

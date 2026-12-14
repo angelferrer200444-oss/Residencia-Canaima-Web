@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f4f7">
+
+    <title>Minutas de reunión | Residencia Canaima</title>
+
+    <link rel="stylesheet" href="../Consulta de mes/css/styles.css">
+    <link rel="stylesheet" href="../Consulta de mes/css/animations.css">
+    <link rel="stylesheet" href="../Consulta de mes/css/dark-mode.css">
+    <link rel="stylesheet" href="css/minutas.css">
+
+    <script src="../theme.js"></script>
+</head>
+
+<body>
+
+    <canvas id="natureCanvas" aria-hidden="true"></canvas>
+
+    <main class="page" style="position:relative;z-index:1;">
+
+        <header class="page-header">
+            <button
+                class="back-button"
+                type="button"
+                onclick="window.history.length > 1 ? history.back() : (window.location.href = '../index.html')"
+                aria-label="Volver a la página anterior"
+                title="Volver">
+                <span aria-hidden="true">←</span>
+            </button>
+
+            <div class="header-info">
+                <p class="eyebrow">RESIDENCIA CANAIMA</p>
+                <h1>Minutas de reunión</h1>
+                <p class="subtitle">Minutas aprobadas de las reuniones de la residencia.</p>
+            </div>
+        </header>
+
+        <section class="ledger-section minutes-section" id="minutesListView" aria-label="Lista de minutas aprobadas">
+            <div class="minutes-list" id="minutesList"></div>
+            <p class="minutes-empty" id="minutesEmpty">Aún no hay minutas aprobadas publicadas.</p>
+        </section>
+
+        <section class="ledger-section minute-detail" id="minuteDetailView" aria-labelledby="minuteDetailTitle" hidden>
+            <button class="minute-list-back" id="minuteListBack" type="button">← Volver a las minutas</button>
+            <p class="minute-date" id="minuteDetailDate"></p>
+            <h2 id="minuteDetailTitle"></h2>
+            <div class="minute-content" id="minuteDetailContent"></div>
+        </section>
+
+        <footer class="page-footer">
+            <span>Residencia Canaima</span>
+            <span>Minutas de reunión</span>
+        </footer>
+
+    </main>
+
+    <script src="js/minutas.js"></script>
+    <script src="../nature-leaves.js"></script>
+
+    <button class="theme-toggle" type="button"
+        aria-label="Cambiar modo" title="Cambiar modo"></button>
+
+</body>
+</html>

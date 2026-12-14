@@ -911,6 +911,7 @@ body.intro-active .character-card {
 }
 
 .view-more-btn {
+    display: block;
     width: 100%;
     padding: clamp(9px, 1.25vh, 12px) 16px;
     background: var(--card-white);
@@ -925,6 +926,7 @@ body.intro-active .character-card {
     transition: all 0.2s ease;
     text-align: center;
     flex-shrink: 0;
+    text-decoration: none;
 }
 
 .view-more-btn:hover {
