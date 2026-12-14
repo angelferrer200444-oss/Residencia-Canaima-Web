@@ -367,7 +367,7 @@ document.addEventListener('DOMContentLoaded', () => {
         wrapper: noticiasWrapper
     });
 
-    // Carrusel de Norma del Trabajador / Cronograma Limpieza (reutilizando lógica)
+    // Carrusel de Norma del Trabajador / Fichas de vigilantes / Cronograma Limpieza
     iniciarCarruselDeslizante({
         track: document.getElementById('normasTrack'),
         viewport: document.querySelector('.normas-viewport'),

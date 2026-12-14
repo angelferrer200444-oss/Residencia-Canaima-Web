@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f4f7">
+
+    <title>Fichas de vigilantes | Residencia Canaima</title>
+
+    <link rel="stylesheet" href="../Consulta de mes/css/styles.css">
+    <link rel="stylesheet" href="../Consulta de mes/css/animations.css">
+    <link rel="stylesheet" href="../Consulta de mes/css/dark-mode.css">
+    <link rel="stylesheet" href="css/fichas.css">
+
+    <script src="../theme.js"></script>
+</head>
+
+<body>
+
+    <canvas id="natureCanvas" aria-hidden="true"></canvas>
+
+    <main class="page" style="position:relative;z-index:1;">
+
+        <header class="page-header vigilantes-page-header">
+            <button
+                class="back-button"
+                type="button"
+                onclick="window.history.length > 1 ? history.back() : (window.location.href = '../index.html')"
+                aria-label="Volver a la página anterior"
+                title="Volver">
+                <span aria-hidden="true">←</span>
+            </button>
+
+            <div class="header-info">
+                <p class="eyebrow">RESIDENCIA CANAIMA</p>
+                <h1>Fichas de vigilantes</h1>
+            </div>
+
+            <div class="vigilante-navigation" aria-label="Navegación de vigilantes">
+                <button class="vigilante-nav-button" type="button" id="vigilantePrev" aria-label="Vigilante anterior" title="Vigilante anterior">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <span class="vigilante-position" id="vigilantePosition" aria-live="polite">Vigilante 1 de 2</span>
+                <button class="vigilante-nav-button" type="button" id="vigilanteNext" aria-label="Siguiente vigilante" title="Siguiente vigilante">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <section class="ledger-section" aria-labelledby="vigilanteName">
+            <div class="section-heading worker-heading">
+                <h2 id="vigilanteName" aria-live="polite">Vigilante 1</h2>
+            </div>
+
+            <div class="table-wrap">
+                <table class="ledger worker-profile-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Campo</th>
+                            <th scope="col">Información</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Nombre</th><td>—</td></tr>
+                        <tr><th scope="row">Apellido</th><td>—</td></tr>
+                        <tr><th scope="row">Foto</th><td>—</td></tr>
+                        <tr><th scope="row">Cédula</th><td>—</td></tr>
+                        <tr><th scope="row">Inicio de trabajo</th><td>—</td></tr>
+                        <tr><th scope="row">Vacaciones</th><td>—</td></tr>
+                        <tr><th scope="row">Copia de foto</th><td>—</td></tr>
+                        <tr><th scope="row">Copia de cédula</th><td>—</td></tr>
+                        <tr><th scope="row">Constancia de buena conducta</th><td>—</td></tr>
+                        <tr><th scope="row">Carta de residencia</th><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <span>Residencia Canaima</span>
+            <span>Fichas de vigilantes</span>
+        </footer>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let vigilanteActual = 1;
+            const titulo = document.getElementById("vigilanteName");
+            const posicion = document.getElementById("vigilantePosition");
+
+            function mostrarVigilante() {
+                titulo.textContent = `Vigilante ${vigilanteActual}`;
+                posicion.textContent = `Vigilante ${vigilanteActual} de 2`;
+            }
+
+            document.getElementById("vigilantePrev").addEventListener("click", () => {
+                vigilanteActual = vigilanteActual === 1 ? 2 : 1;
+                mostrarVigilante();
+            });
+
+            document.getElementById("vigilanteNext").addEventListener("click", () => {
+                vigilanteActual = vigilanteActual === 2 ? 1 : 2;
+                mostrarVigilante();
+            });
+        });
+    </script>
+
+    <script src="../nature-leaves.js"></script>
+
+    <button class="theme-toggle" type="button"
+        aria-label="Cambiar modo" title="Cambiar modo"></button>
+
+</body>
+</html>
