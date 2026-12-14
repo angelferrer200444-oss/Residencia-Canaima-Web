@@ -952,6 +952,32 @@ body.intro-active .character-card {
     gap: clamp(7px, 1vh, 10px);
 }
 
+.search-tags-list > .search-tag {
+    align-self: center;
+    width: calc(100% - 46px);
+}
+
+.gastos-carousel-wrapper {
+    min-height: 0;
+}
+
+.gastos-track > .gastos-slide {
+    box-sizing: border-box;
+    flex: 0 0 100%;
+    height: 100%;
+    max-width: 100%;
+    width: 100%;
+}
+
+.gastos-slide:disabled {
+    cursor: default;
+}
+
+.gastos-slide:disabled:hover {
+    filter: none;
+    transform: none;
+}
+
 .search-tag {
     flex: 1 1 auto;
     width: 100%;
@@ -1436,10 +1462,10 @@ body.buttons-entered .recent-search-col .section-title {
     animation: sectionTitleEntrance 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) 0.12s backwards;
 }
 
-body.buttons-entered .search-tag:nth-child(1) { animation: buttonEntrance 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) 0.16s backwards; }
-body.buttons-entered .search-tag:nth-child(2) { animation: buttonEntrance 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) 0.22s backwards; }
-body.buttons-entered .search-tag:nth-child(3) { animation: buttonEntrance 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) 0.28s backwards; }
-body.buttons-entered .search-tag:nth-child(4) { animation: buttonEntrance 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) 0.34s backwards; }
+body.buttons-entered .recent-search-col .search-tags-list > .search-tag:nth-child(1) { animation: buttonEntrance 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) 0.16s backwards; }
+body.buttons-entered .recent-search-col .search-tags-list > .search-tag:nth-child(2) { animation: buttonEntrance 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) 0.22s backwards; }
+body.buttons-entered .recent-search-col .search-tags-list > .search-tag:nth-child(3) { animation: buttonEntrance 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) 0.28s backwards; }
+body.buttons-entered .gastos-carousel-wrapper { animation: buttonEntrance 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) 0.34s backwards; }
 
 /* Column 3: Áreas Comunes y Canon Buttons Entrance */
 body.buttons-entered .sticker-top {

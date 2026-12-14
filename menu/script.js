@@ -376,6 +376,15 @@ document.addEventListener('DOMContentLoaded', () => {
         slideSelector: '.character-card'
     });
 
+    // Carrusel Hidrolago / BANCAMIGA en Relación Gastos
+    iniciarCarruselDeslizante({
+        track: document.getElementById('gastosTrack'),
+        viewport: document.querySelector('.gastos-viewport'),
+        prevBtn: document.getElementById('gastosPrevBtn'),
+        nextBtn: document.getElementById('gastosNextBtn'),
+        slideSelector: '.gastos-slide'
+    });
+
     // Carrusel de Norma de Convivencia / Enlace externo
     iniciarCarruselDeslizante({
         track: document.getElementById('convivenciaTrack'),

@@ -162,10 +162,31 @@
                         <span>DARU</span>
                     </a>
 
-                    <!-- Hidrolago -->
-                    <a href="Consulta de mes/consultadelmes.html?tipo=hidrolago" class="search-tag tag-dark">
-                        <span>Hidrolago</span>
-                    </a>
+                    <!-- Hidrolago / BANCAMIGA -->
+                    <div class="noticias-carousel-wrapper gastos-carousel-wrapper">
+                        <button class="noticias-nav-btn prev-btn" id="gastosPrevBtn" aria-label="Opción de gasto anterior" aria-controls="gastosTrack">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
+
+                        <div class="noticias-viewport gastos-viewport">
+                            <div class="noticias-track gastos-track" id="gastosTrack">
+                                <a href="Consulta de mes/consultadelmes.html?tipo=hidrolago" class="search-tag tag-dark gastos-slide">
+                                    <span>Hidrolago</span>
+                                </a>
+                                <button type="button" class="search-tag tag-dark gastos-slide" disabled>
+                                    <span>BANCAMIGA</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button class="noticias-nav-btn next-btn" id="gastosNextBtn" aria-label="Siguiente opción de gasto" aria-controls="gastosTrack">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </section>
 
