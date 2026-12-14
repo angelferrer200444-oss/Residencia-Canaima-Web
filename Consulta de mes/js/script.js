@@ -20,7 +20,8 @@ document.addEventListener("DOMContentLoaded", () => {
         bolivares: "./js/datos.txt",
         divisas: "./js/datos-divisas.txt",
         daru: "./js/datos-daru.txt",
-        hidrolago: null
+        hidrolago: null,
+        bancamiga: null
     };
 
     const CONFIGURACIONES = {
@@ -74,6 +75,11 @@ document.addEventListener("DOMContentLoaded", () => {
             ocultarCeros: true,
             tieneNumeros: true
         }
+    };
+
+    CONFIGURACIONES.bancamiga = {
+        ...CONFIGURACIONES.bolivares,
+        nombre: "BANCAMIGA"
     };
 
     const configuracion = CONFIGURACIONES[tipo];

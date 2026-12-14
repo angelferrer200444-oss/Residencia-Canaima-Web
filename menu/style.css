@@ -969,15 +969,6 @@ body.intro-active .character-card {
     width: 100%;
 }
 
-.gastos-slide:disabled {
-    cursor: default;
-}
-
-.gastos-slide:disabled:hover {
-    filter: none;
-    transform: none;
-}
-
 .search-tag {
     flex: 1 1 auto;
     width: 100%;
