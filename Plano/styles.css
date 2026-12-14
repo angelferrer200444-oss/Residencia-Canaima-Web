@@ -367,3 +367,89 @@ svg#plano-svg {
 #zona-parking-oeste.seleccionada polygon[points^="156,397"] {
     fill: #ffffff !important;
 }
+
+/* Modo oscuro compartido con el resto del sitio */
+[data-theme="dark"] body,
+[data-theme="dark"] #contenedor-plano {
+    background-color: #121714;
+}
+
+[data-theme="dark"] svg#plano-svg [fill="#ffffff"],
+[data-theme="dark"] svg#plano-svg [fill="#f8fafc"],
+[data-theme="dark"] svg#plano-svg [fill="#f1f5f9"] {
+    fill: #1a221d;
+}
+
+[data-theme="dark"] svg#plano-svg [fill="#cbd5e1"] {
+    fill: #2b392f;
+}
+
+[data-theme="dark"] svg#plano-svg [stroke="#0f172a"] {
+    stroke: #95a79a;
+}
+
+[data-theme="dark"] svg#plano-svg text {
+    fill: #e5ece6 !important;
+}
+
+[data-theme="dark"] .zona-interactiva .zona-fill {
+    fill: #1a221d;
+}
+
+[data-theme="dark"] .zona-edificio:hover .zona-fill {
+    fill: #263b50;
+}
+
+[data-theme="dark"] .zona-parque:hover .zona-fill {
+    fill: #253d2b;
+}
+
+[data-theme="dark"] .zona-cancha:hover .zona-fill {
+    fill: #493324;
+}
+
+[data-theme="dark"] .zona-parking:hover .zona-fill {
+    fill: #29343d;
+}
+
+[data-theme="dark"] .zona-edificio.seleccionada .zona-fill {
+    fill: #29456a;
+}
+
+[data-theme="dark"] .zona-edificio.seleccionada .contorno-principal {
+    stroke: #93c5fd;
+}
+
+[data-theme="dark"] .zona-parque.seleccionada .zona-fill {
+    fill: #294c32;
+}
+
+[data-theme="dark"] .zona-parque.seleccionada .contorno-principal {
+    stroke: #86efac;
+}
+
+[data-theme="dark"] .zona-cancha.seleccionada .zona-fill {
+    fill: #593923;
+}
+
+[data-theme="dark"] .zona-cancha.seleccionada .contorno-principal {
+    stroke: #fdba74;
+}
+
+[data-theme="dark"] .zona-parking.seleccionada .zona-fill,
+[data-theme="dark"] .zona-parking.seleccionada .arbol-parking {
+    fill: #34434e;
+}
+
+[data-theme="dark"] .zona-parking.seleccionada .contorno-principal,
+[data-theme="dark"] .zona-parking.seleccionada .arbol-parking {
+    stroke: #cbd5e1;
+}
+
+[data-theme="dark"] #zona-parking-oeste.seleccionada path[d^="M 162,115"],
+[data-theme="dark"] #zona-parking-oeste.seleccionada rect[x="150"][y="72"],
+[data-theme="dark"] #zona-parking-oeste.seleccionada polygon[points^="154,302"],
+[data-theme="dark"] #zona-parking-oeste.seleccionada polygon[points^="155,349"],
+[data-theme="dark"] #zona-parking-oeste.seleccionada polygon[points^="156,397"] {
+    fill: #1a221d !important;
+}

@@ -1,12 +1,14 @@
 /* ==========================================================================
    Control Unificado de Tema (Diurno / Nocturno)
-   Compartido entre la página principal, consulta de mes y relación de gastos.
+   Compartido entre páginas, con soporte de tema local por página.
    ========================================================================== */
 (() => {
     const STORAGE_KEY = 'residencia-canaima-theme';
     const root = document.documentElement;
+    const temaLocal = root.hasAttribute('data-theme-local');
 
     function safeGet() {
+        if (temaLocal) return null;
         try {
             return localStorage.getItem(STORAGE_KEY);
         } catch (e) {
@@ -15,12 +17,14 @@
     }
 
     function safeSet(val) {
+        if (temaLocal) return;
         try {
             localStorage.setItem(STORAGE_KEY, val);
         } catch (e) {}
     }
 
     function obtenerTema() {
+        if (temaLocal) return 'light';
         const guardado = safeGet();
         if (guardado === 'dark' || guardado === 'light') {
             return guardado;
@@ -102,6 +106,7 @@
     // Soporte para navegación atrás/adelante (BFCache) y sincronización entre pestañas
     window.addEventListener('pageshow', () => aplicarTema(obtenerTema(), false));
     window.addEventListener('storage', (e) => {
+        if (temaLocal) return;
         if (e.key === STORAGE_KEY && (e.newValue === 'dark' || e.newValue === 'light')) {
             aplicarTema(e.newValue, false);
         }
