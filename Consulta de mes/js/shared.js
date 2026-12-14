@@ -2,7 +2,7 @@
    Utilidades y constantes compartidas para Consulta de Mes y Relación de Gastos
    ========================================================================== */
 window.CanaimaGastos = (() => {
-    const TIPOS_PERMITIDOS = ["bolivares", "divisas", "daru"];
+    const TIPOS_PERMITIDOS = ["bolivares", "divisas", "daru", "hidrolago"];
 
     const MESES = [
         { value: "enero", label: "Enero" },

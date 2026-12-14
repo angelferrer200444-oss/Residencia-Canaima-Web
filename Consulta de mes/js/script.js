@@ -19,7 +19,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const ARCHIVOS = {
         bolivares: "./js/datos.txt",
         divisas: "./js/datos-divisas.txt",
-        daru: "./js/datos-daru.txt"
+        daru: "./js/datos-daru.txt",
+        hidrolago: null
     };
 
     const CONFIGURACIONES = {
@@ -58,6 +59,20 @@ document.addEventListener("DOMContentLoaded", () => {
             indiceFactura: 2,
             ocultarCeros: false,
             tieneNumeros: false
+        },
+        hidrolago: {
+            nombre: "Hidrolago",
+            columnas: ["Fecha", "Egreso", "Saldo", "Tasa", "Factura"],
+            cantidad: 5,
+            resumen: true,
+            minDatos: 6,
+            maxDatos: 7,
+            camposTexto: 4,
+            indicesTexto: [0, 3, 4, 5],
+            indiceNumericoInicial: 1,
+            indiceFactura: 6,
+            ocultarCeros: true,
+            tieneNumeros: true
         }
     };
 
@@ -228,15 +243,20 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const fila = document.createElement("tr");
-        for (let i = 0; i < configuracion.camposTexto; i++) {
+        const indicesTexto = configuracion.indicesTexto ||
+            Array.from({ length: configuracion.camposTexto }, (_, indice) => indice);
+        indicesTexto.forEach((indiceDato, indiceCampo) => {
             const celda = document.createElement("td");
-            const valor = datos[i];
+            const valor = datos[indiceDato];
             celda.textContent = (configuracion.ocultarCeros && (valor === "0" || valor === "—")) ? "" : valor;
-            if (configuracion.tieneNumeros && i >= 2) {
+            const indiceNumericoInicial = configuracion.indiceNumericoInicial === undefined
+                ? 2
+                : configuracion.indiceNumericoInicial;
+            if (configuracion.tieneNumeros && indiceCampo >= indiceNumericoInicial) {
                 celda.classList.add("number");
             }
             fila.appendChild(celda);
-        }
+        });
 
         fila.appendChild(crearCeldaFactura(datos[configuracion.indiceFactura] || ""));
         return fila;
@@ -299,6 +319,12 @@ document.addEventListener("DOMContentLoaded", () => {
     // ========================================
 
     async function cargarDatos() {
+        if (!ARCHIVOS[tipo]) {
+            mostrarMensaje("Todavía no hay movimientos registrados.");
+            limpiarResumen();
+            return;
+        }
+
         try {
             const respuesta = await fetch(ARCHIVOS[tipo]);
             if (!respuesta.ok) {

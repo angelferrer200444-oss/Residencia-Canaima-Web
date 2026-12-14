@@ -10,6 +10,27 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const { cerrarMenusDesplegables, vincularCierreMenus } = window.CanaimaGastos;
+    const encabezados = Array.from(document.querySelectorAll("#ledger-headers th"), (th) => th.textContent.trim());
+    const indicesColumna = {
+        fecha: encabezados.indexOf("Fecha"),
+        descripcion: encabezados.indexOf("Descripción"),
+        ingresos: encabezados.indexOf("Ingreso"),
+        egresos: encabezados.indexOf("Egreso")
+    };
+    const columnasPorOrden = {
+        ingresos: "ingresos",
+        egresos: "egresos",
+        "descripcion-asc": "descripcion",
+        "descripcion-desc": "descripcion"
+    };
+
+    menu.querySelectorAll(".sort-option").forEach((opcion) => {
+        const columna = columnasPorOrden[opcion.dataset.sort];
+        if (columna && indicesColumna[columna] === -1) {
+            opcion.hidden = true;
+            opcion.style.display = "none";
+        }
+    });
 
     // Marcar el orden por defecto (fecha: más antiguo → más reciente)
     boton.classList.add("is-active");
@@ -63,17 +84,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
         movimientos.sort((a, b) => {
 
-            const fechaA = Number(a.cells[0]?.textContent.trim()) || 0;
-            const fechaB = Number(b.cells[0]?.textContent.trim()) || 0;
+            const fechaA = Number(a.cells[indicesColumna.fecha]?.textContent.trim()) || 0;
+            const fechaB = Number(b.cells[indicesColumna.fecha]?.textContent.trim()) || 0;
 
-            const descripcionA = a.cells[1]?.textContent.trim() || "";
-            const descripcionB = b.cells[1]?.textContent.trim() || "";
+            const descripcionA = a.cells[indicesColumna.descripcion]?.textContent.trim() || "";
+            const descripcionB = b.cells[indicesColumna.descripcion]?.textContent.trim() || "";
 
-            const ingresosA = convertirNumero(a.cells[2]?.textContent);
-            const ingresosB = convertirNumero(b.cells[2]?.textContent);
+            const ingresosA = convertirNumero(a.cells[indicesColumna.ingresos]?.textContent);
+            const ingresosB = convertirNumero(b.cells[indicesColumna.ingresos]?.textContent);
 
-            const egresosA = convertirNumero(a.cells[3]?.textContent);
-            const egresosB = convertirNumero(b.cells[3]?.textContent);
+            const egresosA = convertirNumero(a.cells[indicesColumna.egresos]?.textContent);
+            const egresosB = convertirNumero(b.cells[indicesColumna.egresos]?.textContent);
 
             switch (tipo) {
 

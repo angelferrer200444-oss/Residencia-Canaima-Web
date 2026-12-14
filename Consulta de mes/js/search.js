@@ -8,6 +8,14 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+    const encabezados = Array.from(document.querySelectorAll("#ledger-headers th"), (th) => th.textContent.trim());
+    const indiceDescripcion = encabezados.indexOf("Descripción");
+
+    if (indiceDescripcion === -1) {
+        buscador.placeholder = "Buscar movimiento...";
+        buscador.setAttribute("aria-label", "Buscar movimiento");
+    }
+
     function buscarMovimientos() {
 
         const busqueda = buscador.value
@@ -33,11 +41,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            const descripcion = fila.cells[1];
-
-            if (!descripcion) return;
-
-            const texto = descripcion.textContent.toLocaleLowerCase("es");
+            const texto = indiceDescripcion >= 0
+                ? (fila.cells[indiceDescripcion]?.textContent || "").toLocaleLowerCase("es")
+                : Array.from(fila.cells, (celda) => celda.textContent)
+                    .join(" ")
+                    .toLocaleLowerCase("es");
 
             const coincide = texto.includes(busqueda);
 
@@ -56,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
             filaAviso.classList.add("search-empty-row");
 
             const celda = document.createElement("td");
-            celda.colSpan = 7;
+            celda.colSpan = encabezados.length || 1;
             celda.textContent = "No se encontraron movimientos.";
 
             filaAviso.appendChild(celda);

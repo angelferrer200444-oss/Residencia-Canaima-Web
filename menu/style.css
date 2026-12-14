@@ -1003,11 +1003,6 @@ body.intro-active .character-card {
     background-color: var(--tag-dark);
 }
 
-/* Botón ajustable: solo ícono, centrado */
-#btnAjustable {
-    justify-content: center;
-}
-
 /* --------------------------------------------------------------------------
    Column 3: Áreas Comunes y Canon (Sticker Cards equivalent)
    -------------------------------------------------------------------------- */
