@@ -1,6 +1,5 @@
 window.CanaimaNoticias = [
     {
-        badge: "1",
         title: "Bombas",
         sub: "20 Nov",
         fullTitle: "Mantenimiento de Bombas",
@@ -8,7 +7,6 @@ window.CanaimaNoticias = [
         fullText: "Se ejecutó la calibración y sustitución de filtros en el sistema hidroneumático principal. El suministro de agua opera con normalidad en todos los pisos."
     },
     {
-        badge: "2",
         title: "Limpieza",
         sub: "18 Nov",
         fullTitle: "Jornada de Limpieza",
@@ -16,7 +14,6 @@ window.CanaimaNoticias = [
         fullText: "Agradecemos a todos los vecinos por su colaboración durante el saneamiento perimetral, poda de áreas verdes y desinfección de pasillos comunes."
     },
     {
-        badge: "3",
         title: "Alícuotas",
         sub: "15 Nov",
         fullTitle: "Cierre de Alícuotas Mensuales",
@@ -24,7 +21,6 @@ window.CanaimaNoticias = [
         fullText: "Se recuerda a todos los propietarios reportar sus transferencias antes del 25 para mantener actualizada la solvencia administrativa del condominio."
     },
     {
-        badge: "4",
         title: "Portón",
         sub: "10 Nov",
         fullTitle: "Mantenimiento del Portón Vehicular",
@@ -32,7 +28,6 @@ window.CanaimaNoticias = [
         fullText: "Se calibraron los motores del portón principal y se habilitó la programación de nuevos controles remotos en la administración."
     },
     {
-        badge: "5",
         title: "Pintura",
         sub: "05 Nov",
         fullTitle: "Restauración de Fachada",

@@ -883,29 +883,15 @@ body.intro-active .character-card {
     color: var(--hero-primary);
 }
 
-.scene-num-badge {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background-color: var(--hero-primary);
-    color: #ffffff;
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 13.5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
 .card-caption {
     font-family: var(--font-heading);
-    font-size: clamp(12px, 0.95vw, 14px);
+    font-size: clamp(16px, 1.25vw, 18px);
     font-weight: 700;
     letter-spacing: 0.3px;
 }
 
 .scene-sub {
-    font-size: 10.5px;
+    font-size: clamp(13px, 1vw, 15px);
     font-weight: 500;
     opacity: 0.85;
 }
