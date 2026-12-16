@@ -36,7 +36,7 @@
     <!-- ===================================================================== -->
     <!-- 1. PERÍMETRO EXTERIOR CON TORSIÓN TRAPEZOIDAL EXACTA DEL CROQUIS      -->
     <!-- ===================================================================== -->
-    <g id="perimetro-general" data-tooltip-title="Perímetro del conjunto" data-tooltip-description="Límite, caminerías y accesos de la residencia.">
+    <g id="perimetro-general" data-tooltip-title="Paseo de la Residencia" data-tooltip-description="Camino principal que conecta las áreas comunes y los edificios del conjunto.">
       <!-- Borde exterior doble con esquinas izquierdas curvas, caída superior izquierda->derecha
            y lindero derecho inclinado hacia adentro en la base -->
       <path
@@ -600,7 +600,7 @@
       <rect x="291" y="453" width="38" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" data-tooltip-title="Cuarto de Aseo humano" data-tooltip-description="Puerta de acceso al cuarto de aseo humano." />
       <rect x="586" y="450" width="38" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" data-tooltip-title="Cuarto de Aseo humano" data-tooltip-description="Puerta de acceso al cuarto de aseo humano." />
       <rect x="788" y="447" width="38" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" data-tooltip-title="Cuarto de Aseo humano" data-tooltip-description="Puerta de acceso al cuarto de aseo humano." />
-      <rect x="904" y="455" width="32" height="8" fill="url(#patron-escaleras)" stroke="#0f172a" stroke-width="1" data-tooltip-title="Portón de acceso" data-tooltip-description="Portón de acceso al conjunto residencial." />
+      <rect x="926" y="455" width="32" height="8" fill="url(#patron-escaleras)" stroke="#0f172a" stroke-width="1" data-tooltip-title="Portón de acceso" data-tooltip-description="Portón de acceso al conjunto residencial." />
     </g>
 
     <!-- =========================================
