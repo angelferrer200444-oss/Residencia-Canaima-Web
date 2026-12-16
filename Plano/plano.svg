@@ -100,7 +100,7 @@
     </g>
 
     <!-- ===================================================================== -->
-    <!-- 2. ESTACIONAMIENTO OESTE + ÁRBOL FRONDOSO                             -->
+    <!-- 2. ESTACIONAMIENTO OESTE                                             -->
     <!-- ===================================================================== -->
     <g id="zona-parking-oeste" class="zona-interactiva zona-parking">
       <polygon
@@ -109,11 +109,10 @@
         stroke="#0f172a"
         stroke-width="1.3"
       />
-      <!-- Módulo superior izquierdo -->
-      <rect x="75" y="75" width="38" height="48" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" />
-
       <!-- Puestos superiores -->
       <g stroke="#0f172a" stroke-width="1.05">
+        <line x1="72" y1="99" x2="106" y2="99" />
+        <line x1="73" y1="122" x2="107" y2="122" />
         <line x1="74" y1="145" x2="108" y2="145" />
         <line x1="75" y1="168" x2="109" y2="168" />
         <line x1="76" y1="191" x2="110" y2="191" />
@@ -122,61 +121,37 @@
         <line x1="79" y1="260" x2="113" y2="260" />
       </g>
 
-      <!-- Módulo intermedio izquierdo -->
-      <rect x="81" y="280" width="33" height="24" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" />
-
       <!-- Puestos inferiores -->
       <g stroke="#0f172a" stroke-width="1.05">
+        <line x1="80" y1="281" x2="114" y2="281" />
+        <line x1="81" y1="302" x2="115" y2="302" />
         <line x1="82" y1="322" x2="115" y2="322" />
         <line x1="83" y1="345" x2="116" y2="345" />
         <line x1="84" y1="368" x2="117" y2="368" />
         <line x1="85" y1="391" x2="118" y2="391" />
+        <line x1="86" y1="414" x2="119" y2="414" />
+        <line x1="87" y1="437" x2="120" y2="437" />
+        <line x1="88" y1="460" x2="121" y2="460" />
       </g>
 
-      <!-- Módulo inferior izquierdo -->
-      <rect x="87" y="408" width="38" height="46" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" />
-
-      <!-- Módulos adyacentes en columna interna -->
-      <!-- Módulos adyacentes en columna interna -->
-      <rect x="150" y="72" width="46" height="32" class="zona-fill contorno-principal" stroke="#0f172a" stroke-width="1.1" />
-      <polygon points="154,302 204,303 206,342 155,341" class="zona-fill contorno-principal" stroke="#0f172a" stroke-width="1.2" />
-      <polygon points="155,349 206,350 208,390 156,389" class="zona-fill contorno-principal" stroke="#0f172a" stroke-width="1.2" />
-      <polygon points="156,397 208,398 210,455 158,454" class="zona-fill contorno-principal" stroke="#0f172a" stroke-width="1.2" />
-
-      <!-- Rótulo interno del croquis: Estacionamiento Edif. 1 y 2 -->
-      <g transform="translate(141, 265) rotate(88)" pointer-events="none">
-        <text x="0" y="0" font-size="7.5" font-family="JetBrains Mono, monospace" fill="#0f172a" text-anchor="middle">
-          Estacionamiento
-        </text>
-        <text x="0" y="9" font-size="6.5" font-family="JetBrains Mono, monospace" fill="#0f172a" text-anchor="middle">
-          Edif. 1 y 2
-        </text>
+      <!-- Puestos en la columna interna -->
+      <g stroke="#0f172a" stroke-width="1.05">
+        <line x1="150" y1="82" x2="196" y2="83" />
+        <line x1="151" y1="105" x2="197" y2="106" />
+        <line x1="152" y1="128" x2="198" y2="129" />
+        <line x1="153" y1="151" x2="199" y2="152" />
+        <line x1="154" y1="174" x2="200" y2="175" />
+        <line x1="155" y1="197" x2="201" y2="198" />
+        <line x1="156" y1="220" x2="202" y2="221" />
+        <line x1="157" y1="243" x2="203" y2="244" />
+        <line x1="158" y1="266" x2="204" y2="267" />
+        <line x1="159" y1="327" x2="205" y2="328" />
+        <line x1="160" y1="350" x2="206" y2="351" />
+        <line x1="161" y1="373" x2="207" y2="374" />
+        <line x1="162" y1="396" x2="208" y2="397" />
+        <line x1="163" y1="419" x2="209" y2="420" />
+        <line x1="164" y1="442" x2="210" y2="443" />
       </g>
-
-      <!-- Gran árbol orgánico frondoso a la izquierda de Edificio 1 -->
-      <path
-        class="zona-fill contorno-principal"
-        d="M 162,115
-           C 155,102 172,88 186,96
-           C 198,85 222,90 226,105
-           C 242,108 248,128 237,140
-           C 247,154 242,174 228,180
-           C 238,195 232,216 218,222
-           C 224,238 208,254 192,248
-           C 178,257 158,248 158,232
-           C 144,225 142,204 153,192
-           C 140,180 142,158 154,148
-           C 145,134 150,119 162,115 Z"
-        stroke="#0f172a"
-        stroke-width="1.6"
-      />
-      <path
-        d="M 175,112 Q 182,118 176,124 M 214,122 Q 208,129 216,134 M 166,168 Q 174,173 168,180 M 208,205 Q 200,210 206,217 M 182,226 Q 189,221 193,228"
-        fill="none"
-        stroke="#0f172a"
-        stroke-width="1.1"
-        stroke-linecap="round"
-      />
     </g>
 
     <!-- ===================================================================== -->
