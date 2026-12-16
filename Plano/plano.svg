@@ -36,10 +36,11 @@
     <!-- ===================================================================== -->
     <!-- 1. PERÍMETRO EXTERIOR CON TORSIÓN TRAPEZOIDAL EXACTA DEL CROQUIS      -->
     <!-- ===================================================================== -->
-    <g id="perimetro-general" data-tooltip-title="Paseo de la Residencia" data-tooltip-description="Camino principal que conecta las áreas comunes y los edificios del conjunto.">
+    <g id="perimetro-general" class="zona-interactiva zona-residencia" data-tooltip-title="Residencia Canaima" data-tooltip-description="">
       <!-- Borde exterior doble con esquinas izquierdas curvas, caída superior izquierda->derecha
            y lindero derecho inclinado hacia adentro en la base -->
       <path
+        class="zona-fill"
         d="M 88,52
            L 288,61 L 288,73 L 336,75 L 336,63
            L 495,69 L 495,82 L 544,84 L 544,71
@@ -63,6 +64,7 @@
 
       <!-- Contorno interior de muro/acera perimetral -->
       <path
+        class="zona-fill"
         d="M 92,62
            L 282,70 L 282,84 L 342,86 L 342,73
            L 489,78 L 489,93 L 550,95 L 550,81
@@ -85,12 +87,15 @@
       />
 
       <!-- Eje peatonal horizontal central siguiendo la torsión del plano -->
-      <polygon
-        points="135,281 888,308 888,318 135,292"
-        fill="#ffffff"
-        stroke="#0f172a"
-        stroke-width="1.2"
-      />
+      <g id="zona-paseo" class="zona-interactiva zona-paseo" data-tooltip-title="Paseo de la Residencia" data-tooltip-description="Camino principal que conecta los seis edificios.">
+        <polygon
+          class="zona-fill"
+          points="135,281 888,308 888,318 135,292"
+          fill="#ffffff"
+          stroke="#0f172a"
+          stroke-width="1.2"
+        />
+      </g>
 
       <!-- Separaciones verticales internas -->
       <line x1="134" y1="64" x2="146" y2="465" stroke="#0f172a" stroke-width="1.3" />
@@ -304,18 +309,18 @@
       />
 
       <!-- Área de servicio y limpieza -->
-      <g transform="translate(-30, -7)" data-tooltip-title="Área de servicio y limpieza" data-tooltip-description="Espacio destinado a las labores y el equipo de limpieza del conjunto.">
-        <rect x="606" y="114" width="22" height="22" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" />
-        <rect x="613" y="121" width="8" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" />
+      <g class="zona-servicio" transform="translate(-30, -7)" data-tooltip-title="Área de servicio y limpieza" data-tooltip-description="Espacio destinado a las labores y el equipo de limpieza del conjunto.">
+        <rect class="zona-fill" x="606" y="114" width="22" height="22" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" />
+        <rect class="zona-fill" x="613" y="121" width="8" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" />
       </g>
 
 
 
       <!-- Tanque de agua del parque -->
-      <g data-tooltip-title="Tanque de agua" data-tooltip-description="Tanque de agua ubicado en el parque central.">
-        <polygon points="607,232 645,234 644,272 606,270" fill="#ffffff" stroke="#0f172a" stroke-width="1.4" />
-        <polyline points="607,232 613,225 650,227 645,234" fill="#ffffff" stroke="#0f172a" stroke-width="1.1" />
-        <polyline points="650,227 649,264 644,272" fill="#ffffff" stroke="#0f172a" stroke-width="1.1" />
+      <g class="zona-tanque" data-tooltip-title="Tanque de agua" data-tooltip-description="Tanque de agua ubicado en el parque central.">
+        <polygon class="zona-fill" points="607,232 645,234 644,272 606,270" fill="#ffffff" stroke="#0f172a" stroke-width="1.4" />
+        <polyline class="zona-fill" points="607,232 613,225 650,227 645,234" fill="#ffffff" stroke="#0f172a" stroke-width="1.1" />
+        <polyline class="zona-fill" points="650,227 649,264 644,272" fill="#ffffff" stroke="#0f172a" stroke-width="1.1" />
       </g>
 
       <!-- Bancas -->
@@ -547,10 +552,10 @@
     <g id="zona-edificio-6" class="zona-interactiva zona-edificio" data-tooltip-title="Edificio 6" data-tooltip-description="Bloque residencial.">
       <!-- Escalinata y árbol entre Edificio 4 y Edificio 6 -->
       <rect x="696" y="314" width="38" height="22" fill="url(#patron-escaleras)" stroke="#0f172a" stroke-width="1.1" />
-      <g transform="translate(700,347) scale(0.65) translate(-606,-225)" data-tooltip-title="Tanque de agua" data-tooltip-description="Tanque de agua entre los edificios 4 y 6.">
-        <polygon points="607,232 645,234 644,272 606,270" fill="#ffffff" stroke="#0f172a" stroke-width="1.4" />
-        <polyline points="607,232 613,225 650,227 645,234" fill="#ffffff" stroke="#0f172a" stroke-width="1.1" />
-        <polyline points="650,227 649,264 644,272" fill="#ffffff" stroke="#0f172a" stroke-width="1.1" />
+      <g class="zona-tanque" transform="translate(700,347) scale(0.65) translate(-606,-225)" data-tooltip-title="Tanque de agua" data-tooltip-description="Tanque de agua entre los edificios 4 y 6.">
+        <polygon class="zona-fill" points="607,232 645,234 644,272 606,270" fill="#ffffff" stroke="#0f172a" stroke-width="1.4" />
+        <polyline class="zona-fill" points="607,232 613,225 650,227 645,234" fill="#ffffff" stroke="#0f172a" stroke-width="1.1" />
+        <polyline class="zona-fill" points="650,227 649,264 644,272" fill="#ffffff" stroke="#0f172a" stroke-width="1.1" />
       </g>
       <path d="M 704,402 C 701,396 709,391 714,395 C 720,391 727,396 723,403 C 727,409 720,415 714,412 C 707,415 700,409 704,402 Z"
         fill="#ffffff" stroke="#0f172a" stroke-width="1.2" />
@@ -659,16 +664,16 @@
     <!-- ===================================================================== -->
     <g id="accesos-perimetrales">
       <!-- Entrantes superiores -->
-      <rect x="294" y="75" width="36" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" data-tooltip-title="Cuarto de Aseo humano" data-tooltip-description="Puerta de acceso al cuarto de aseo humano." />
-      <rect x="501" y="84" width="36" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" data-tooltip-title="Cuarto de Aseo humano" data-tooltip-description="Puerta de acceso al cuarto de aseo humano." />
-      <rect x="794" y="97" width="36" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" data-tooltip-title="Cuarto de Aseo humano" data-tooltip-description="Puerta de acceso al cuarto de aseo humano." />
+      <rect class="zona-puerta" x="294" y="75" width="36" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" data-tooltip-title="Cuarto de Aseo humano" data-tooltip-description="Puerta de acceso al cuarto de aseo humano." />
+      <rect class="zona-puerta" x="501" y="84" width="36" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" data-tooltip-title="Cuarto de Aseo humano" data-tooltip-description="Puerta de acceso al cuarto de aseo humano." />
+      <rect class="zona-puerta" x="794" y="97" width="36" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" data-tooltip-title="Cuarto de Aseo humano" data-tooltip-description="Puerta de acceso al cuarto de aseo humano." />
 
       <!-- Entrantes y gradas inferiores -->
-      <rect x="136" y="465" width="24" height="8" fill="url(#patron-escaleras)" stroke="#0f172a" stroke-width="1" data-tooltip-title="Portón de acceso" data-tooltip-description="Portón de acceso al conjunto residencial." />
-      <rect x="291" y="453" width="38" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" data-tooltip-title="Cuarto de Aseo humano" data-tooltip-description="Puerta de acceso al cuarto de aseo humano." />
-      <rect x="586" y="450" width="38" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" data-tooltip-title="Cuarto de Aseo humano" data-tooltip-description="Puerta de acceso al cuarto de aseo humano." />
-      <rect x="788" y="447" width="38" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" data-tooltip-title="Cuarto de Aseo humano" data-tooltip-description="Puerta de acceso al cuarto de aseo humano." />
-      <rect x="926" y="455" width="32" height="8" fill="url(#patron-escaleras)" stroke="#0f172a" stroke-width="1" data-tooltip-title="Portón de acceso" data-tooltip-description="Portón de acceso al conjunto residencial." />
+      <rect class="zona-porton" x="136" y="465" width="24" height="8" fill="url(#patron-escaleras)" stroke="#0f172a" stroke-width="1" data-tooltip-title="Portón de acceso" data-tooltip-description="Portón de acceso al conjunto residencial." />
+      <rect class="zona-puerta" x="291" y="453" width="38" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" data-tooltip-title="Cuarto de Aseo humano" data-tooltip-description="Puerta de acceso al cuarto de aseo humano." />
+      <rect class="zona-puerta" x="586" y="450" width="38" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" data-tooltip-title="Cuarto de Aseo humano" data-tooltip-description="Puerta de acceso al cuarto de aseo humano." />
+      <rect class="zona-puerta" x="788" y="447" width="38" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" data-tooltip-title="Cuarto de Aseo humano" data-tooltip-description="Puerta de acceso al cuarto de aseo humano." />
+      <rect class="zona-porton" x="926" y="455" width="32" height="8" fill="url(#patron-escaleras)" stroke="#0f172a" stroke-width="1" data-tooltip-title="Portón de acceso" data-tooltip-description="Portón de acceso al conjunto residencial." />
     </g>
 
     <!-- =========================================

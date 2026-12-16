@@ -63,6 +63,10 @@ svg#plano-svg {
     display: block;
 }
 
+.plano-tooltip-description[hidden] {
+    display: none;
+}
+
 .back-button {
     position: fixed;
     top: 16px;
@@ -115,6 +119,53 @@ svg#plano-svg {
 
 .zona-interactiva .contorno-principal {
     transition: stroke 0.18s ease, stroke-width 0.18s ease;
+}
+
+.zona-seleccionable,
+.zona-seleccionable .zona-fill {
+    transition: fill 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease;
+}
+
+.zona-edificio {
+    --color-seleccion: #bfdbfe;
+}
+.zona-parque {
+    --color-seleccion: #bbf7d0;
+}
+.zona-cancha {
+    --color-seleccion: #fed7aa;
+}
+.zona-parking {
+    --color-seleccion: #cbd5e1;
+}
+.zona-patio {
+    --color-seleccion: #d9f99d;
+}
+.zona-paseo {
+    --color-seleccion: #a5f3fc;
+}
+.zona-residencia {
+    --color-seleccion: #f1f5f9;
+}
+.zona-tanque {
+    --color-seleccion: #fde68a;
+}
+.zona-servicio {
+    --color-seleccion: #ddd6fe;
+}
+.zona-porton {
+    --color-seleccion: #fca5a5;
+}
+.zona-puerta {
+    --color-seleccion: #fed7aa;
+}
+
+[data-tooltip-title].zona-seleccionada {
+    fill: var(--color-seleccion) !important;
+}
+
+[data-tooltip-title].zona-seleccionada .zona-fill {
+    fill: var(--color-seleccion) !important;
 }
 
 /* Hover sutil por tipo de zona */

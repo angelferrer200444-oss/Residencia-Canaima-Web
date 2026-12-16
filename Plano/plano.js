@@ -20,18 +20,42 @@ document.addEventListener("DOMContentLoaded", async () => {
         const descripcionTooltip = tooltip.querySelector(".plano-tooltip-description");
         const objetivosTooltip = contenedor.querySelectorAll("[data-tooltip-title]");
         let objetivoActivo = null;
+        let objetivoSeleccionado = null;
 
         objetivosTooltip.forEach((objetivo) => {
             objetivo.setAttribute("tabindex", "0");
+            objetivo.classList.add("zona-seleccionable");
+            const titulo = objetivo.getAttribute("data-tooltip-title");
+            const descripcion = objetivo.getAttribute("data-tooltip-description") || "";
             objetivo.setAttribute(
                 "aria-label",
-                `${objetivo.getAttribute("data-tooltip-title")}. ${objetivo.getAttribute("data-tooltip-description")}`
+                descripcion ? `${titulo}. ${descripcion}` : titulo
             );
         });
 
         function obtenerObjetivo(nodo) {
             return nodo instanceof Element ? nodo.closest("[data-tooltip-title]") : null;
         }
+
+        contenedor.addEventListener("click", (evento) => {
+            const objetivo = obtenerObjetivo(evento.target);
+            if (!objetivo) {
+                return;
+            }
+
+            if (objetivoSeleccionado === objetivo) {
+                objetivo.classList.remove("zona-seleccionada");
+                objetivoSeleccionado = null;
+                return;
+            }
+
+            if (objetivoSeleccionado) {
+                objetivoSeleccionado.classList.remove("zona-seleccionada");
+            }
+
+            objetivo.classList.add("zona-seleccionada");
+            objetivoSeleccionado = objetivo;
+        });
 
         function posicionarTooltip(x, y) {
             const margen = 8;
@@ -59,7 +83,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             objetivoActivo = objetivo;
             tituloTooltip.textContent = objetivo.getAttribute("data-tooltip-title");
-            descripcionTooltip.textContent = objetivo.getAttribute("data-tooltip-description");
+            const descripcion = objetivo.getAttribute("data-tooltip-description") || "";
+            descripcionTooltip.textContent = descripcion;
+            descripcionTooltip.hidden = !descripcion;
             objetivo.setAttribute("aria-describedby", "plano-tooltip");
             tooltip.hidden = false;
             tooltip.setAttribute("aria-hidden", "false");
