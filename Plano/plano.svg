@@ -201,7 +201,7 @@
     </g>
 
     <!-- ======================== PARQUE CENTRAL ======================== -->
-    <g id="zona-parque" class="zona-interactiva zona-parque" data-tooltip-title="Parque central" data-tooltip-description="Área verde y recreativa con tanque, quiosco y mobiliario.">
+    <g id="zona-parque" class="zona-interactiva zona-parque" data-tooltip-title="Parque central" data-tooltip-description="Área recreativa con tanque de agua, área de servicio y mobiliario.">
       <polygon
         class="zona-fill contorno-principal"
         points="540,102 742,108 734,299 596,294 535,283"
@@ -225,16 +225,16 @@
         stroke-width="1.2"
       />
 
-      <!-- Módulo superior izquierdo del parque -->
-      <g transform="translate(-30, -7)" data-tooltip-title="Tanque de agua" data-tooltip-description="Tanque de agua del parque.">
+      <!-- Área de servicio y limpieza -->
+      <g transform="translate(-30, -7)" data-tooltip-title="Área de servicio y limpieza" data-tooltip-description="Espacio destinado a las labores y el equipo de limpieza del conjunto.">
         <rect x="606" y="114" width="22" height="22" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" />
         <rect x="613" y="121" width="8" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" />
       </g>
 
 
 
-      <!-- Quiosco cuadrado con cubierta -->
-      <g data-tooltip-title="Quiosco" data-tooltip-description="Quiosco del parque.">
+      <!-- Tanque de agua del parque -->
+      <g data-tooltip-title="Tanque de agua" data-tooltip-description="Tanque de agua ubicado en el parque central.">
         <polygon points="607,232 645,234 644,272 606,270" fill="#ffffff" stroke="#0f172a" stroke-width="1.4" />
         <polyline points="607,232 613,225 650,227 645,234" fill="#ffffff" stroke="#0f172a" stroke-width="1.1" />
         <polyline points="650,227 649,264 644,272" fill="#ffffff" stroke="#0f172a" stroke-width="1.1" />
@@ -587,7 +587,7 @@
     </g>
 
     <!-- ===================================================================== -->
-    <!-- 6. ACCESOS Y ESCALERAS PERIMETRALES                                   -->
+    <!-- 6. ACCESOS Y PORTONES PERIMETRALES                                   -->
     <!-- ===================================================================== -->
     <g id="accesos-perimetrales">
       <!-- Entrantes superiores -->
@@ -596,11 +596,11 @@
       <rect x="794" y="97" width="36" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" data-tooltip-title="Cuarto de Aseo humano" data-tooltip-description="Puerta de acceso al cuarto de aseo humano." />
 
       <!-- Entrantes y gradas inferiores -->
-      <rect x="136" y="465" width="24" height="8" fill="url(#patron-escaleras)" stroke="#0f172a" stroke-width="1" data-tooltip-title="Escalera perimetral" data-tooltip-description="Acceso peatonal mediante escalones." />
+      <rect x="136" y="465" width="24" height="8" fill="url(#patron-escaleras)" stroke="#0f172a" stroke-width="1" data-tooltip-title="Portón de acceso" data-tooltip-description="Portón de acceso al conjunto residencial." />
       <rect x="291" y="453" width="38" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" data-tooltip-title="Cuarto de Aseo humano" data-tooltip-description="Puerta de acceso al cuarto de aseo humano." />
       <rect x="586" y="450" width="38" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" data-tooltip-title="Cuarto de Aseo humano" data-tooltip-description="Puerta de acceso al cuarto de aseo humano." />
       <rect x="788" y="447" width="38" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" data-tooltip-title="Cuarto de Aseo humano" data-tooltip-description="Puerta de acceso al cuarto de aseo humano." />
-      <rect x="904" y="455" width="32" height="8" fill="url(#patron-escaleras)" stroke="#0f172a" stroke-width="1" data-tooltip-title="Escalera perimetral" data-tooltip-description="Acceso peatonal mediante escalones." />
+      <rect x="904" y="455" width="32" height="8" fill="url(#patron-escaleras)" stroke="#0f172a" stroke-width="1" data-tooltip-title="Portón de acceso" data-tooltip-description="Portón de acceso al conjunto residencial." />
     </g>
 
     <!-- =========================================
