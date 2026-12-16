@@ -183,8 +183,8 @@
         stroke="#0f172a"
         stroke-width="1.4"
       />
-      <line x1="308" y1="242" x2="307" y2="284" stroke="#0f172a" stroke-width="1.1" />
-      <line x1="316" y1="242" x2="315" y2="284" stroke="#0f172a" stroke-width="1.1" />
+      <line x1="308" y1="242" x2="307" y2="289" stroke="#0f172a" stroke-width="1.1" />
+      <line x1="316" y1="242" x2="315" y2="289" stroke="#0f172a" stroke-width="1.1" />
 
       <polygon
         class="zona-fill contorno-principal"
@@ -299,8 +299,8 @@
         stroke="#0f172a"
         stroke-width="1.4"
       />
-      <line x1="516" y1="247" x2="515" y2="291" stroke="#0f172a" stroke-width="1.1" />
-      <line x1="524" y1="247" x2="523" y2="291" stroke="#0f172a" stroke-width="1.1" />
+      <line x1="516" y1="247" x2="515" y2="296" stroke="#0f172a" stroke-width="1.1" />
+      <line x1="524" y1="247" x2="523" y2="296" stroke="#0f172a" stroke-width="1.1" />
 
       <polygon
         class="zona-fill contorno-principal"
@@ -340,8 +340,8 @@
         stroke="#0f172a"
         stroke-width="1.4"
       />
-      <line x1="809" y1="259" x2="808" y2="303" stroke="#0f172a" stroke-width="1.1" />
-      <line x1="817" y1="259" x2="816" y2="303" stroke="#0f172a" stroke-width="1.1" />
+      <line x1="809" y1="259" x2="808" y2="307" stroke="#0f172a" stroke-width="1.1" />
+      <line x1="817" y1="259" x2="816" y2="307" stroke="#0f172a" stroke-width="1.1" />
 
       <polygon
         class="zona-fill contorno-principal"
@@ -385,8 +385,8 @@
         stroke="#0f172a"
         stroke-width="1.4"
       />
-      <line x1="306" y1="307" x2="305" y2="352" stroke="#0f172a" stroke-width="1.1" />
-      <line x1="314" y1="307" x2="313" y2="352" stroke="#0f172a" stroke-width="1.1" />
+      <line x1="306" y1="297" x2="305" y2="352" stroke="#0f172a" stroke-width="1.1" />
+      <line x1="314" y1="297" x2="313" y2="352" stroke="#0f172a" stroke-width="1.1" />
 
       <polygon
         class="zona-fill contorno-principal"
@@ -458,8 +458,8 @@
         stroke="#0f172a"
         stroke-width="1.4"
       />
-      <line x1="602" y1="311" x2="601" y2="356" stroke="#0f172a" stroke-width="1.1" />
-      <line x1="610" y1="311" x2="609" y2="356" stroke="#0f172a" stroke-width="1.1" />
+      <line x1="602" y1="307" x2="601" y2="356" stroke="#0f172a" stroke-width="1.1" />
+      <line x1="610" y1="307" x2="609" y2="356" stroke="#0f172a" stroke-width="1.1" />
 
       <polygon
         class="zona-fill contorno-principal"
@@ -509,8 +509,8 @@
         stroke="#0f172a"
         stroke-width="1.4"
       />
-      <line x1="804" y1="319" x2="803" y2="363" stroke="#0f172a" stroke-width="1.1" />
-      <line x1="812" y1="319" x2="811" y2="363" stroke="#0f172a" stroke-width="1.1" />
+      <line x1="804" y1="314" x2="803" y2="363" stroke="#0f172a" stroke-width="1.1" />
+      <line x1="812" y1="314" x2="811" y2="363" stroke="#0f172a" stroke-width="1.1" />
 
       <polygon
         class="zona-fill contorno-principal"
