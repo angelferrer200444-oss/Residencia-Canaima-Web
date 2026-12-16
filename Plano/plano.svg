@@ -273,16 +273,6 @@
 
     <!-- ======================== EDIFICIO 3 ======================== -->
     <g id="zona-edificio-3" class="zona-interactiva zona-edificio" data-tooltip-title="Edificio 3" data-tooltip-description="Bloque residencial.">
-      <!-- Sendero en V y árbol pequeño entre Edificio 1 y Edificio 3 -->
-      <polyline points="415,204 436,236 458,288" fill="none" stroke="#0f172a" stroke-width="1.1" />
-      <polyline points="421,200 442,232 465,288" fill="none" stroke="#0f172a" stroke-width="1.1" />
-      <path
-        d="M 414,168 C 410,160 420,152 428,157 C 436,152 446,160 442,168 C 448,176 440,186 431,183 C 422,188 411,180 414,168 Z"
-        fill="#ffffff"
-        stroke="#0f172a"
-        stroke-width="1.3"
-      />
-
       <polygon
         class="zona-fill contorno-principal"
         points="443,129 506,132 500,282 478,281 478,289 435,287"
