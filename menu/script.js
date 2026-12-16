@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 3. Hero Carousel System (3s rotation, preload & fallback a fondo verde)
     // -------------------------------------------------------------------------
     const heroCarouselImages = [
-        'menu/imagenes/photo_2026-11-18_16-37-37.jpg',
+        'menu/imagenes/IMG-20261215-WA0011.jpg',
         'menu/imagenes/photo_2026-11-18_16-37-37 (2).jpg',
         'menu/imagenes/photo_2026-11-18_16-37-37 (3).jpg'
     ];
