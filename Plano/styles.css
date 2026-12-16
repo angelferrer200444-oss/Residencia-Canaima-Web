@@ -7,18 +7,25 @@
 
 html,
 body {
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
+    width: 100%;
+    min-height: 100%;
     background-color: #ffffff;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
 }
 
 #contenedor-plano {
     width: 100%;
-    height: 100%;
+    height: 100vh;
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -28,10 +35,26 @@ svg#plano-svg {
     width: 100%;
     height: 100%;
     max-width: 100vw;
-    max-height: 100vh;
+    max-height: 100%;
     display: block;
     padding: 18px;
     user-select: none;
+}
+
+.plano-credito {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 14px 20px 20px;
+    color: #4b5563;
+    font: 13px/1.5 Arial, sans-serif;
+}
+
+.plano-credito a {
+    color: #315c3b;
 }
 
 .plano-tooltip {
@@ -471,6 +494,14 @@ svg#plano-svg {
     color: #85c988;
 }
 
+[data-theme="dark"] .plano-credito {
+    color: #e5ece6;
+}
+
+[data-theme="dark"] .plano-credito a {
+    color: #85c988;
+}
+
 [data-theme="dark"] svg#plano-svg [fill="#ffffff"],
 [data-theme="dark"] svg#plano-svg [fill="#f8fafc"],
 [data-theme="dark"] svg#plano-svg [fill="#f1f5f9"] {
@@ -516,6 +547,12 @@ svg#plano-svg {
         overflow-y: hidden;
         -webkit-overflow-scrolling: touch;
         touch-action: pan-x;
+    }
+
+    .plano-credito {
+        justify-content: flex-start;
+        padding-right: 16px;
+        padding-left: 16px;
     }
 
     svg#plano-svg {
