@@ -34,6 +34,35 @@ svg#plano-svg {
     user-select: none;
 }
 
+.plano-tooltip {
+    position: fixed;
+    z-index: 1001;
+    max-width: 260px;
+    padding: 10px 12px;
+    border: 1px solid #d5e3d7;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1f2937;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+    font: 13px/1.45 Arial, sans-serif;
+    pointer-events: none;
+}
+
+.plano-tooltip[hidden] {
+    display: none;
+}
+
+.plano-tooltip-title {
+    display: block;
+    margin-bottom: 3px;
+    color: #315c3b;
+    font-weight: 700;
+}
+
+.plano-tooltip-description {
+    display: block;
+}
+
 .back-button {
     position: fixed;
     top: 16px;
@@ -72,7 +101,11 @@ svg#plano-svg {
 
 /* Zonas interactivas puras con el mouse */
 .zona-interactiva {
-    cursor: pointer;
+    cursor: help;
+}
+
+#contenedor-plano svg [data-tooltip-title]:focus:not(:focus-visible) {
+    outline: none;
 }
 
 .zona-interactiva .zona-fill {
@@ -117,39 +150,6 @@ svg#plano-svg {
     stroke-width: 1.9;
 }
 
-/* Estado seleccionado (clic alternable sin textos ni modales) */
-.zona-edificio.seleccionada .zona-fill {
-    fill: #dbeafe;
-}
-.zona-edificio.seleccionada .contorno-principal {
-    stroke: #1e40af;
-    stroke-width: 2.3;
-}
-
-.zona-parque.seleccionada .zona-fill {
-    fill: #dcfce7;
-}
-.zona-parque.seleccionada .contorno-principal {
-    stroke: #166534;
-    stroke-width: 2.2;
-}
-
-.zona-cancha.seleccionada .zona-fill {
-    fill: #ffedd5;
-}
-.zona-cancha.seleccionada .contorno-principal {
-    stroke: #9a3412;
-    stroke-width: 2.3;
-}
-
-.zona-parking.seleccionada .zona-fill {
-    fill: #e2e8f0;
-}
-.zona-parking.seleccionada .contorno-principal {
-    stroke: #0f172a;
-    stroke-width: 2.2;
-}
-
 .zona-parking .arbol-parking {
     transition: fill 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease;
 }
@@ -158,12 +158,6 @@ svg#plano-svg {
     fill: #f1f5f9;
     stroke: #334155;
     stroke-width: 1.9;
-}
-
-.zona-parking.seleccionada .arbol-parking {
-    fill: #e2e8f0;
-    stroke: #0f172a;
-    stroke-width: 2.2;
 }
 
 /* =========================================
@@ -382,7 +376,7 @@ svg#plano-svg {
 
 /* Zonas interactivas puras con el mouse */
 .zona-interactiva {
-    cursor: pointer;
+    cursor: help;
     pointer-events: bounding-box;
 }
 
@@ -395,19 +389,20 @@ svg#plano-svg {
     pointer-events: none;
 }
 
-/* Al hacer clic (.seleccionada): se pinta el suelo/fondo, pero el árbol y los cuadritos de esa franja quedan blancos */
-#zona-parking-oeste.seleccionada path[d^="M 162,115"],
-#zona-parking-oeste.seleccionada rect[x="150"][y="72"],
-#zona-parking-oeste.seleccionada polygon[points^="154,302"],
-#zona-parking-oeste.seleccionada polygon[points^="155,349"],
-#zona-parking-oeste.seleccionada polygon[points^="156,397"] {
-    fill: #ffffff !important;
-}
-
 /* Modo oscuro compartido con el resto del sitio */
 [data-theme="dark"] body,
 [data-theme="dark"] #contenedor-plano {
     background-color: #121714;
+}
+
+[data-theme="dark"] .plano-tooltip {
+    border-color: #2b392f;
+    background: #1a221d;
+    color: #e5ece6;
+}
+
+[data-theme="dark"] .plano-tooltip-title {
+    color: #85c988;
 }
 
 [data-theme="dark"] svg#plano-svg [fill="#ffffff"],
@@ -446,48 +441,6 @@ svg#plano-svg {
 
 [data-theme="dark"] .zona-parking:hover .zona-fill {
     fill: #29343d;
-}
-
-[data-theme="dark"] .zona-edificio.seleccionada .zona-fill {
-    fill: #29456a;
-}
-
-[data-theme="dark"] .zona-edificio.seleccionada .contorno-principal {
-    stroke: #93c5fd;
-}
-
-[data-theme="dark"] .zona-parque.seleccionada .zona-fill {
-    fill: #294c32;
-}
-
-[data-theme="dark"] .zona-parque.seleccionada .contorno-principal {
-    stroke: #86efac;
-}
-
-[data-theme="dark"] .zona-cancha.seleccionada .zona-fill {
-    fill: #593923;
-}
-
-[data-theme="dark"] .zona-cancha.seleccionada .contorno-principal {
-    stroke: #fdba74;
-}
-
-[data-theme="dark"] .zona-parking.seleccionada .zona-fill,
-[data-theme="dark"] .zona-parking.seleccionada .arbol-parking {
-    fill: #34434e;
-}
-
-[data-theme="dark"] .zona-parking.seleccionada .contorno-principal,
-[data-theme="dark"] .zona-parking.seleccionada .arbol-parking {
-    stroke: #cbd5e1;
-}
-
-[data-theme="dark"] #zona-parking-oeste.seleccionada path[d^="M 162,115"],
-[data-theme="dark"] #zona-parking-oeste.seleccionada rect[x="150"][y="72"],
-[data-theme="dark"] #zona-parking-oeste.seleccionada polygon[points^="154,302"],
-[data-theme="dark"] #zona-parking-oeste.seleccionada polygon[points^="155,349"],
-[data-theme="dark"] #zona-parking-oeste.seleccionada polygon[points^="156,397"] {
-    fill: #1a221d !important;
 }
 
 @media (max-width: 768px) {
