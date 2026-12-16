@@ -34,6 +34,42 @@ svg#plano-svg {
     user-select: none;
 }
 
+.back-button {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #d5e3d7;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #548c60;
+    font-size: 28px;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.back-button:hover {
+    background: #dceede;
+    border-color: #79ad80;
+    color: #315c3b;
+    transform: translateX(-4px);
+    box-shadow: 0 4px 12px rgba(48, 91, 57, 0.12);
+}
+
+.back-button:active {
+    transform: scale(0.92);
+}
+
+.back-button:focus-visible {
+    outline: 2px solid #548c60;
+    outline-offset: 3px;
+}
+
 /* Zonas interactivas puras con el mouse */
 .zona-interactiva {
     cursor: pointer;
