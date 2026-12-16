@@ -453,3 +453,21 @@ svg#plano-svg {
 [data-theme="dark"] #zona-parking-oeste.seleccionada polygon[points^="156,397"] {
     fill: #1a221d !important;
 }
+
+@media (max-width: 768px) {
+    #contenedor-plano {
+        justify-content: flex-start;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x;
+    }
+
+    svg#plano-svg {
+        width: 250vw;
+        height: auto;
+        max-width: none;
+        max-height: none;
+        flex: 0 0 auto;
+    }
+}
