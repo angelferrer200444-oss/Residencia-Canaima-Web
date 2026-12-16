@@ -578,16 +578,13 @@
         <line x1="899" y1="423" x2="928" y2="424" />
       </g>
 
-      <!-- Escalinata / rampa superior derecha -->
-      <polygon points="942,100 968,101 974,186 947,185" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" />
-      <g stroke="#0f172a" stroke-width="0.9">
+      <!-- Puestos en el espacio superior derecho -->
+      <g stroke="#0f172a" stroke-width="1">
         <line x1="943" y1="112" x2="968" y2="113" />
-        <line x1="944" y1="122" x2="969" y2="123" />
-        <line x1="944" y1="132" x2="970" y2="133" />
-        <line x1="945" y1="142" x2="970" y2="143" />
-        <line x1="946" y1="152" x2="971" y2="153" />
-        <line x1="946" y1="162" x2="972" y2="163" />
-        <line x1="947" y1="172" x2="973" y2="173" />
+        <line x1="944" y1="133" x2="970" y2="134" />
+        <line x1="946" y1="154" x2="971" y2="155" />
+        <line x1="947" y1="175" x2="973" y2="176" />
+        <line x1="948" y1="196" x2="974" y2="197" />
       </g>
 
       <!-- Puestos columna externa derecha -->
@@ -596,6 +593,7 @@
         <line x1="956" y1="242" x2="978" y2="243" />
         <line x1="957" y1="264" x2="980" y2="265" />
         <line x1="958" y1="286" x2="981" y2="287" />
+        <line x1="959" y1="308" x2="982" y2="309" />
         <line x1="960" y1="335" x2="984" y2="336" />
         <line x1="961" y1="355" x2="986" y2="356" />
         <line x1="962" y1="375" x2="987" y2="376" />
@@ -604,8 +602,6 @@
         <line x1="965" y1="435" x2="991" y2="436" />
       </g>
 
-      <!-- Módulo saliente inferior derecho -->
-      <polygon points="938,312 960,313 962,344 940,343" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" />
     </g>
 
     <!-- ===================================================================== -->
