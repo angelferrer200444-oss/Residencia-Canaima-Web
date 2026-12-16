@@ -477,6 +477,11 @@
     <g id="zona-edificio-6" class="zona-interactiva zona-edificio">
       <!-- Escalinata y árbol entre Edificio 4 y Edificio 6 -->
       <rect x="696" y="314" width="38" height="22" fill="url(#patron-escaleras)" stroke="#0f172a" stroke-width="1.1" />
+      <g transform="translate(700,347) scale(0.65) translate(-606,-225)" pointer-events="none">
+        <polygon points="607,232 645,234 644,272 606,270" fill="#ffffff" stroke="#0f172a" stroke-width="1.4" />
+        <polyline points="607,232 613,225 650,227 645,234" fill="#ffffff" stroke="#0f172a" stroke-width="1.1" />
+        <polyline points="650,227 649,264 644,272" fill="#ffffff" stroke="#0f172a" stroke-width="1.1" />
+      </g>
       <path d="M 704,402 C 701,396 709,391 714,395 C 720,391 727,396 723,403 C 727,409 720,415 714,412 C 707,415 700,409 704,402 Z"
         fill="#ffffff" stroke="#0f172a" stroke-width="1.2" />
 
