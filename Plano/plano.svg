@@ -41,16 +41,16 @@
            y lindero derecho inclinado hacia adentro en la base -->
       <path
         d="M 88,52
-           L 310,61 L 310,73 L 358,75 L 358,63
+           L 288,61 L 288,73 L 336,75 L 336,63
            L 495,69 L 495,82 L 544,84 L 544,71
            L 788,82 L 788,95 L 836,97 L 836,84
            L 948,89
            Q 976,91 982,118
            L 1004,442
            Q 1006,464 982,465
-           L 838,468 L 838,456 L 792,457 L 792,469
+           L 830,468 L 830,456 L 784,457 L 784,469
            L 628,471 L 628,459 L 580,460 L 580,472
-           L 354,474 L 354,462 L 304,463 L 304,475
+           L 335,474 L 335,462 L 285,463 L 285,475
            L 105,476
            Q 76,476 74,446
            L 56,82
@@ -64,16 +64,16 @@
       <!-- Contorno interior de muro/acera perimetral -->
       <path
         d="M 92,62
-           L 304,70 L 304,84 L 364,86 L 364,73
+           L 282,70 L 282,84 L 342,86 L 342,73
            L 489,78 L 489,93 L 550,95 L 550,81
            L 782,91 L 782,106 L 842,108 L 842,94
            L 942,99
            Q 966,101 971,124
            L 992,436
            Q 993,453 975,454
-           L 844,457 L 844,444 L 786,445 L 786,458
+           L 836,457 L 836,444 L 778,445 L 778,458
            L 634,460 L 634,447 L 574,448 L 574,461
-           L 360,463 L 360,450 L 298,451 L 298,464
+           L 341,463 L 341,450 L 279,451 L 279,464
            L 110,465
            Q 86,465 84,440
            L 67,86
@@ -589,15 +589,15 @@
     <!-- ===================================================================== -->
     <g id="accesos-perimetrales" pointer-events="none">
       <!-- Entrantes superiores -->
-      <rect x="316" y="75" width="36" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" />
+      <rect x="294" y="75" width="36" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" />
       <rect x="501" y="84" width="36" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" />
       <rect x="794" y="97" width="36" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" />
 
       <!-- Entrantes y gradas inferiores -->
       <rect x="136" y="465" width="24" height="8" fill="url(#patron-escaleras)" stroke="#0f172a" stroke-width="1" />
-      <rect x="310" y="453" width="38" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" />
+      <rect x="291" y="453" width="38" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" />
       <rect x="586" y="450" width="38" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" />
-      <rect x="796" y="447" width="38" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" />
+      <rect x="788" y="447" width="38" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1" />
       <rect x="904" y="455" width="32" height="8" fill="url(#patron-escaleras)" stroke="#0f172a" stroke-width="1" />
     </g>
 
