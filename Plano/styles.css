@@ -127,10 +127,6 @@ svg#plano-svg {
 }
 
 /* Zonas interactivas puras con el mouse */
-.zona-interactiva {
-    cursor: help;
-}
-
 #contenedor-plano svg [data-tooltip-title]:focus:not(:focus-visible) {
     outline: none;
 }
@@ -230,16 +226,6 @@ svg#plano-svg {
 
 .zona-patio:hover .contorno-principal {
     stroke: #15803d;
-    stroke-width: 1.9;
-}
-
-.zona-parking .arbol-parking {
-    transition: fill 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease;
-}
-
-.zona-parking:hover .arbol-parking {
-    fill: #f1f5f9;
-    stroke: #334155;
     stroke-width: 1.9;
 }
 
@@ -346,7 +332,6 @@ svg#plano-svg {
     animation: activarGrupoHumo 1.55s ease-out forwards;
 }
 
-.humo-titulo        { animation-delay: 0.2s;  --delay: 0.2s;  }
 .humo-parking-oeste { animation-delay: 0.75s; --delay: 0.75s; }
 .humo-edif-1        { animation-delay: 1.15s; --delay: 1.15s; }
 .humo-edif-3        { animation-delay: 1.55s; --delay: 1.55s; }

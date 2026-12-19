@@ -8,24 +8,18 @@
     --bg-page: #dde9e2;
     --hero-primary: #387b55;
     --hero-gradient: linear-gradient(110deg, #2d6b47 0%, #387b55 50%, #4d9a6e 100%);
-    --arrow-green: #33734e;
-    
-    /* Search Tag / Pill Colors (4-step harmonious green progression) */
-    --tag-green-1: #82c49e;
-    --tag-green-2: #52a377;
-    --tag-green-3: #347d54;
+
+    /* Search Tag / Pill Colors */
     --tag-dark: #2d6b47;
 
     /* Sticker / Action Card Colors */
     --sticker-top: #347d54;
     --sticker-bottom: #2d6b47;
-    --close-btn-bg: #1c3325;
 
     /* Text & Neutral Colors */
     --text-primary: #1d2b22;
     --text-secondary: #5f7466;
     --text-light: #ffffff;
-    --border-dark: #1d2b22;
     --card-white: #ebf4ee;
     --card-border: rgba(45, 107, 71, 0.22);
 
@@ -50,7 +44,6 @@
     --text-secondary: #90a898;
     --card-white: #1b251e;
     --card-border: rgba(255, 255, 255, 0.08);
-    --border-dark: #edf6f0;
     
     --hero-gradient: linear-gradient(110deg, #1c442c 0%, #255b3b 50%, #2f734b 100%);
     --tag-dark: #1e3828;
@@ -988,24 +981,6 @@ body.intro-active .character-card {
     transform: translateX(2px) scale(0.99);
 }
 
-.search-icon {
-    flex-shrink: 0;
-    opacity: 0.9;
-}
-
-/* Green progression for pills */
-.tag-pink-light {
-    background-color: var(--tag-green-1);
-}
-
-.tag-pink-medium {
-    background-color: var(--tag-green-2);
-}
-
-.tag-pink-deep {
-    background-color: var(--tag-green-3);
-}
-
 .tag-dark {
     background-color: var(--tag-dark);
 }
@@ -1368,46 +1343,6 @@ body.intro-active .character-card {
    6. Button & Hero Entrance Animations on Page Load / Reload (Animaciones de entrada)
    ========================================================================== */
 
-/* Hero Banner & Titles Entrance (Más lento, elegante y prominente para resaltar) */
-@keyframes heroCardEntrance {
-    0% {
-        opacity: 0;
-        transform: translateY(18px) scale(0.985);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-@keyframes heroEyebrowEntrance {
-    0% {
-        opacity: 0;
-        transform: translateY(14px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes heroTitleEntrance {
-    0% {
-        opacity: 0;
-        transform: translateY(26px) scale(0.94);
-    }
-    65% {
-        opacity: 1;
-        transform: translateY(-2px) scale(1.008);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-
-
 .hero-eyebrow {
     display: inline-block;
 }
@@ -1598,11 +1533,6 @@ body.buttons-entered .characters-col > :nth-child(3) { animation: buttonEntrance
         text-align: center;
     }
 
-    .search-tag .search-icon {
-        width: 18px;
-        height: 18px;
-    }
-
     .stickers-col {
         padding-top: 0;
         flex-direction: row;
@@ -1753,11 +1683,6 @@ body.buttons-entered .characters-col > :nth-child(3) { animation: buttonEntrance
         font-weight: 700;
         justify-content: center;
         text-align: center;
-    }
-
-    .search-tag .search-icon {
-        width: 20px;
-        height: 20px;
     }
 
     .stickers-col {
