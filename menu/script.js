@@ -83,17 +83,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // -------------------------------------------------------------------------
-    // 3. Hero Carousel System (3s rotation, preload & fallback a fondo verde)
+    // 3. Hero Carousel System (3s rotation, carga escalonada & fallback a fondo verde)
     // -------------------------------------------------------------------------
-    const heroCarouselImages = [
-        'menu/imagenes/IMG-20261215-WA0011.jpg',
-        'menu/imagenes/photo_2026-11-18_16-37-37 (2).jpg',
-        'menu/imagenes/photo_2026-11-18_16-37-37 (3).jpg'
-    ];
-
     const heroSlides = document.querySelectorAll('.hero-carousel-slide');
     const introSlide = document.getElementById('introCarouselSlide');
-    const loadedSlideIndices = new Set();
+    const loadedSlideIndices = new Set([0]);
     let currentHeroSlide = 0;
 
     function markSlideAsLoaded(index) {
@@ -106,25 +100,35 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Precargar las 3 imágenes empezando por la primera (para la animación de aparición)
-    function preloadHeroImages() {
-        heroCarouselImages.forEach((src, idx) => {
-            const img = new Image();
-            img.onload = () => markSlideAsLoaded(idx);
-            img.onerror = () => {
-                // Fallback automático: permanece sin clase .is-loaded mostrando el fondo verde original
-                console.warn(`[Hero Carousel] Fallo al cargar imagen ${idx + 1}: ${src}`);
-            };
-            img.src = src;
-            // Si la imagen ya fue cargada por el navegador (ej: <link rel="preload"> o caché)
-            if (img.complete && img.naturalWidth > 0) {
-                markSlideAsLoaded(idx);
-            }
+    function loadHeroSlide(index) {
+        const slide = heroSlides[index];
+        if (!slide || loadedSlideIndices.has(index)) return;
+        const src = slide.getAttribute('data-bg');
+        if (!src) return;
+
+        slide.style.backgroundImage = `url('${src}')`;
+        slide.removeAttribute('data-bg');
+
+        const img = new Image();
+        img.onload = () => markSlideAsLoaded(index);
+        img.onerror = () => {
+            console.warn(`[Hero Carousel] Fallo al cargar imagen ${index + 1}: ${src}`);
+        };
+        img.src = src;
+        if (img.complete && img.naturalWidth > 0) {
+            markSlideAsLoaded(index);
+        }
+    }
+
+    function preloadDeferredHeroImages() {
+        heroSlides.forEach((_, idx) => {
+            if (idx > 0) loadHeroSlide(idx);
         });
     }
 
     function goToHeroSlide(nextIndex) {
         if (!heroSlides || heroSlides.length === 0) return;
+        loadHeroSlide(nextIndex);
         heroSlides.forEach((slide, idx) => {
             if (idx === nextIndex) {
                 slide.classList.add('active');
@@ -146,8 +150,12 @@ document.addEventListener('DOMContentLoaded', () => {
         onAvanzar: advanceHeroSlide
     });
 
-    // Iniciar precarga inmediata y activar ciclo de 3 segundos
-    preloadHeroImages();
+    // Cargar las imágenes secundarias después del pintado inicial para no competir con el LCP
+    if (document.readyState === 'complete') {
+        setTimeout(preloadDeferredHeroImages, 300);
+    } else {
+        window.addEventListener('load', () => setTimeout(preloadDeferredHeroImages, 300), { once: true });
+    }
     heroAutoCarrusel.iniciar();
 
     // -------------------------------------------------------------------------
@@ -235,6 +243,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function actualizarPosicion() {
+            if (currentIndex === 0) {
+                track.style.transform = 'translateX(0px)';
+                return;
+            }
             const firstSlide = track.querySelector(slideSelector);
             const slideWidth = firstSlide ? firstSlide.offsetWidth : viewport.clientWidth;
             const shift = currentIndex * (slideWidth + gap);
@@ -274,8 +286,9 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        window.addEventListener('resize', actualizarPosicion);
-        actualizarPosicion();
+        window.addEventListener('resize', () => {
+            if (currentIndex > 0) actualizarPosicion();
+        }, { passive: true });
         if (autoCarrusel) autoCarrusel.iniciar();
 
         return { actualizarPosicion, mover };
@@ -382,13 +395,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Bloquear desplazamiento mientras dura la intro
         document.body.classList.add('intro-active');
-        window.scrollTo(0, 0);
+        if (window.scrollY !== 0) {
+            window.scrollTo(0, 0);
+        }
 
         async function startDocking() {
-            // Asegurar que las fuentes web estén listas para mediciones exactas
+            // Esperar las fuentes como máximo 400 ms para no frenar la intro en redes móviles lentas
             if (document.fonts && document.fonts.ready) {
                 try {
-                    await document.fonts.ready;
+                    await Promise.race([
+                        document.fonts.ready,
+                        new Promise((resolve) => setTimeout(resolve, 400))
+                    ]);
                 } catch (e) {}
             }
 

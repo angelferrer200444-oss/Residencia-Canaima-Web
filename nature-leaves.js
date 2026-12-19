@@ -48,9 +48,9 @@
         ];
 
         function resize() {
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
             width = window.innerWidth;
             height = window.innerHeight;
+            dpr = width < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
             canvas.width = Math.floor(width * dpr);
             canvas.height = Math.floor(height * dpr);
             canvas.style.width = `${width}px`;
@@ -284,7 +284,12 @@
             }
         }
 
-        animate();
+        const startAnimation = () => animate();
+        if (typeof window.requestIdleCallback === 'function') {
+            window.requestIdleCallback(startAnimation, { timeout: 300 });
+        } else {
+            setTimeout(startAnimation, 150);
+        }
     }
 
     if (document.readyState === 'loading') {

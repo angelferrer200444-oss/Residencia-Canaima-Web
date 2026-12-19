@@ -4,14 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Condominio Residencia Canaima</title>
-    <!-- Preload Carousel Images (Iniciando por la primera para la animación de entrada) -->
-    <link rel="preload" as="image" href="menu/imagenes/IMG-20261215-WA0011.jpg">
-    <link rel="preload" as="image" href="menu/imagenes/photo_2026-11-18_16-37-37%20(2).jpg">
-    <link rel="preload" as="image" href="menu/imagenes/photo_2026-11-18_16-37-37%20(3).jpg">
-    <!-- Google Fonts -->
+    <!-- Preload solo de la 1.ª imagen del carrusel para no saturar la red inicial -->
+    <link rel="preload" as="image" href="menu/imagenes/IMG-20261215-WA0011.jpg" fetchpriority="high">
+    <!-- Google Fonts (carga no bloqueante) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="menu/style.css">
     <script src="theme.js"></script>
 </head>
@@ -21,7 +20,7 @@
         <div class="intro-backdrop" id="introBackdrop">
             <!-- Carrusel de fondo en animación de aparición (Empieza con la primera imagen precargada) -->
             <div class="intro-carousel" id="introCarousel">
-                <div class="intro-carousel-slide" id="introCarouselSlide" style="background-image: url('menu/imagenes/IMG-20261215-WA0011.jpg');"></div>
+                <div class="intro-carousel-slide is-loaded" id="introCarouselSlide" style="background-image: url('menu/imagenes/IMG-20261215-WA0011.jpg');"></div>
                 <div class="intro-carousel-overlay"></div>
             </div>
             <div class="intro-bg-shapes">
@@ -88,9 +87,9 @@
             <div class="hero-card hero-card-centered" id="heroCard">
                 <!-- Carrusel de Imágenes de Fondo (Ciclo de 3 segundos con fallback a fondo verde) -->
                 <div class="hero-carousel" id="heroCarousel" aria-hidden="true">
-                    <div class="hero-carousel-slide active" data-index="0" style="background-image: url('menu/imagenes/IMG-20261215-WA0011.jpg');"></div>
-                    <div class="hero-carousel-slide" data-index="1" style="background-image: url('menu/imagenes/photo_2026-11-18_16-37-37%20(2).jpg');"></div>
-                    <div class="hero-carousel-slide" data-index="2" style="background-image: url('menu/imagenes/photo_2026-11-18_16-37-37%20(3).jpg');"></div>
+                    <div class="hero-carousel-slide active is-loaded" data-index="0" style="background-image: url('menu/imagenes/IMG-20261215-WA0011.jpg');"></div>
+                    <div class="hero-carousel-slide" data-index="1" data-bg="menu/imagenes/photo_2026-11-18_16-37-37%20(2).jpg"></div>
+                    <div class="hero-carousel-slide" data-index="2" data-bg="menu/imagenes/photo_2026-11-18_16-37-37%20(3).jpg"></div>
                     <div class="hero-carousel-overlay"></div>
                 </div>
 
@@ -380,8 +379,8 @@
     <!-- Notification Toast -->
     <div class="toast" id="toastMessage"></div>
 
-    <script src="nature-leaves.js"></script>
-    <script src="Noticias/noticias.js"></script>
-    <script src="menu/script.js"></script>
+    <script defer src="nature-leaves.js"></script>
+    <script defer src="Noticias/noticias.js"></script>
+    <script defer src="menu/script.js"></script>
 </body>
 </html>
