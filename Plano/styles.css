@@ -544,6 +544,160 @@ svg#plano-svg {
   margin-top: -60px;        /* lo sube 40px sin afectar a otros elementos */
 }
 
+.zoom-toggle {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+    border: 1px solid #d5e3d7;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+
+    color: #387b55;
+    line-height: 1;
+
+    cursor: pointer;
+    z-index: 9999;
+    outline: none;
+
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.zoom-toggle .zoom-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.zoom-toggle:hover {
+    transform: translateY(-3px) scale(1.06);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+.zoom-toggle:active {
+    transform: scale(0.92);
+}
+
+.zoom-menu {
+    position: fixed;
+    bottom: 78px;
+    left: 24px;
+    z-index: 9999;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+
+    background: #ffffff;
+    border: 1px solid #d5e3d7;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.zoom-menu[hidden] {
+    display: none;
+}
+
+.zoom-option-btn {
+    min-width: 44px;
+    height: 36px;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: #387b55;
+    font: 700 18px/1 Arial, sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.zoom-option-btn.zoom-reset-btn {
+    font-size: 13px;
+    font-weight: 700;
+    height: 30px;
+    min-width: 52px;
+}
+
+.zoom-option-btn:hover:not(:disabled) {
+    background: #dceede;
+    color: #315c3b;
+}
+
+.zoom-option-btn:active:not(:disabled) {
+    transform: scale(0.94);
+}
+
+.zoom-option-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.zoom-option-btn.zoom-reset-btn:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+[data-theme="dark"] .zoom-toggle,
+[data-theme="dark"] .zoom-menu {
+    background: #1a221d;
+    border-color: #2b392f;
+    color: #e3f5eb;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .zoom-toggle:hover {
+    background: #233227;
+    border-color: #5ea364;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="dark"] .zoom-option-btn {
+    color: #e3f5eb;
+}
+
+[data-theme="dark"] .zoom-option-btn:hover:not(:disabled) {
+    background: #233227;
+    color: #9dd9b5;
+}
+
+body.plano-zoomed #contenedor-plano {
+    overflow: auto;
+    align-items: flex-start;
+    justify-content: flex-start;
+    cursor: grab;
+}
+
+body.plano-zoomed #contenedor-plano.is-panning,
+body.plano-zoomed #contenedor-plano.is-panning * {
+    cursor: grabbing !important;
+    user-select: none;
+}
+
+body.plano-zoomed svg#plano-svg,
+body.plano-zoomed-out svg#plano-svg {
+    width: var(--plano-zoom, 100%);
+    height: var(--plano-zoom, 100%);
+    max-width: none;
+    max-height: none;
+    flex: 0 0 auto;
+}
+
 @media (max-width: 768px) {
     html {
         width: 100%;
@@ -564,14 +718,14 @@ svg#plano-svg {
         flex: 1 1 0;               /* ← crece hasta llenar el alto disponible */
         min-height: 0;             /* ← imprescindible para que flexbox encoja */
         height: auto;              /* ← anula el 100vh global */
-        width: 350vw;
+        width: var(--plano-zoom-mobile, 350vw);
         overflow: visible;
         justify-content: flex-start;
         align-items: stretch;      /* el SVG se estira en vertical */
     }
 
     svg#plano-svg {
-        width: 100%;               /* = 350vw heredado del padre */
+        width: 100%;               /* heredado del padre */
         height: 100%;              /* ← llena el alto del contenedor */
         max-width: none;
         max-height: none;
@@ -581,7 +735,7 @@ svg#plano-svg {
 
     .plano-credito {
         flex: 0 0 auto;
-        width: 350vw;
+        width: var(--plano-zoom-mobile, 350vw);
         justify-content: center;
         align-items: center;
         gap: 6px;
@@ -596,6 +750,20 @@ svg#plano-svg {
 
     .plano-credito a {
         flex: 0 0 auto;
+    }
+
+    .zoom-menu {
+        bottom: 68px;
+        left: 18px;
+    }
+
+    .zoom-toggle {
+        position: fixed !important;
+        bottom: 18px !important;
+        left: 18px !important;
+        width: 42px;
+        height: 42px;
+        z-index: 9999 !important;
     }
 
     .theme-toggle {

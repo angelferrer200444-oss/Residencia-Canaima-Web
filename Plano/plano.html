@@ -47,6 +47,15 @@
   <!-- JavaScript principal -->
   <script src="plano.js"></script>
 
+  <div class="zoom-menu" id="zoomMenu" role="group" aria-label="Opciones de zoom" hidden>
+    <button class="zoom-option-btn" id="zoomInBtn" type="button" aria-label="Acercar 25%" title="Acercar +25%">+</button>
+    <button class="zoom-option-btn zoom-reset-btn" id="zoomResetBtn" type="button" aria-label="Restablecer zoom" title="Restablecer zoom">100%</button>
+    <button class="zoom-option-btn" id="zoomOutBtn" type="button" aria-label="Alejar 25%" title="Alejar -25%">−</button>
+  </div>
+
+  <button class="zoom-toggle" id="zoomToggleBtn" type="button"
+    aria-label="Opciones de zoom" title="Opciones de zoom" aria-expanded="false" aria-controls="zoomMenu"></button>
+
   <button class="theme-toggle" type="button"
     aria-label="Cambiar modo" title="Cambiar modo"></button>
 
