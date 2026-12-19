@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Condominio Residencia Canaima</title>
-    <!-- Preload solo de la 1.ª imagen del carrusel -->
-    <link rel="preload" as="image" href="menu/imagenes/IMG-20261215-WA0011.jpg" fetchpriority="high">
+    <!-- Preload solo de la 1.ª imagen del carrusel según tamaño de pantalla -->
+    <link rel="preload" as="image" href="menu/imagenes/IMG_20261215_153958_731-mobile.webp" media="(max-width: 640px)" fetchpriority="high">
+    <link rel="preload" as="image" href="menu/imagenes/IMG_20261215_153958_731.webp" media="(min-width: 641px)" fetchpriority="high">
     <!-- Aplicar tema inicial sin bloquear el renderizado -->
     <script>try{var t=localStorage.getItem('residencia-canaima-theme');document.documentElement.setAttribute('data-theme',(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))}catch(e){}</script>
     <!-- Google Fonts (carga no bloqueante) -->
@@ -90,8 +91,8 @@
                 <!-- Carrusel de Imágenes de Fondo (Ciclo de 3 segundos con fallback a fondo verde) -->
                 <div class="hero-carousel" id="heroCarousel" aria-hidden="true">
                     <div class="hero-carousel-slide hero-slide-0 active is-loaded" data-index="0"></div>
-                    <div class="hero-carousel-slide" data-index="1" data-bg="menu/imagenes/photo_2026-11-18_16-37-37%20(2).jpg"></div>
-                    <div class="hero-carousel-slide" data-index="2" data-bg="menu/imagenes/photo_2026-11-18_16-37-37%20(3).jpg"></div>
+                    <div class="hero-carousel-slide" data-index="1" data-bg="menu/imagenes/photo_2026-11-18_16-37-37-2.webp" data-bg-mobile="menu/imagenes/photo_2026-11-18_16-37-37-2-mobile.webp"></div>
+                    <div class="hero-carousel-slide" data-index="2" data-bg="menu/imagenes/photo_2026-11-18_16-37-37-3.webp" data-bg-mobile="menu/imagenes/photo_2026-11-18_16-37-37-3-mobile.webp"></div>
                     <div class="hero-carousel-overlay"></div>
                 </div>
 
