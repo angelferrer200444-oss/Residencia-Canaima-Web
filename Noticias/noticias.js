@@ -36,15 +36,32 @@ window.CanaimaNoticias = [
     }
 ];
 
-document.addEventListener("DOMContentLoaded", () => {
-    const newsList = document.getElementById("newsList");
-    if (!newsList) return;
-
+window.CanaimaAbrirNoticia = (noticia) => {
     const newsDialog = document.getElementById("newsDialog");
-    const newsDialogClose = document.getElementById("newsDialogClose");
     const newsDialogDate = document.getElementById("newsDialogDate");
     const newsDialogTitle = document.getElementById("newsDialogTitle");
     const newsDialogDescription = document.getElementById("newsDialogDescription");
+    if (!newsDialog || !noticia) return;
+
+    if (newsDialogDate) newsDialogDate.textContent = noticia.date;
+    if (newsDialogTitle) newsDialogTitle.textContent = noticia.fullTitle;
+    if (newsDialogDescription) newsDialogDescription.textContent = noticia.fullText;
+    newsDialog.showModal();
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+    const newsDialog = document.getElementById("newsDialog");
+    const newsDialogClose = document.getElementById("newsDialogClose");
+
+    if (newsDialog && newsDialogClose) {
+        newsDialogClose.addEventListener("click", () => newsDialog.close());
+        newsDialog.addEventListener("click", (event) => {
+            if (event.target === newsDialog) newsDialog.close();
+        });
+    }
+
+    const newsList = document.getElementById("newsList");
+    if (!newsList) return;
 
     window.CanaimaNoticias.forEach((noticia) => {
         const article = document.createElement("article");
@@ -68,21 +85,11 @@ document.addEventListener("DOMContentLoaded", () => {
         card.className = "news-card";
         card.type = "button";
         card.setAttribute("aria-label", `Leer noticia: ${noticia.fullTitle}`);
-        card.addEventListener("click", () => {
-            newsDialogDate.textContent = noticia.date;
-            newsDialogTitle.textContent = noticia.fullTitle;
-            newsDialogDescription.textContent = noticia.fullText;
-            newsDialog.showModal();
-        });
+        card.addEventListener("click", () => window.CanaimaAbrirNoticia(noticia));
 
         details.append(date, title);
         card.append(thumbnail, details);
         article.appendChild(card);
         newsList.appendChild(article);
-    });
-
-    newsDialogClose.addEventListener("click", () => newsDialog.close());
-    newsDialog.addEventListener("click", (event) => {
-        if (event.target === newsDialog) newsDialog.close();
     });
 });

@@ -1262,6 +1262,80 @@ body.intro-active .character-card {
 }
 
 /* ==========================================================================
+   4.1 News Dialog (Compartido con Noticias/index.html)
+   ========================================================================== */
+.news-dialog {
+    background: var(--card-white);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    margin: auto;
+    max-height: min(80vh, 640px);
+    max-width: 620px;
+    overflow: auto;
+    padding: 0;
+    width: calc(100% - 32px);
+}
+
+.news-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.58);
+    backdrop-filter: blur(3px);
+}
+
+.news-dialog-content {
+    padding: 28px;
+    position: relative;
+}
+
+.news-date {
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    margin: 0 0 5px;
+}
+
+.news-dialog-content h2 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 0 40px 14px 0;
+}
+
+.news-dialog-close {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    font-size: 1.8rem;
+    height: 36px;
+    justify-content: center;
+    line-height: 1;
+    position: absolute;
+    right: 14px;
+    top: 12px;
+    width: 36px;
+}
+
+.news-dialog-close:hover {
+    background: rgba(56, 123, 85, 0.14);
+}
+
+.news-description {
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin: 0;
+}
+
+@media (max-width: 560px) {
+    .news-dialog-content {
+        padding: 24px 20px;
+    }
+}
+
+/* ==========================================================================
    5. Toast Notification
    ========================================================================== */
 .toast {

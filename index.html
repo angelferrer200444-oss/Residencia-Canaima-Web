@@ -365,6 +365,18 @@
         </div>
     </div>
 
+    <!-- News Dialog (Misma interfaz que Noticias/index.html) -->
+    <dialog class="news-dialog" id="newsDialog" aria-labelledby="newsDialogTitle">
+        <div class="news-dialog-content">
+            <button class="news-dialog-close" id="newsDialogClose" type="button" aria-label="Cerrar noticia">
+                <span aria-hidden="true">&times;</span>
+            </button>
+            <p class="news-date" id="newsDialogDate"></p>
+            <h2 id="newsDialogTitle"></h2>
+            <p class="news-description" id="newsDialogDescription"></p>
+        </div>
+    </dialog>
+
     <!-- Notification Toast -->
     <div class="toast" id="toastMessage"></div>
 
