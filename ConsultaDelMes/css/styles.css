@@ -90,7 +90,7 @@ h1, h2, p {
     border-radius: 12px;
 
     background: var(--surface);
-    color: var(--accent);
+    color: var(--header-ink);
 
     font-size: 28px;
     cursor: pointer;
