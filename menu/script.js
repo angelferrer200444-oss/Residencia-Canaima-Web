@@ -100,18 +100,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    const heroSlideMobileQuery = window.matchMedia('(max-width: 640px)');
-
     function loadHeroSlide(index) {
         const slide = heroSlides[index];
         if (!slide || loadedSlideIndices.has(index)) return;
-        const src = (heroSlideMobileQuery.matches && slide.getAttribute('data-bg-mobile'))
-            || slide.getAttribute('data-bg');
+        const src = slide.getAttribute('data-bg');
         if (!src) return;
 
         slide.style.backgroundImage = `url('${src}')`;
         slide.removeAttribute('data-bg');
-        slide.removeAttribute('data-bg-mobile');
 
         const img = new Image();
         img.onload = () => markSlideAsLoaded(index);
