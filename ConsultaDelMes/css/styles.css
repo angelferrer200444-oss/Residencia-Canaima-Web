@@ -9,7 +9,7 @@
     --surface: #ffffff;
 
     --ink: #26372c;
-    --muted: #718276;
+    --muted: #495a4e;
 
     --line: #d5e3d7;
 
@@ -114,7 +114,7 @@ h1, h2, p {
 
 .header-info .eyebrow {
     margin-bottom: 7px;
-    color: var(--accent);
+    color: var(--header-ink);
     font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 0.13em;
