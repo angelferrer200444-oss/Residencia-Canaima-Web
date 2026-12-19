@@ -545,29 +545,33 @@ svg#plano-svg {
 }
 
 @media (max-width: 768px) {
-    html,
+    html {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
     body {
         width: 100%;
         height: 100vh;
         height: 100dvh;            /* mejor en móviles con barra de dirección */
-        overflow: hidden;
+        overflow-x: auto;
+        overflow-y: hidden;
+        touch-action: pan-x;
     }
 
     #contenedor-plano {
         flex: 1 1 0;               /* ← crece hasta llenar el alto disponible */
         min-height: 0;             /* ← imprescindible para que flexbox encoja */
         height: auto;              /* ← anula el 100vh global */
-        width: 100%;
-        overflow-x: auto;
-        overflow-y: hidden;
-        -webkit-overflow-scrolling: touch;
-        touch-action: pan-x;
+        width: 350vw;
+        overflow: visible;
         justify-content: flex-start;
         align-items: stretch;      /* el SVG se estira en vertical */
     }
 
     svg#plano-svg {
-        width: 250vw;
+        width: 100%;               /* = 350vw heredado del padre */
         height: 100%;              /* ← llena el alto del contenedor */
         max-width: none;
         max-height: none;
@@ -577,20 +581,17 @@ svg#plano-svg {
 
     .plano-credito {
         flex: 0 0 auto;
-        width: 100%;
+        width: 350vw;
         justify-content: center;
         align-items: center;
-        flex-wrap: wrap;
-        text-align: center;
         gap: 6px;
         margin-top: 0;             /* ← ya no hace falta negativo */
-        padding: 6px 68px 12px;
-        font-size: 12px;
+        padding: 6px 20px 12px;
     }
 
     .plano-credito span {
-        flex: 0 1 auto;
-        min-width: 0;
+        flex: 0 0 auto;
+        white-space: nowrap;
     }
 
     .plano-credito a {
@@ -599,12 +600,8 @@ svg#plano-svg {
 
     .theme-toggle {
         position: fixed !important;
-        top: auto !important;
-        right: auto !important;
-        bottom: 16px !important;
-        left: 16px !important;
-        margin: 0 !important;
-        transform: none !important;
+        bottom: 18px !important;
+        right: 18px !important;
         z-index: 9999 !important;
     }
 }
