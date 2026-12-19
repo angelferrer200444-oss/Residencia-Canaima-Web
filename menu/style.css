@@ -283,6 +283,10 @@ body.intro-active .character-card {
     opacity: 1;
 }
 
+.hero-slide-0 {
+    background-image: url('imagenes/IMG-20261215-WA0011.webp');
+}
+
 .intro-carousel-overlay {
     position: absolute;
     inset: 0;
@@ -1629,6 +1633,10 @@ body.buttons-entered .characters-col > :nth-child(3) { animation: buttonEntrance
 }
 
 @media (max-width: 640px) {
+    .hero-slide-0 {
+        background-image: url('imagenes/IMG-20261215-WA0011-mobile.webp');
+    }
+
     body {
         padding: 16px 12px clamp(28px, 5vh, 44px) 12px;
     }
