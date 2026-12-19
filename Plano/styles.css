@@ -550,9 +550,14 @@ svg#plano-svg {
     }
 
     .plano-credito {
-        justify-content: flex-start;
+        justify-content: space-between;
         padding-right: 16px;
         padding-left: 16px;
+    }
+
+    .plano-credito span {
+        flex: 1 1 auto;
+        min-width: 0;                     
     }
 
     svg#plano-svg {
@@ -560,6 +565,59 @@ svg#plano-svg {
         height: auto;
         max-width: none;
         max-height: none;
+        flex: 0 0 auto;
+    }
+}
+
+.plano-credito {
+  margin-top: -60px;        /* lo sube 40px sin afectar a otros elementos */
+}
+
+@media (max-width: 768px) {
+    body {
+        height: 100vh;
+        height: 100dvh;            /* mejor en móviles con barra de dirección */
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x;
+    }
+
+    #contenedor-plano {
+        flex: 1 1 0;               /* ← crece hasta llenar el alto disponible */
+        min-height: 0;             /* ← imprescindible para que flexbox encoja */
+        height: auto;              /* ← anula el 100vh global */
+        width: 250vw;
+        overflow: visible;
+        justify-content: flex-start;
+        align-items: stretch;      /* el SVG se estira en vertical */
+    }
+
+    svg#plano-svg {
+        width: 100%;               /* = 250vw heredado del padre */
+        height: 100%;              /* ← llena el alto del contenedor */
+        max-width: none;
+        max-height: none;
+        padding: 8px;
+        flex: 0 0 auto;
+    }
+
+    .plano-credito {
+        flex: 0 0 auto;
+        width: 250vw;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        margin-top: 0;             /* ← ya no hace falta negativo */
+        padding: 6px 20px 12px;
+    }
+
+    .plano-credito span {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .plano-credito a {
         flex: 0 0 auto;
     }
 }
