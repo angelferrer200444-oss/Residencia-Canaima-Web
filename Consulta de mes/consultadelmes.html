@@ -80,39 +80,39 @@
             const { MESES, obtenerTipoValido, obtenerAnioValido } = window.CanaimaGastos;
             const parametros = new URLSearchParams(window.location.search);
             const tipo = obtenerTipoValido(parametros);
-            let anioActual = obtenerAnioValido(parametros.get("anio"), 2026);
+            const anioSistema = new Date().getFullYear();
+            let anioActual = obtenerAnioValido(parametros.get("anio"), anioSistema);
 
             const yearDisplay = document.getElementById("selected-year");
             const previousButton = document.getElementById("previous-year");
             const nextButton = document.getElementById("next-year");
             const monthsGrid = document.getElementById("months-grid");
 
-            // Orden de gestión: febrero (01) hasta enero (12) del año siguiente
-            const mesesOrden = [...MESES.slice(1), MESES[0]];
-
-            if (monthsGrid) {
-                monthsGrid.innerHTML = mesesOrden.map((mes, idx) => `
-                    <a href="#" class="month-card" data-month="${mes.value}">
-                        <span class="month-number">${String(idx + 1).padStart(2, "0")}</span>
-                        <h2>${mes.label}</h2>
-                        <span class="month-year"></span>
-                        <span class="month-arrow"></span>
-                    </a>
-                `).join("");
+            function obtenerMesesDelAnio(anio) {
+                // 2026 inicia en febrero (febrero 2026 - enero 2027); el resto de años inicia en enero.
+                if (anio === 2026) {
+                    return [...MESES.slice(1), MESES[0]].map((mes) => ({
+                        ...mes,
+                        anio: mes.value === "enero" ? anio + 1 : anio
+                    }));
+                }
+                return MESES.map((mes) => ({ ...mes, anio }));
             }
-
-            const tarjetas = document.querySelectorAll(".month-card");
 
             function actualizarMeses() {
                 yearDisplay.textContent = anioActual;
 
-                tarjetas.forEach((card) => {
-                    const mes = card.dataset.month;
-                    // Enero pertenece al año siguiente.
-                    const anioMes = mes === "enero" ? anioActual + 1 : anioActual;
-                    card.querySelector(".month-year").textContent = anioMes;
-                    card.href = `index.html?tipo=${tipo}&mes=${mes}&anio=${anioMes}`;
-                });
+                const mesesOrden = obtenerMesesDelAnio(anioActual);
+                if (monthsGrid) {
+                    monthsGrid.innerHTML = mesesOrden.map((mes, idx) => `
+                        <a href="index.html?tipo=${tipo}&mes=${mes.value}&anio=${mes.anio}" class="month-card" data-month="${mes.value}">
+                            <span class="month-number">${String(idx + 1).padStart(2, "0")}</span>
+                            <h2>${mes.label}</h2>
+                            <span class="month-year">${mes.anio}</span>
+                            <span class="month-arrow"></span>
+                        </a>
+                    `).join("");
+                }
 
                 const nuevaURL = new URL(window.location.href);
                 nuevaURL.searchParams.set("tipo", tipo);

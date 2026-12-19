@@ -90,12 +90,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const seccionResumen = document.querySelector(".summary-section");
     const opcionesIngreso = document.querySelectorAll('[data-sort="ingresos"], [data-sort="egresos"]');
 
-    let mesSel = parametros.get("mes") || "febrero";
+    let anioSel = String(obtenerAnioValido(parametros.get("anio"), new Date().getFullYear()));
+    const mesPorDefecto = anioSel === "2026" ? "febrero" : "enero";
+    let mesSel = parametros.get("mes") || mesPorDefecto;
     if (!MESES_VALIDOS.includes(mesSel)) {
-        mesSel = "febrero";
+        mesSel = mesPorDefecto;
     }
-
-    let anioSel = String(obtenerAnioValido(parametros.get("anio"), 2026));
     let lineasCache = [];
 
 

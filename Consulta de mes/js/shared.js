@@ -26,7 +26,7 @@ window.CanaimaGastos = (() => {
         return TIPOS_PERMITIDOS.includes(tipo) ? tipo : "bolivares";
     }
 
-    function obtenerAnioValido(valor, fallback = 2026) {
+    function obtenerAnioValido(valor, fallback = new Date().getFullYear()) {
         const anio = parseInt(valor, 10);
         if (!Number.isInteger(anio) || anio < 2000 || anio > 2100) {
             return fallback;
