@@ -504,5 +504,76 @@ document.addEventListener('DOMContentLoaded', () => {
         startDocking();
     }
 
+    // =========================================
+    // PANEL DE ADMINISTRACIÓN
+    // =========================================
+
+    const adminMenuBtn = document.getElementById('adminMenuBtn');
+    const adminPanel = document.getElementById('adminPanel');
+    const adminBackdrop = document.getElementById('adminBackdrop');
+    const adminCloseBtn = document.getElementById('adminCloseBtn');
+
+    let esAdministrador = false;
+
+    try {
+        const sesion = JSON.parse(sessionStorage.getItem('canaimaSesion'));
+
+        esAdministrador = Boolean(
+            sesion &&
+            sesion.usuario &&
+            sesion.rol === 'administrador'
+        );
+    } catch (error) {
+        esAdministrador = false;
+    }
+
+    // El botón solamente aparece para administradores
+    if (adminMenuBtn) {
+        adminMenuBtn.hidden = !esAdministrador;
+    }
+
+    function abrirPanelAdmin() {
+        if (!esAdministrador || !adminPanel || !adminBackdrop) return;
+
+        adminPanel.classList.add('active');
+        adminBackdrop.classList.add('active');
+
+        document.body.classList.add('admin-panel-open');
+
+        adminMenuBtn.setAttribute('aria-expanded', 'true');
+        adminPanel.setAttribute('aria-hidden', 'false');
+
+        adminCloseBtn?.focus();
+    }
+
+    function cerrarPanelAdmin() {
+        if (!adminPanel || !adminBackdrop) return;
+
+        adminPanel.classList.remove('active');
+        adminBackdrop.classList.remove('active');
+
+        document.body.classList.remove('admin-panel-open');
+
+        adminMenuBtn?.setAttribute('aria-expanded', 'false');
+        adminPanel.setAttribute('aria-hidden', 'true');
+
+        adminMenuBtn?.focus();
+    }
+
+    adminMenuBtn?.addEventListener('click', abrirPanelAdmin);
+    adminCloseBtn?.addEventListener('click', cerrarPanelAdmin);
+    adminBackdrop?.addEventListener('click', cerrarPanelAdmin);
+
+    // Cerrar con Escape
+    document.addEventListener('keydown', (event) => {
+        if (
+            event.key === 'Escape' &&
+            adminPanel?.classList.contains('active')
+        ) {
+            cerrarPanelAdmin();
+        }
+    });
+
+
     initIntroAnimation();
 });

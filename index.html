@@ -81,8 +81,95 @@
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
                 </button>
+                <button
+                    class="icon-btn admin-menu-btn"
+                    id="adminMenuBtn"
+                    type="button"
+                    aria-label="Abrir herramientas administrativas"
+                    title="Herramientas administrativas"
+                    aria-expanded="false"
+                    aria-controls="adminPanel"
+                    hidden
+                >
+                    <svg viewBox="0 0 24 24" width="21" height="21"
+                        fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round">
+                        <line x1="4" y1="6" x2="20" y2="6"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="18" x2="20" y2="18"></line>
+                    </svg>
+                </button>
+
             </div>
         </header>
+
+        <!-- Fondo oscurecido del panel administrativo -->
+        <div class="admin-backdrop" id="adminBackdrop" aria-hidden="true"></div>
+
+        <!-- Panel lateral de administración -->
+        <aside
+            class="admin-panel"
+            id="adminPanel"
+            aria-hidden="true"
+            aria-label="Herramientas administrativas"
+        >
+            <div class="admin-panel-header">
+                <div>
+                    <span class="admin-panel-eyebrow">RESIDENCIA CANAIMA</span>
+                    <h2>Administración</h2>
+                </div>
+
+                <button
+                    class="admin-close-btn"
+                    id="adminCloseBtn"
+                    type="button"
+                    aria-label="Cerrar panel"
+                >
+                    <svg viewBox="0 0 24 24" width="22" height="22"
+                        fill="none" stroke="currentColor"
+                        stroke-width="2.4" stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="admin-panel-content">
+
+                <button class="admin-tool-item" type="button" id="adminLogoutBtn">
+                    <span class="admin-tool-icon">↪</span>
+                    <span>
+                        <strong>Cerrar sesión</strong>
+                        <small>Salir del modo administrador</small>
+                    </span>
+                    <span class="admin-tool-arrow">›</span>
+                </button>
+
+                <button class="admin-tool-item" type="button" id="createAdminUserBtn">
+                    <span class="admin-tool-icon">＋</span>
+                    <span>
+                        <strong>Crear nuevo usuario</strong>
+                        <small>Registrar una cuenta administrativa</small>
+                    </span>
+                    <span class="admin-tool-arrow">›</span>
+                </button>
+
+                <button class="admin-tool-item" type="button" id="editUrlBtn">
+                    <span class="admin-tool-icon">↗</span>
+                    <span>
+                        <strong>Editar URL</strong>
+                        <small>Modificar direcciones y enlaces</small>
+                    </span>
+                    <span class="admin-tool-arrow">›</span>
+                </button>
+
+                <div class="admin-panel-footer">
+                    <span class="admin-status-dot"></span>
+                    Sesión administrativa activa
+                </div>
+            </div>
+        </aside>
+
 
         <!-- Main Hero Banner Section: Condominio RESIDENCIA CANAIMA (Tal como en el boceto) -->
         <section class="hero-wrapper">
