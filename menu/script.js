@@ -574,6 +574,107 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    /* VENTANA EDITAR URL */
+
+    const editUrlBtn = document.getElementById('editUrlBtn');
+    const urlModalBackdrop = document.getElementById('urlModalBackdrop');
+    const closeUrlModal = document.getElementById('closeUrlModal');
+    const cancelUrlModal = document.getElementById('cancelUrlModal');
+    const saveUrlChanges = document.getElementById('saveUrlChanges');
+
+    const camposURL = {
+        normaTrabajador: document.getElementById('urlNormaTrabajador'),
+        normaConvivencia: document.getElementById('urlNormaConvivencia'),
+        rif: document.getElementById('urlRif'),
+        acta: document.getElementById('urlActa')
+    };
+
+    // Cargar direcciones guardadas
+    function cargarURLs() {
+        try {
+            const urls = JSON.parse(localStorage.getItem('canaimaURLs')) || {};
+
+            Object.keys(camposURL).forEach(clave => {
+                if (camposURL[clave]) {
+                    camposURL[clave].value = urls[clave] || '';
+                }
+            });
+        } catch (error) {
+            console.error('Error al cargar las URL:', error);
+        }
+    }
+
+    // Abrir ventana
+    function abrirVentanaUrl() {
+        cargarURLs();
+        urlModalBackdrop.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Cerrar ventana
+    function cerrarVentanaUrl() {
+        urlModalBackdrop.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // Eventos de apertura y cierre
+    editUrlBtn?.addEventListener('click', abrirVentanaUrl);
+    closeUrlModal?.addEventListener('click', cerrarVentanaUrl);
+    cancelUrlModal?.addEventListener('click', cerrarVentanaUrl);
+
+    urlModalBackdrop?.addEventListener('click', (event) => {
+        if (event.target === urlModalBackdrop) {
+            cerrarVentanaUrl();
+        }
+    });
+
+    // Cerrar con Escape
+    document.addEventListener('keydown', (event) => {
+        if (
+            event.key === 'Escape' &&
+            urlModalBackdrop.classList.contains('active')
+        ) {
+            cerrarVentanaUrl();
+        }
+    });
+
+    // Guardar URL
+    saveUrlChanges?.addEventListener('click', () => {
+        const nuevasURLs = {};
+
+        for (const [clave, campo] of Object.entries(camposURL)) {
+            const valor = campo.value.trim();
+
+            if (valor !== '') {
+                try {
+                    const url = new URL(valor);
+
+                    if (!['http:', 'https:'].includes(url.protocol)) {
+                        throw new Error('Protocolo no permitido');
+                    }
+
+                } catch (error) {
+                    alert(`La dirección de "${campo.previousElementSibling?.textContent || clave}" no es válida.`);
+                    campo.focus();
+                    return;
+                }
+            }
+
+            nuevasURLs[clave] = valor;
+        }
+
+        localStorage.setItem('canaimaURLs', JSON.stringify(nuevasURLs));
+
+        alert('Las direcciones URL se han guardado correctamente.');
+
+        cerrarVentanaUrl();
+    });
+
+    // Cargar al iniciar
+    cargarURLs();
+
+
+
 
     initIntroAnimation();
 });

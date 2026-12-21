@@ -116,7 +116,7 @@
             <div class="admin-panel-header">
                 <div>
                     <span class="admin-panel-eyebrow">RESIDENCIA CANAIMA</span>
-                    <h2>Administración</h2>
+                    <h2>ADMINITRACION</h2>
                 </div>
 
                 <button
@@ -162,13 +162,90 @@
                     </span>
                     <span class="admin-tool-arrow">›</span>
                 </button>
+                <button class="admin-tool-item" type="button" id="adminHistoryBtn">
+                    <span class="admin-tool-icon">◷</span>
+                    <span>
+                        <strong>Historial de movimientos</strong>
+                        <small>Consultar las actividades administrativas</small>
+                    </span>
+                    <span class="admin-tool-arrow">›</span>
+                </button>
+
+                <button class="admin-tool-item" type="button" id="deleteAdminUserBtn">
+                    <span class="admin-tool-icon">♙</span>
+                    <span>
+                        <strong>Eliminar usuario</strong>
+                        <small>Eliminar cuentas administrativas</small>
+                    </span>
+                    <span class="admin-tool-arrow">›</span>
+                </button>
 
                 <div class="admin-panel-footer">
                     <span class="admin-status-dot"></span>
                     Sesión administrativa activa
                 </div>
+
             </div>
+
         </aside>
+
+        <!-- Ventana para editar URL -->
+        <div class="url-modal-backdrop" id="urlModalBackdrop">
+            <section class="url-modal" role="dialog"
+                aria-modal="true" aria-labelledby="urlModalTitle">
+
+                <div class="url-modal-header">
+                    <div>
+                        <h2 id="urlModalTitle">EDITAR URL</h>
+                    </div>
+
+                    <button type="button" id="closeUrlModal"
+                        class="url-modal-close" aria-label="Cerrar">
+                        &times;
+                    </button>
+                </div>
+
+                <div class="url-modal-content">
+
+                    <label class="url-field">
+                        <span>Norma del trabajador</span>
+                        <input type="url" id="urlNormaTrabajador"
+                            placeholder="https://...">
+                    </label>
+
+                    <label class="url-field">
+                        <span>Norma de convivencia</span>
+                        <input type="url" id="urlNormaConvivencia"
+                            placeholder="https://...">
+                    </label>
+
+                    <label class="url-field">
+                        <span>RIF Residencia</span>
+                        <input type="url" id="urlRif"
+                            placeholder="https://...">
+                    </label>
+
+                    <label class="url-field">
+                        <span>Acta Constitutiva</span>
+                        <input type="url" id="urlActa"
+                            placeholder="https://...">
+                    </label>
+
+                </div>
+
+                <div class="url-modal-actions">
+                    <button type="button" id="cancelUrlModal">
+                        Cancelar
+                    </button>
+
+                    <button type="button" id="saveUrlChanges">
+                        Guardar cambios
+                    </button>
+                </div>
+
+            </section>
+        </div>
+
 
 
         <!-- Main Hero Banner Section: Condominio RESIDENCIA CANAIMA (Tal como en el boceto) -->
