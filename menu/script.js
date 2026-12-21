@@ -680,6 +680,13 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.href = "sesion/sesion.html?modo=registro";
     });
 
+    const adminHistoryBtn = document.getElementById("adminHistoryBtn");
+
+    adminHistoryBtn?.addEventListener("click", () => {
+        window.location.href = "HistorialMovimiento/Historial.html";
+    });
+
+
 
 
 
