@@ -437,3 +437,254 @@ body {
     }
 
 }
+
+.password-rules li {
+    color: #a34b42;
+    transition: color 0.2s ease;
+}
+
+.password-rules li.valid {
+    color: #315b42;
+}
+
+.password-rules li.invalid {
+    color: #a34b42;
+}
+
+.form-switch {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.form-switch button {
+    display: block;
+    margin: 8px auto 0;
+    padding: 5px;
+    border: none;
+    background: transparent;
+    color: #315b42;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.form-switch button:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================
+   FORMULARIO DE REGISTRO - AJUSTES VISUALES
+========================================== */
+
+/* Tarjeta más amplia */
+
+.login-card {
+    max-width: 490px;
+    padding: 35px 38px;
+}
+
+/* Evitar que el hover desplace demasiado la tarjeta */
+
+.login-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Título de cada formulario */
+
+.login-card form h2 {
+    color: #d5ebd3;
+    font-size: 23px;
+    text-align: center;
+    margin-bottom: 27px;
+}
+
+/* Separación de los campos */
+
+#registerForm .input-group {
+    margin-bottom: 19px;
+}
+
+/* Etiquetas */
+
+#registerForm .input-group label {
+    color: #d5ebd3;
+    font-size: 13px;
+}
+
+/* Inputs */
+
+#registerForm .input-group input {
+    background: rgba(12, 30, 19, 0.75);
+    border: 1px solid rgba(190, 216, 188, 0.35);
+    color: #f0f5ed;
+}
+
+#registerForm .input-group input:focus {
+    border-color: #8acb87;
+    box-shadow: 0 0 0 3px rgba(138, 203, 135, 0.15);
+}
+
+/* ==========================================
+   BLOQUE DE SEGURIDAD
+========================================== */
+
+.password-rules {
+    margin: 4px 0 22px;
+    padding: 17px 19px;
+
+    background: rgba(12, 30, 19, 0.65);
+
+    border: 1px solid rgba(168, 230, 166, 0.22);
+    border-left: 3px solid #8acb87;
+
+    border-radius: 10px;
+}
+
+.password-rules p {
+    color: #d5ebd3;
+    font-size: 13px;
+    font-weight: bold;
+
+    margin-bottom: 13px;
+}
+
+.password-rules ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.password-rules li {
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 500;
+
+    color: #e8a39a;
+
+    transition: color 0.25s ease;
+}
+
+.password-rules li.valid {
+    color: #a8e6a6;
+}
+
+.password-rules li.invalid {
+    color: #e8a39a;
+}
+
+/* ==========================================
+   NAVEGACIÓN ENTRE FORMULARIOS
+========================================== */
+
+.form-switch {
+    margin-top: 23px;
+    text-align: center;
+
+    color: #c2d0c2;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.form-switch button {
+    display: block;
+
+    margin: 7px auto 0;
+    padding: 5px 10px;
+
+    border: none;
+    background: transparent;
+
+    color: #a8e6a6;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.form-switch button:hover {
+    color: #ffffff;
+    transform: translateY(-1px);
+    text-decoration: underline;
+}
+
+/* ==========================================
+   BOTÓN DE REGISTRO
+========================================== */
+
+#registerForm .login-button {
+    margin-top: 5px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .login-container {
+        padding: 22px 15px;
+        align-items: flex-start;
+    }
+
+    .login-card {
+        max-width: 490px;
+        padding: 27px 21px;
+    }
+
+    .login-header {
+        margin-bottom: 27px;
+    }
+
+    .login-header h1 {
+        font-size: 23px;
+    }
+
+    .login-card form h2 {
+        font-size: 21px;
+        margin-bottom: 23px;
+    }
+
+    .password-rules {
+        padding: 14px;
+    }
+
+    .password-rules li {
+        font-size: 11px;
+    }
+
+}
+
+/* ==========================================
+   PANTALLAS MUY PEQUEÑAS
+========================================== */
+
+@media (max-width: 360px) {
+
+    .login-card {
+        padding: 24px 16px;
+    }
+
+    .password-rules {
+        padding: 12px;
+    }
+
+}
+
+/* Efecto hover en las casillas */
+.input-group input:hover {
+    border-color: #8acb87;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 8px rgba(138, 203, 135, 0.18);
+    transition: all 0.25s ease;
+}
+
+/* Transición suave al entrar y salir */
+.input-group input {
+    transition: all 0.25s ease;
+}

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar sesión | Residencia Canaima</title>
+    <title>Acceso | Residencia Canaima</title>
 
     <link rel="stylesheet" href="sesion.css">
     <script defer src="../theme.js"></script>
@@ -21,7 +21,13 @@
                 <h1>Residencia Canaima</h1>
             </div>
 
+            <!-- ================================= -->
+            <!-- FORMULARIO DE INICIO DE SESIÓN -->
+            <!-- ================================= -->
+
             <form id="loginForm">
+
+                <h2 id="formTitle">Iniciar sesión</h2>
 
                 <div class="input-group">
                     <label for="usuario">Usuario</label>
@@ -64,6 +70,146 @@
                 <button type="submit" class="login-button" id="loginButton">
                     Iniciar sesión
                 </button>
+
+            </form>
+
+
+            <!-- ================================= -->
+            <!-- FORMULARIO DE REGISTRO -->
+            <!-- ================================= -->
+
+            <form id="registerForm" hidden>
+
+                <h2>Crear nuevo usuario</h2>
+
+                <!-- Nombre de usuario -->
+
+                <div class="input-group">
+                    <label for="nuevoUsuario">
+                        Crear nombre de usuario
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nuevoUsuario"
+                        name="nuevoUsuario"
+                        placeholder="Introduce un nombre de usuario"
+                        autocomplete="username"
+                        minlength="4"
+                        maxlength="30"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="confirmarUsuario">
+                        Confirmar nombre de usuario
+                    </label>
+
+                    <input
+                        type="text"
+                        id="confirmarUsuario"
+                        name="confirmarUsuario"
+                        placeholder="Repite el nombre de usuario"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+
+                <!-- Contraseña -->
+                <div class="input-group">
+                    <label for="nuevaContrasena">
+                        Crear contraseña
+                    </label>
+
+                    <div class="password-container">
+                        <input
+                            type="password"
+                            id="nuevaContrasena"
+                            name="nuevaContrasena"
+                            placeholder="Crea una contraseña segura"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="toggleNewPassword"
+                            aria-label="Mostrar contraseña"
+                        >
+                            Mostrar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Requisitos de seguridad -->
+
+                <div class="password-rules">
+
+                    <p>La contraseña debe cumplir con:</p>
+
+                    <ul>
+                        <li id="ruleLength">
+                            Mínimo 12 caracteres.
+                        </li>
+
+                        <li id="ruleUpper">
+                            Una letra mayúscula.
+                        </li>
+
+                        <li id="ruleLower">
+                            Una letra minúscula.
+                        </li>
+
+                        <li id="ruleNumber">
+                            Al menos un número.
+                        </li>
+
+                        <li id="ruleSpecial">
+                            Al menos un carácter especial.
+                        </li>
+
+                        <li id="ruleUsername">
+                            No contener el nombre de usuario.
+                        </li>
+                    </ul>
+
+                </div>
+
+                <div class="input-group">
+                    <label for="confirmarContrasena">
+                        Confirmar contraseña
+                    </label>
+
+                    <div class="password-container">
+                        <input
+                            type="password"
+                            id="confirmarContrasena"
+                            name="confirmarContrasena"
+                            placeholder="Repite la contraseña"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <p id="registerMensaje" class="mensaje" role="alert"></p>
+
+                <button
+                    type="submit"
+                    class="login-button"
+                    id="registerButton"
+                >
+                    Crear cuenta
+                </button>
+
+                <p class="form-switch">
+                    ¿Ya tienes una cuenta?
+                    <button type="button" id="showLoginBtn">
+                        Volver a iniciar sesión
+                    </button>
+                </p>
 
             </form>
 

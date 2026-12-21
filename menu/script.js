@@ -574,6 +574,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+
     /* VENTANA EDITAR URL */
 
     const editUrlBtn = document.getElementById('editUrlBtn');
@@ -672,6 +673,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Cargar al iniciar
     cargarURLs();
+
+    const createAdminUserBtn = document.getElementById("createAdminUserBtn");
+
+    createAdminUserBtn?.addEventListener("click", () => {
+        window.location.href = "sesion/sesion.html?modo=registro";
+    });
 
 
 
