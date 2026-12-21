@@ -688,3 +688,21 @@ body {
 .input-group input {
     transition: all 0.25s ease;
 }
+
+/* Centrado del panel de inicio de sesión en móviles */
+@media (max-width: 768px) {
+    .login-container {
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .login-card {
+        margin: auto;
+        width: 100%;
+        max-width: 430px;
+    }
+}
