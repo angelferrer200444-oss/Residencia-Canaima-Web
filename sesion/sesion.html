@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | Residencia Canaima</title>
+
+    <link rel="stylesheet" href="sesion.css">
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <div class="login-header">
+                <h1>Residencia Canaima</h1>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+                    <label for="usuario">Usuario</label>
+
+                    <input
+                        type="text"
+                        id="usuario"
+                        name="usuario"
+                        placeholder="Introduce tu usuario"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="contrasena">Contraseña</label>
+
+                    <div class="password-container">
+                        <input
+                            type="password"
+                            id="contrasena"
+                            name="contrasena"
+                            placeholder="Introduce tu contraseña"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            aria-label="Mostrar contraseña"
+                        >
+                            Mostrar
+                        </button>
+                    </div>
+                </div>
+
+                <p id="mensaje" class="mensaje" role="alert"></p>
+
+                <button type="submit" class="login-button" id="loginButton">
+                    Iniciar sesión
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="sesion.js"></script>
+
+</body>
+</html>
