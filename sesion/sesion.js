@@ -121,20 +121,10 @@ formulario.addEventListener("submit", (e) => {
     botonLogin.disabled = true;
     botonLogin.textContent = "Ingresando...";
 
-    // Redireccionar según el rol
+    // Redireccionar al index raíz
 
     setTimeout(() => {
-
-        if (usuarioEncontrado.rol === "administrador") {
-
-            window.location.href = "../admin/index.html";
-
-        } else {
-
-            window.location.href = "../menu/index.html";
-
-        }
-
+        window.location.href = "../index.html";
     }, 800);
 
 });

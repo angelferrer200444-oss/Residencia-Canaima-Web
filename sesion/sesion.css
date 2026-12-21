@@ -14,10 +14,10 @@ body {
 
     background:
         linear-gradient(
-            rgba(20, 40, 25, 0.35),
-            rgba(20, 40, 25, 0.35)
+            rgba(8, 18, 11, 0.65),
+            rgba(8, 18, 11, 0.65)
         ),
-        url("imagenes/IMG_20261221_104703_914.jpg");
+        url("imagenes/IMG_20261221_104703_914.webp");
 
     background-color: #263b2d;
     background-size: cover;
@@ -31,6 +31,8 @@ body {
 ======================================== */
 
 .login-container {
+    position: relative;
+    z-index: 1;
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -56,16 +58,20 @@ body {
 
     backdrop-filter: blur(12px);
 
+    animation: aparecerTarjeta 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+
     transition:
         transform 0.35s ease,
         box-shadow 0.35s ease,
-        background 0.35s ease;
+        background 0.35s ease,
+        border-color 0.35s ease;
 }
 
 .login-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.42);
-    background: rgba(29, 53, 37, 0.93);
+    transform: translateY(-6px) scale(1.015);
+    border-color: rgba(168, 230, 166, 0.55);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55), 0 0 24px rgba(138, 203, 135, 0.16);
+    background: rgba(29, 53, 37, 0.95);
 }
 
 /* ========================================
@@ -82,17 +88,27 @@ body {
     font-size: 28px;
     margin-bottom: 10px;
 
-    transition: color 0.3s ease;
+    animation: aparecerTexto 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s backwards;
+    transition: color 0.3s ease, transform 0.3s ease, text-shadow 0.3s ease;
 }
 
 .login-card:hover .login-header h1 {
-    color: #a9d6a9;
+    color: #b7eeb5;
+    transform: scale(1.03);
+    text-shadow: 0 0 14px rgba(168, 230, 166, 0.35);
 }
 
 .login-header p {
     color: #c2d0c2;
     font-size: 14px;
     line-height: 1.5;
+
+    animation: aparecerTexto 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards;
+    transition: color 0.3s ease;
+}
+
+.login-card:hover .login-header p {
+    color: #ffffff;
 }
 
 /* ========================================
@@ -101,6 +117,11 @@ body {
 
 .input-group {
     margin-bottom: 22px;
+    animation: aparecerTexto 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.45s backwards;
+}
+
+.input-group:nth-of-type(2) {
+    animation-delay: 0.65s;
 }
 
 .input-group label {
@@ -115,6 +136,10 @@ body {
     transition:
         color 0.3s ease,
         transform 0.3s ease;
+}
+
+.login-card:hover .input-group label {
+    color: #e6f7e4;
 }
 
 /* Reacción al seleccionar el campo */
@@ -224,6 +249,8 @@ body {
 
     margin-top: 10px;
 
+    animation: aparecerTexto 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.85s backwards;
+
     border: 1px solid rgba(195, 229, 190, 0.2);
     border-radius: 8px;
 
@@ -292,6 +319,34 @@ body {
     animation: temblor 0.45s ease;
 }
 
+@keyframes aparecerTarjeta {
+    from {
+        opacity: 0;
+        filter: blur(6px);
+        transform: translateY(32px) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes aparecerTexto {
+    from {
+        opacity: 0;
+        filter: blur(4px);
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
 @keyframes temblor {
     0%, 100% {
         transform: translateX(0);
@@ -329,6 +384,19 @@ body {
 /* ========================================
    RESPONSIVE
 ======================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        background-image:
+            linear-gradient(
+                rgba(8, 18, 11, 0.65),
+                rgba(8, 18, 11, 0.65)
+            ),
+            url("imagenes/IMG_20261221_104703_914-movil.webp");
+    }
+
+}
 
 @media (max-width: 480px) {
 

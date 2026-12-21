@@ -75,11 +75,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // -------------------------------------------------------------------------
-    // 2. User Profile (Visitante - Estático, sin acción)
+    // 2. User Profile (Visitante y acceso a inicio de sesión)
     // -------------------------------------------------------------------------
     const userNameLabel = document.getElementById('userNameLabel');
     if (userNameLabel) {
         userNameLabel.textContent = 'Visitante';
+    }
+
+    const userBtn = document.getElementById('userBtn');
+    if (userBtn) {
+        userBtn.addEventListener('click', () => {
+            window.location.href = 'sesion/sesion.html';
+        });
     }
 
     // -------------------------------------------------------------------------
