@@ -75,19 +75,49 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // -------------------------------------------------------------------------
-    // 2. User Profile (Visitante y acceso a inicio de sesión)
+    // 2. User Profile (Visitante por defecto, Administrador si inició sesión)
     // -------------------------------------------------------------------------
+
     const userNameLabel = document.getElementById('userNameLabel');
+
     if (userNameLabel) {
-        userNameLabel.textContent = 'Visitante';
+
+        let esSesionActiva = false;
+
+        try {
+            const sesionGuardada = JSON.parse(
+                sessionStorage.getItem('canaimaSesion')
+            );
+
+            esSesionActiva = Boolean(
+                sesionGuardada &&
+                sesionGuardada.usuario &&
+                sesionGuardada.rol === 'administrador'
+            );
+
+        } catch (e) {
+            esSesionActiva = false;
+        }
+
+        userNameLabel.textContent = esSesionActiva
+            ? 'Administrador'
+            : 'Visitante';
     }
 
+    // BOTÓN DE PERFIL
+
     const userBtn = document.getElementById('userBtn');
+
     if (userBtn) {
+
         userBtn.addEventListener('click', () => {
-            window.location.href = 'sesion/sesion.html';
+
+            window.location.href = '/sesion/sesion.html';
+
         });
+
     }
+
 
     // -------------------------------------------------------------------------
     // 3. Hero Carousel System (3s rotation, carga escalonada & fallback a fondo verde)
