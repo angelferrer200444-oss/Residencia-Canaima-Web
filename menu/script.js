@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         userBtn.addEventListener('click', () => {
 
-            window.location.href = '/sesion/sesion.html';
+            window.location.href = './sesion/sesion.html';
 
         });
 
