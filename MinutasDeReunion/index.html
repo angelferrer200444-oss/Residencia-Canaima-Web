@@ -38,19 +38,98 @@
             </div>
         </header>
 
-        <section class="ledger-section minutes-section" id="minutesListView" aria-label="Lista de minutas">
+        <section class="ledger-section minutes-section"
+            id="minutesListView"
+            aria-label="Lista de minutas">
+
+            <div class="minute-add-container" id="minuteAddContainer" hidden>
+                <button type="button" id="addMinuteBtn">
+                    ＋ Añadir minuta
+                </button>
+            </div>
+
             <div class="minutes-list" id="minutesList"></div>
-            <p class="minutes-empty" id="minutesEmpty">Aún no hay minutas publicadas.</p>
+
+
+            <p class="minutes-empty" id="minutesEmpty">
+                Aún no hay minutas publicadas.
+            </p>
         </section>
 
-        <section class="ledger-section minute-detail" id="minuteDetailView" aria-labelledby="minuteDetailTitle" hidden>
-            <button class="minute-list-back" id="minuteListBack" type="button">← Volver a las minutas</button>
+        <section class="ledger-section minute-detail"
+            id="minuteDetailView"
+            aria-labelledby="minuteDetailTitle"
+            hidden>
+
+            <button class="minute-list-back"
+                id="minuteListBack"
+                type="button">
+                ← Volver a las minutas
+            </button>
+
             <p class="minute-date" id="minuteDetailDate"></p>
-            <h2 id="minuteDetailTitle"></h2>
-            <div class="minute-content" id="minuteDetailContent"></div>
-            <a class="minute-text-link" id="minuteTextLink" target="_blank" rel="noopener noreferrer">Abrir archivo TXT</a>
-        </section>
 
+            <h2 id="minuteDetailTitle"></h2>
+
+            <div class="minute-content" id="minuteDetailContent"></div>
+
+            <a class="minute-text-link"
+                id="minuteTextLink"
+                target="_blank"
+                rel="noopener noreferrer">
+                Abrir archivo TXT
+            </a>
+
+            <!-- Controles exclusivos del administrador -->
+            <div class="minute-admin-actions" id="minuteAdminActions" hidden>
+                <button type="button" id="editMinuteBtn">
+                    Editar minuta
+                </button>
+
+                <button type="button" id="deleteMinuteBtn">
+                    Eliminar minuta
+                </button>
+            </div>
+
+            <!-- Formulario de edición -->
+            <form class="minute-editor" id="minuteEditor" hidden>
+
+                <h2>Editar minuta</h2>
+
+                <div class="minute-editor-field">
+                    <label for="editMinuteTitle">Título</label>
+                    <input type="text"
+                        id="editMinuteTitle"
+                        required>
+                </div>
+
+                <div class="minute-editor-field">
+                    <label for="editMinuteDate">Fecha</label>
+                    <input type="text"
+                        id="editMinuteDate"
+                        required>
+                </div>
+
+                <div class="minute-editor-field">
+                    <label for="editMinuteContent">Contenido</label>
+                    <textarea id="editMinuteContent"
+                        rows="14"
+                        required></textarea>
+                </div>
+
+                <div class="minute-editor-actions">
+                    <button type="submit" id="saveMinuteBtn">
+                        Guardar cambios
+                    </button>
+
+                    <button type="button" id="cancelMinuteEdit">
+                        Cancelar
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
         <footer class="page-footer">
             <span>Residencia Canaima</span>
             <span>Minutas de reunión</span>

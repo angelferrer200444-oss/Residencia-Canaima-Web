@@ -1,4 +1,6 @@
-const minutasPublicadas = [
+const MINUTAS_KEY = "canaimaMinutas";
+
+const minutasIniciales = [
     {
         title: "Reunión ordinaria de condominio",
         date: "15 de octubre de 2026",
@@ -46,53 +48,545 @@ Administración y comité de seguridad.`
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
+
+    // ==========================================
+    // ELEMENTOS HTML
+    // ==========================================
+
     const minutesList = document.getElementById("minutesList");
     const minutesEmpty = document.getElementById("minutesEmpty");
+
     const minutesListView = document.getElementById("minutesListView");
     const minuteDetailView = document.getElementById("minuteDetailView");
+
     const minuteDetailDate = document.getElementById("minuteDetailDate");
     const minuteDetailTitle = document.getElementById("minuteDetailTitle");
     const minuteDetailContent = document.getElementById("minuteDetailContent");
     const minuteTextLink = document.getElementById("minuteTextLink");
+
     const minuteListBack = document.getElementById("minuteListBack");
 
-    minutesEmpty.hidden = minutasPublicadas.length > 0;
+    const minuteAdminActions = document.getElementById("minuteAdminActions");
+    const editMinuteBtn = document.getElementById("editMinuteBtn");
+    const deleteMinuteBtn = document.getElementById("deleteMinuteBtn");
 
-    minutasPublicadas.forEach((minuta) => {
-        const card = document.createElement("button");
-        card.className = "minute-card";
-        card.type = "button";
-        card.setAttribute("aria-label", `Abrir minuta: ${minuta.title}`);
+    const minuteAddContainer = document.getElementById("minuteAddContainer");
+    const addMinuteBtn = document.getElementById("addMinuteBtn");
 
-        const cardDetails = document.createElement("div");
-        const date = document.createElement("p");
-        date.className = "minute-card-date";
-        date.textContent = minuta.date;
+    const minuteEditor = document.getElementById("minuteEditor");
+    const editMinuteTitle = document.getElementById("editMinuteTitle");
+    const editMinuteDate = document.getElementById("editMinuteDate");
+    const editMinuteContent = document.getElementById("editMinuteContent");
 
-        const title = document.createElement("h2");
-        title.className = "minute-card-title";
-        title.textContent = minuta.title;
+    const cancelMinuteEdit = document.getElementById("cancelMinuteEdit");
 
-        const arrow = document.createElement("span");
-        arrow.className = "minute-card-arrow";
-        arrow.setAttribute("aria-hidden", "true");
-        arrow.textContent = "›";
 
-        cardDetails.append(date, title);
-        card.append(cardDetails, arrow);
-        card.addEventListener("click", () => {
-            minuteDetailDate.textContent = minuta.date;
-            minuteDetailTitle.textContent = minuta.title;
-            minuteDetailContent.textContent = minuta.content;
-            minuteTextLink.href = minuta.file;
-            minutesListView.hidden = true;
-            minuteDetailView.hidden = false;
+    // ==========================================
+    // ESTADO
+    // ==========================================
+
+    let minutaActual = null;
+    let creandoMinuta = false;
+
+    let datosOriginales = null;
+
+
+    // ==========================================
+    // COMPROBAR ADMINISTRADOR
+    // ==========================================
+
+    function esAdministrador() {
+
+        try {
+
+            const sesion = JSON.parse(
+                sessionStorage.getItem("canaimaSesion")
+            );
+
+            return sesion?.rol === "administrador";
+
+        } catch {
+
+            return false;
+
+        }
+
+    }
+
+
+    // ==========================================
+    // CARGAR MINUTAS
+    // ==========================================
+
+    function cargarMinutas() {
+
+        const guardadas = localStorage.getItem(MINUTAS_KEY);
+
+        if (guardadas === null) {
+
+            localStorage.setItem(
+                MINUTAS_KEY,
+                JSON.stringify(minutasIniciales)
+            );
+
+            return [...minutasIniciales];
+
+        }
+
+        try {
+
+            const datos = JSON.parse(guardadas);
+
+            return Array.isArray(datos)
+                ? datos
+                : [...minutasIniciales];
+
+        } catch {
+
+            return [...minutasIniciales];
+
+        }
+
+    }
+
+    let minutasPublicadas = cargarMinutas();
+
+
+    // ==========================================
+    // GUARDAR MINUTAS
+    // ==========================================
+
+    function guardarMinutas() {
+
+        localStorage.setItem(
+            MINUTAS_KEY,
+            JSON.stringify(minutasPublicadas)
+        );
+
+    }
+
+
+    // ==========================================
+    // VISTA PREVIA EN TIEMPO REAL
+    // ==========================================
+
+    function actualizarVistaPrevia() {
+
+        minuteDetailTitle.textContent =
+            editMinuteTitle.value.trim() || "Título de la minuta";
+
+        minuteDetailDate.textContent =
+            editMinuteDate.value.trim() || "Fecha de la minuta";
+
+        minuteDetailContent.textContent =
+            editMinuteContent.value || "El contenido aparecerá aquí...";
+
+    }
+
+    editMinuteTitle.addEventListener(
+        "input",
+        actualizarVistaPrevia
+    );
+
+    editMinuteDate.addEventListener(
+        "input",
+        actualizarVistaPrevia
+    );
+
+    editMinuteContent.addEventListener(
+        "input",
+        actualizarVistaPrevia
+    );
+
+
+    // ==========================================
+    // DETECTAR CAMBIOS SIN GUARDAR
+    // ==========================================
+
+    function hayCambiosSinGuardar() {
+
+        if (!minuteEditor || minuteEditor.hidden) {
+            return false;
+        }
+
+        const titulo = editMinuteTitle.value.trim();
+        const fecha = editMinuteDate.value.trim();
+        const contenido = editMinuteContent.value.trim();
+
+        // Si estamos creando una minuta nueva
+        if (creandoMinuta) {
+
+            return (
+                titulo !== "" ||
+                fecha !== "" ||
+                contenido !== ""
+            );
+
+        }
+
+        // Si estamos editando una minuta existente
+        if (!datosOriginales) return false;
+
+        return (
+            titulo !== datosOriginales.title ||
+            fecha !== datosOriginales.date ||
+            contenido !== datosOriginales.content
+        );
+
+    }
+
+
+    // ==========================================
+    // CONFIRMAR SALIDA
+    // ==========================================
+
+    function confirmarSalida() {
+
+        if (!hayCambiosSinGuardar()) {
+            return true;
+        }
+
+        return confirm(
+            "Tienes cambios sin guardar.\n\n¿Estás seguro de que deseas salir y perder los cambios?"
+        );
+
+    }
+
+
+    // ==========================================
+    // MOSTRAR LISTA DE MINUTAS
+    // ==========================================
+
+    function renderizarMinutas() {
+
+        minuteAddContainer.hidden = !esAdministrador();
+
+        minutesList.innerHTML = "";
+
+        minutesEmpty.hidden = minutasPublicadas.length > 0;
+
+        minutasPublicadas.forEach((minuta, index) => {
+
+            const card = document.createElement("button");
+
+            card.className = "minute-card";
+            card.type = "button";
+
+            card.setAttribute(
+                "aria-label",
+                `Abrir minuta: ${minuta.title}`
+            );
+
+            const cardDetails = document.createElement("div");
+
+            const date = document.createElement("p");
+            date.className = "minute-card-date";
+            date.textContent = minuta.date;
+
+            const title = document.createElement("h2");
+            title.className = "minute-card-title";
+            title.textContent = minuta.title;
+
+            const arrow = document.createElement("span");
+            arrow.className = "minute-card-arrow";
+            arrow.setAttribute("aria-hidden", "true");
+            arrow.textContent = "›";
+
+            cardDetails.append(date, title);
+            card.append(cardDetails, arrow);
+
+            card.addEventListener("click", () => {
+                abrirMinuta(index);
+            });
+
+            minutesList.appendChild(card);
+
         });
-        minutesList.appendChild(card);
-    });
+
+    }
+
+
+    // ==========================================
+    // ABRIR MINUTA
+    // ==========================================
+
+    function abrirMinuta(index) {
+
+        minutaActual = index;
+        creandoMinuta = false;
+        datosOriginales = null;
+
+        const minuta = minutasPublicadas[index];
+
+        if (!minuta) return;
+
+        minuteDetailDate.textContent = minuta.date;
+        minuteDetailTitle.textContent = minuta.title;
+        minuteDetailContent.textContent = minuta.content;
+
+        minuteTextLink.href = minuta.file || "#";
+        minuteTextLink.hidden = !minuta.file;
+
+        minuteAdminActions.hidden = !esAdministrador();
+
+        minuteEditor.hidden = true;
+
+        minutesListView.hidden = true;
+        minuteDetailView.hidden = false;
+
+    }
+
+
+    // ==========================================
+    // VOLVER A LA LISTA
+    // ==========================================
 
     minuteListBack.addEventListener("click", () => {
+
+        if (!confirmarSalida()) return;
+
         minuteDetailView.hidden = true;
         minutesListView.hidden = false;
+
+        minuteEditor.hidden = true;
+
+        minutaActual = null;
+        creandoMinuta = false;
+        datosOriginales = null;
+
+        renderizarMinutas();
+
     });
+
+
+    // ==========================================
+    // EDITAR MINUTA
+    // ==========================================
+
+    editMinuteBtn.addEventListener("click", () => {
+
+        if (!esAdministrador() || minutaActual === null) return;
+
+        const minuta = minutasPublicadas[minutaActual];
+
+        if (!minuta) return;
+
+        creandoMinuta = false;
+
+        // Guardar una copia de los datos originales
+        datosOriginales = {
+            title: minuta.title,
+            date: minuta.date,
+            content: minuta.content
+        };
+
+        editMinuteTitle.value = minuta.title;
+        editMinuteDate.value = minuta.date;
+        editMinuteContent.value = minuta.content;
+
+        actualizarVistaPrevia();
+
+        minuteEditor.hidden = false;
+
+        minuteEditor.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    });
+
+
+    // ==========================================
+    // AÑADIR MINUTA
+    // ==========================================
+
+    addMinuteBtn.addEventListener("click", () => {
+
+        if (!esAdministrador()) return;
+
+        creandoMinuta = true;
+        minutaActual = null;
+        datosOriginales = null;
+
+        editMinuteTitle.value = "";
+        editMinuteDate.value = "";
+        editMinuteContent.value = "";
+
+        minuteDetailView.hidden = false;
+        minutesListView.hidden = true;
+
+        minuteDetailDate.textContent = "";
+        minuteDetailTitle.textContent = "Nueva minuta";
+        minuteDetailContent.textContent = "";
+
+        minuteTextLink.hidden = true;
+        minuteAdminActions.hidden = true;
+
+        actualizarVistaPrevia();
+
+        minuteEditor.hidden = false;
+
+        minuteEditor.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    });
+
+
+    // ==========================================
+    // GUARDAR O CREAR MINUTA
+    // ==========================================
+
+    minuteEditor.addEventListener("submit", (event) => {
+
+        event.preventDefault();
+
+        if (!esAdministrador()) return;
+
+        if (!creandoMinuta && minutaActual === null) return;
+
+        if (!creandoMinuta && !minutasPublicadas[minutaActual]) return;
+
+        const nuevoTitulo = editMinuteTitle.value.trim();
+        const nuevaFecha = editMinuteDate.value.trim();
+        const nuevoContenido = editMinuteContent.value.trim();
+
+        if (!nuevoTitulo || !nuevaFecha || !nuevoContenido) {
+
+            alert("Debes completar todos los campos.");
+            return;
+
+        }
+
+        if (creandoMinuta) {
+
+            minutasPublicadas.push({
+
+                title: nuevoTitulo,
+                date: nuevaFecha,
+                content: nuevoContenido,
+                file: ""
+
+            });
+
+            creandoMinuta = false;
+
+        } else {
+
+            const minuta = minutasPublicadas[minutaActual];
+
+            minuta.title = nuevoTitulo;
+            minuta.date = nuevaFecha;
+            minuta.content = nuevoContenido;
+
+        }
+
+        guardarMinutas();
+
+        // Limpiar el estado de edición
+        datosOriginales = null;
+        minutaActual = null;
+
+        minuteEditor.hidden = true;
+
+        minuteDetailView.hidden = true;
+        minutesListView.hidden = false;
+
+        renderizarMinutas();
+
+        alert("La minuta se ha guardado correctamente.");
+
+    });
+
+
+    // ==========================================
+    // CANCELAR EDICIÓN
+    // ==========================================
+
+    cancelMinuteEdit.addEventListener("click", () => {
+
+        if (!confirmarSalida()) return;
+
+        minuteEditor.hidden = true;
+
+        datosOriginales = null;
+
+        if (creandoMinuta) {
+
+            creandoMinuta = false;
+            minutaActual = null;
+
+            minuteDetailView.hidden = true;
+            minutesListView.hidden = false;
+
+        } else if (minutaActual !== null) {
+
+            abrirMinuta(minutaActual);
+
+        }
+
+    });
+
+
+    // ==========================================
+    // ELIMINAR MINUTA
+    // ==========================================
+
+    deleteMinuteBtn.addEventListener("click", () => {
+
+        if (!esAdministrador() || minutaActual === null) return;
+
+        const minuta = minutasPublicadas[minutaActual];
+
+        if (!minuta) return;
+
+        const confirmar = confirm(
+            `¿Estás seguro de que deseas eliminar "${minuta.title}"?`
+        );
+
+        if (!confirmar) return;
+
+        minutasPublicadas.splice(minutaActual, 1);
+
+        guardarMinutas();
+
+        minutaActual = null;
+        datosOriginales = null;
+
+        minuteDetailView.hidden = true;
+        minutesListView.hidden = false;
+
+        renderizarMinutas();
+
+        alert("La minuta se ha eliminado correctamente.");
+
+    });
+
+
+    // ==========================================
+    // PROTEGER CONTRA CIERRE O RECARGA
+    // ==========================================
+
+    window.addEventListener("beforeunload", (event) => {
+
+        if (hayCambiosSinGuardar()) {
+
+            event.preventDefault();
+            event.returnValue = "";
+
+        }
+
+    });
+
+
+    // ==========================================
+    // INICIO
+    // ==========================================
+
+    renderizarMinutas();
+
 });
+
+
+
