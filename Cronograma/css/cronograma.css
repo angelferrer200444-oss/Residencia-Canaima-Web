@@ -1,8 +1,10 @@
 /* ========================================
    RESIDENCIA CANAIMA
-   CRONOGRAMA DE LIMPIEZA (AJUSTES LOCALES)
-   Reutiliza estilos base, animaciones y modo oscuro de Consulta de mes/css/
+   CRONOGRAMA DE LIMPIEZA
+   Estilos locales + modo administrador
    ======================================== */
+
+/* ENCABEZADO */
 
 .schedule-heading {
     justify-content: center;
@@ -13,12 +15,34 @@
     margin-bottom: 0;
 }
 
+/* ========================================
+   TABLA DEL CRONOGRAMA
+======================================== */
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
 .schedule-table th:first-child {
     width: 22%;
 }
 
 .schedule-table th:nth-child(2) {
-    width: 78%;
+    width: 58%;
+}
+
+.schedule-table th:nth-child(3) {
+    width: 20%;
+}
+
+.schedule-table th,
+.schedule-table td {
+    vertical-align: middle;
+}
+
+.schedule-table tbody td {
+    padding: 12px;
 }
 
 .schedule-table tbody td:first-child {
@@ -32,16 +56,195 @@
     line-height: 1.55;
 }
 
+/* ========================================
+   CONTROLES ADMINISTRATIVOS
+======================================== */
+
+.schedule-admin-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+.schedule-admin-controls[hidden] {
+    display: none !important;
+}
+
+.schedule-admin-controls p {
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.schedule-save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 20px;
+
+    background: var(--accent);
+    color: white;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+
+    font: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.schedule-save-button:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+.schedule-save-button:active {
+    transform: translateY(0);
+}
+
+.schedule-save-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   CAMPO DE DESCRIPCIÓN DEL ADMIN
+======================================== */
+
+.schedule-description-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 75px;
+    box-sizing: border-box;
+
+    padding: 10px 12px;
+
+    border: 1px solid var(--line);
+    border-radius: 7px;
+
+    background: var(--surface);
+    color: var(--ink);
+
+    font-family: inherit;
+    font-size: 0.94rem;
+    line-height: 1.5;
+
+    resize: vertical;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.schedule-description-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.schedule-description-input::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+}
+
+/* ========================================
+   CASILLAS DE ESTADO
+======================================== */
+
+.schedule-status-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.schedule-status-control input {
+    appearance: auto;
+    flex-shrink: 0;
+
+    width: 19px;
+    height: 19px;
+    margin: 0;
+
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.schedule-status-control input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* ESTADO PARA VISITANTES */
+
+.schedule-status-enabled {
+    display: inline-block;
+    color: #27834b;
+    font-weight: 700;
+}
+
+.schedule-status-disabled {
+    display: inline-block;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+/* ========================================
+   MENSAJE DE GUARDADO
+======================================== */
+
+.schedule-save-message {
+    margin-top: 15px;
+    padding: 11px 14px;
+    border: 1px solid #b9d8b7;
+    border-radius: 7px;
+
+    background: #edf7ed;
+    color: #27834b;
+
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.schedule-save-message[hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   NOTA INFORMATIVA
+======================================== */
+
 .schedule-note {
     display: flex;
     align-items: center;
     gap: 12px;
+
     padding: 14px 16px;
+
     border: 1px solid #b9d8b7;
     border-radius: 8px;
+
     background: var(--total-bg);
     color: var(--header-ink);
+
     font-size: 0.94rem;
+    line-height: 1.5;
 }
 
 .schedule-note-icon {
@@ -49,6 +252,7 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+
     color: var(--accent);
 }
 
@@ -56,19 +260,28 @@
     margin: 0;
 }
 
+/* ========================================
+   BOTÓN DE FICHAS DE TRABAJADORES
+======================================== */
+
 .schedule-worker-button {
     display: block;
+
     margin: 14px auto 0;
     min-height: 44px;
     padding: 10px 18px;
+
     border: 1px solid #b9d8b7;
     border-radius: 8px;
+
     background: var(--header-bg);
     color: var(--header-ink);
+
     font: inherit;
     font-weight: 700;
     text-align: center;
     text-decoration: none;
+
     transition: background 0.2s ease, transform 0.2s ease;
 }
 
@@ -76,6 +289,10 @@
     background: var(--total-bg);
     transform: translateY(-1px);
 }
+
+/* ========================================
+   MODO OSCURO
+======================================== */
 
 [data-theme="dark"] .schedule-note {
     background: var(--total-bg);
@@ -87,22 +304,89 @@
     color: #85c988;
 }
 
-@media (max-width: 560px) {
+[data-theme="dark"] .schedule-admin-controls {
+    background: var(--surface);
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .schedule-description-input {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .schedule-save-message {
+    background: #203b29;
+    border-color: #3d6948;
+    color: #a5e0ad;
+}
+
+[data-theme="dark"] .schedule-status-enabled {
+    color: #85c988;
+}
+
+[data-theme="dark"] .schedule-status-disabled {
+    color: var(--muted);
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .schedule-admin-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .schedule-save-button {
+        width: 100%;
+    }
+
     .schedule-table {
         min-width: 0;
+        font-size: 0.88rem;
     }
 
     .schedule-table th:first-child {
-        width: 32%;
+        width: 22%;
     }
 
     .schedule-table th:nth-child(2) {
-        width: 68%;
+        width: 53%;
+    }
+
+    .schedule-table th:nth-child(3) {
+        width: 25%;
+    }
+
+    .schedule-table tbody td {
+        padding: 9px 6px;
+    }
+
+    .schedule-description-input {
+        min-height: 85px;
+        padding: 8px;
+        font-size: 0.85rem;
+    }
+
+    .schedule-status-control {
+        white-space: normal;
+        flex-direction: column;
+        gap: 5px;
+        font-size: 0.8rem;
+        text-align: center;
     }
 
     .schedule-note {
         align-items: flex-start;
         padding: 12px 13px;
         font-size: 0.86rem;
+    }
+
+    .schedule-worker-button {
+        width: 100%;
+        box-sizing: border-box;
     }
 }

@@ -17,7 +17,6 @@
 
 <body>
 
-    <!-- Fondo Dinámico Natural (Hojas y Brisa de Canaima) -->
     <canvas id="natureCanvas" aria-hidden="true"></canvas>
 
     <main class="page" style="position:relative;z-index:1;">
@@ -40,11 +39,22 @@
 
         </header>
 
-
         <section class="ledger-section">
 
             <div class="section-heading schedule-heading">
                 <h2>Horario semanal</h2>
+            </div>
+
+            <!-- Controles exclusivos del administrador -->
+            <div class="schedule-admin-controls" id="scheduleAdminControls" hidden>
+                <p>Modifica los días habilitados y sus descripciones.</p>
+
+                <button
+                    type="button"
+                    id="saveScheduleBtn"
+                    class="schedule-save-button">
+                    Guardar cambios
+                </button>
             </div>
 
             <div class="table-wrap">
@@ -55,57 +65,49 @@
                         <tr>
                             <th scope="col">Día</th>
                             <th scope="col">Descripción</th>
+                            <th scope="col">Estado</th>
                         </tr>
                     </thead>
 
-                    <tbody>
-                        <tr>
-                            <td>Lunes</td>
-                            <td>-</td>
-                        </tr>
-                        <tr>
-                            <td>Martes</td>
-                            <td>-</td>
-                        </tr>
-                        <tr>
-                            <td>Miércoles</td>
-                            <td>-</td>
-                        </tr>
-                        <tr>
-                            <td>Jueves</td>
-                            <td>-</td>
-                        </tr>
-                        <tr>
-                            <td>Viernes</td>
-                            <td>-</td>
-                        </tr>
+                    <tbody id="scheduleTableBody">
+                        <!-- JavaScript genera las filas -->
                     </tbody>
 
                 </table>
 
             </div>
 
-        </section>
+            <p class="schedule-save-message" id="scheduleSaveMessage" hidden>
+                Cambios guardados correctamente.
+            </p>
 
+        </section>
 
         <section class="summary-section" aria-label="Nota sobre días no laborables">
 
             <div class="schedule-note">
                 <span class="schedule-note-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                        stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="10"></circle>
                         <line x1="12" y1="16" x2="12" y2="12"></line>
                         <line x1="12" y1="8" x2="12.01" y2="8"></line>
                     </svg>
                 </span>
-                <p><strong>Nota:</strong> Limpieza de la cancha realizada por el sr. de Mantenimiento y cancelada por administración general.</p>
+
+                <p>
+                    <strong>Nota:</strong>
+                    Limpieza de la cancha realizada por el sr. de
+                    Mantenimiento y cancelada por administración general.
+                </p>
             </div>
+
             <a class="schedule-worker-button" href="../FichasDeTrabajadores/index.html">
                 Ficha de Trabajador: Mantenimiento
             </a>
 
         </section>
-
 
         <footer class="page-footer">
             <span>Residencia Canaima</span>
@@ -114,11 +116,10 @@
 
     </main>
 
-
+    <script src="js/cronograma.js"></script>
     <script src="../nature-leaves.js"></script>
 
     <button class="theme-toggle" type="button"
         aria-label="Cambiar modo" title="Cambiar modo"></button>
-
-</body>
+    </body>
 </html>
