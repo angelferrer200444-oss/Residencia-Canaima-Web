@@ -443,7 +443,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         minutesEmpty.hidden = minutasPublicadas.length > 0;
 
-        minutasPublicadas.forEach((minuta, index) => {
+        [...minutasPublicadas].reverse().forEach((minuta) => {
 
             const card = document.createElement("button");
 
@@ -474,7 +474,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             card.addEventListener("click", () => {
 
-                abrirMinuta(index);
+                abrirMinuta(minutasPublicadas.indexOf(minuta));
 
             });
 
