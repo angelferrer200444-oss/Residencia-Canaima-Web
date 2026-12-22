@@ -38,6 +38,7 @@
         </header>
 
         <section class="ledger-section" aria-labelledby="worker-name">
+
             <div class="section-heading worker-heading">
                 <h2 id="worker-name">Mantenimiento</h2>
             </div>
@@ -50,34 +51,53 @@
                             <th scope="col">Información</th>
                         </tr>
                     </thead>
-                    <tbody>
+
+                    <tbody id="workerTableBody">
                         <tr>
                             <th scope="row">Nombre</th>
-                            <td>—</td>
+                            <td data-field="nombre">—</td>
                         </tr>
                         <tr>
                             <th scope="row">Apellido</th>
-                            <td>—</td>
+                            <td data-field="apellido">—</td>
                         </tr>
                         <tr>
                             <th scope="row">Foto</th>
-                            <td>—</td>
+                            <td data-field="foto">—</td>
                         </tr>
                         <tr>
                             <th scope="row">Cédula</th>
-                            <td>—</td>
+                            <td data-field="cedula">—</td>
                         </tr>
                         <tr>
                             <th scope="row">Inicio de trabajo</th>
-                            <td>—</td>
+                            <td data-field="inicio">—</td>
                         </tr>
                         <tr>
                             <th scope="row">Vacaciones</th>
-                            <td>—</td>
+                            <td data-field="vacaciones">—</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
+
+            <!-- Controles exclusivos del administrador -->
+            <div id="workerAdminControls" hidden>
+                <button type="button" id="editWorkerBtn">
+                    Editar
+                </button>
+
+                <button type="button" id="saveWorkerBtn" hidden>
+                    Guardar
+                </button>
+
+                <button type="button" id="cancelWorkerBtn" hidden>
+                    Cancelar
+                </button>
+
+                <p id="workerSaveMessage" aria-live="polite"></p>
+            </div>
+
         </section>
 
         <footer class="page-footer">
@@ -88,6 +108,7 @@
     </main>
 
     <script src="../nature-leaves.js"></script>
+    <script src="js/fichas.js"></script>
 
     <button class="theme-toggle" type="button"
         aria-label="Cambiar modo" title="Cambiar modo"></button>

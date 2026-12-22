@@ -82,3 +82,45 @@
         padding: 0;
     }
 }
+
+#workerAdminControls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#workerAdminControls[hidden],
+#workerAdminControls button[hidden] {
+    display: none;
+}
+
+.worker-edit-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px;
+    border: 1px solid #315b42;
+    border-radius: 6px;
+    background: white;
+    color: #315b42;
+    font: inherit;
+}
+
+#workerAdminControls button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #315b42;
+    color: white;
+    cursor: pointer;
+}
+
+#workerAdminControls button:hover {
+    background: #477956;
+}
+
+#workerSaveMessage {
+    width: 100%;
+    color: #315b42;
+    margin: 5px 0;
+}
