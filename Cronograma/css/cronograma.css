@@ -390,3 +390,64 @@
         box-sizing: border-box;
     }
 }
+
+/* ========================================
+   RESPONSIVE: TABLA DEL CRONOGRAMA
+======================================== */
+
+@media (max-width: 600px) {
+
+    /* Permite desplazar la tabla horizontalmente */
+    .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+    }
+
+    /* Evita que las columnas se compriman */
+    .schedule-table {
+        width: 100%;
+        min-width: 600px;
+        table-layout: auto;
+    }
+
+    /* Da espacio suficiente al contenido */
+    .schedule-table th,
+    .schedule-table td {
+        padding: 12px 14px;
+        white-space: normal;
+        overflow-wrap: break-word;
+        vertical-align: top;
+        line-height: 1.5;
+    }
+
+    /* Evita que la descripción quede demasiado estrecha */
+    .schedule-table th:nth-child(2),
+    .schedule-table td:nth-child(2) {
+        min-width: 320px;
+    }
+
+    /* Mantiene legible la columna del día */
+    .schedule-table th:first-child,
+    .schedule-table td:first-child {
+        min-width: 110px;
+    }
+
+    /* Evita comprimir la columna de estado */
+    .schedule-table th:last-child,
+    .schedule-table td:last-child {
+        min-width: 130px;
+    }
+
+    /* Textarea de edición */
+    .schedule-description-input {
+        width: 100%;
+        min-width: 280px;
+        box-sizing: border-box;
+        min-height: 100px;
+    }
+
+}
