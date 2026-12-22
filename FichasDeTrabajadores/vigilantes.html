@@ -22,6 +22,7 @@
     <main class="page" style="position:relative;z-index:1;">
 
         <header class="page-header vigilantes-page-header">
+
             <button
                 class="back-button"
                 type="button"
@@ -37,47 +38,154 @@
             </div>
 
             <div class="vigilante-navigation" aria-label="Navegación de vigilantes">
-                <button class="vigilante-nav-button" type="button" id="vigilantePrev" aria-label="Vigilante anterior" title="Vigilante anterior">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                <button
+                    class="vigilante-nav-button"
+                    type="button"
+                    id="vigilantePrev"
+                    aria-label="Vigilante anterior"
+                    title="Vigilante anterior">
+
+                    <svg viewBox="0 0 24 24" width="18" height="18"
+                        fill="none" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
                         <polyline points="15 18 9 12 15 6"></polyline>
                     </svg>
                 </button>
-                <span class="vigilante-position" id="vigilantePosition" aria-live="polite">Vigilante 1 de 2</span>
-                <button class="vigilante-nav-button" type="button" id="vigilanteNext" aria-label="Siguiente vigilante" title="Siguiente vigilante">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                <span class="vigilante-position" id="vigilantePosition" aria-live="polite">
+                    Vigilante 1 de 2
+                </span>
+
+                <button
+                    class="vigilante-nav-button"
+                    type="button"
+                    id="vigilanteNext"
+                    aria-label="Siguiente vigilante"
+                    title="Siguiente vigilante">
+
+                    <svg viewBox="0 0 24 24" width="18" height="18"
+                        fill="none" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
                         <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
                 </button>
+
             </div>
         </header>
 
         <section class="ledger-section" aria-labelledby="vigilanteName">
+
             <div class="section-heading worker-heading">
                 <h2 id="vigilanteName" aria-live="polite">Vigilante 1</h2>
             </div>
 
+            <!-- Controles exclusivos del administrador -->
+            <div id="workerAdminControls" class="schedule-admin-controls" hidden>
+
+                <p>
+                    Modo administrador: puedes modificar la información de este vigilante.
+                </p>
+
+                <div>
+                    <button
+                        class="schedule-save-button"
+                        type="button"
+                        id="editWorkerBtn">
+                        Editar información
+                    </button>
+
+                    <button
+                        class="schedule-save-button"
+                        type="button"
+                        id="saveWorkerBtn"
+                        hidden>
+                        Guardar cambios
+                    </button>
+                    <button
+                        class="schedule-save-button"
+                        type="button"
+                        id="cancelWorkerBtn"
+                        hidden>
+                        Cancelar
+                    </button>
+                </div>
+
+                <p id="workerSaveMessage" class="schedule-save-message" hidden aria-live="polite"></p>
+
+            </div>
+
             <div class="table-wrap">
+
                 <table class="ledger worker-profile-table">
+
                     <thead>
                         <tr>
                             <th scope="col">Campo</th>
                             <th scope="col">Información</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr><th scope="row">Nombre</th><td>—</td></tr>
-                        <tr><th scope="row">Apellido</th><td>—</td></tr>
-                        <tr><th scope="row">Foto</th><td>—</td></tr>
-                        <tr><th scope="row">Cédula</th><td>—</td></tr>
-                        <tr><th scope="row">Inicio de trabajo</th><td>—</td></tr>
-                        <tr><th scope="row">Vacaciones</th><td>—</td></tr>
-                        <tr><th scope="row">Copia de foto</th><td>—</td></tr>
-                        <tr><th scope="row">Copia de cédula</th><td>—</td></tr>
-                        <tr><th scope="row">Constancia de buena conducta</th><td>—</td></tr>
-                        <tr><th scope="row">Carta de residencia</th><td>—</td></tr>
+
+                    <tbody id="vigilanteTableBody">
+
+                        <tr>
+                            <th scope="row">Nombre</th>
+                            <td data-field="nombre">—</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Apellido</th>
+                            <td data-field="apellido">—</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Foto</th>
+                            <td data-field="foto">—</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Cédula</th>
+                            <td data-field="cedula">—</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Inicio de trabajo</th>
+                            <td data-field="inicio">—</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Vacaciones</th>
+                            <td data-field="vacaciones">—</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Copia de foto</th>
+                            <td data-field="copiaFoto">—</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Copia de cédula</th>
+                            <td data-field="copiaCedula">—</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Constancia de buena conducta</th>
+                            <td data-field="buenaConducta">—</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Carta de residencia</th>
+                            <td data-field="cartaResidencia">—</td>
+                        </tr>
+
                     </tbody>
+
                 </table>
+
             </div>
+
         </section>
 
         <footer class="page-footer">
@@ -87,29 +195,7 @@
 
     </main>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            let vigilanteActual = 1;
-            const titulo = document.getElementById("vigilanteName");
-            const posicion = document.getElementById("vigilantePosition");
-
-            function mostrarVigilante() {
-                titulo.textContent = `Vigilante ${vigilanteActual}`;
-                posicion.textContent = `Vigilante ${vigilanteActual} de 2`;
-            }
-
-            document.getElementById("vigilantePrev").addEventListener("click", () => {
-                vigilanteActual = vigilanteActual === 1 ? 2 : 1;
-                mostrarVigilante();
-            });
-
-            document.getElementById("vigilanteNext").addEventListener("click", () => {
-                vigilanteActual = vigilanteActual === 2 ? 1 : 2;
-                mostrarVigilante();
-            });
-        });
-    </script>
-
+    <script src="js/vigilantes.js"></script>
     <script src="../nature-leaves.js"></script>
 
     <button class="theme-toggle" type="button"
