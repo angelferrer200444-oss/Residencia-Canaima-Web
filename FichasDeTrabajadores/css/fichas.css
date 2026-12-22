@@ -297,3 +297,22 @@
         padding: 0;
     }
 }
+
+/* Centrado vertical exclusivo de la ficha de Mantenimiento */
+body:has(#workerTableBody) main.page {
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+body:has(#workerTableBody) .page-header,
+body:has(#workerTableBody) .ledger-section,
+body:has(#workerTableBody) .page-footer {
+    width: 100%;
+}
+
+#workerSaveMessage:empty {
+    display: none;
+}
