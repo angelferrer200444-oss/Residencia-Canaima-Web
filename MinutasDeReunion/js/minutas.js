@@ -80,6 +80,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const cancelMinuteEdit = document.getElementById("cancelMinuteEdit");
 
+    // BOTONES DE FORMATO
+    const minuteBoldBtn = document.getElementById("minuteBoldBtn");
+    const minuteListBtn = document.getElementById("minuteListBtn");
+    const minuteLinkBtn = document.getElementById("minuteLinkBtn");
+    const minuteSelectAllBtn = document.getElementById("minuteSelectAllBtn");
+
 
     // ==========================================
     // ESTADO
@@ -87,7 +93,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let minutaActual = null;
     let creandoMinuta = false;
-
     let datosOriginales = null;
 
 
@@ -112,8 +117,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
     }
-
-
     // ==========================================
     // CARGAR MINUTAS
     // ==========================================
@@ -178,8 +181,57 @@ document.addEventListener("DOMContentLoaded", () => {
         minuteDetailDate.textContent =
             editMinuteDate.value.trim() || "Fecha de la minuta";
 
-        minuteDetailContent.textContent =
-            editMinuteContent.value || "El contenido aparecerá aquí...";
+        const contenido = editMinuteContent.value;
+
+        if (!contenido.trim()) {
+
+            minuteDetailContent.textContent =
+                "El contenido aparecerá aquí...";
+
+            return;
+
+        }
+
+        // Escapar HTML para evitar interpretar etiquetas introducidas
+        // directamente por el usuario.
+        const escaparHTML = texto => texto.replace(/[&<>"']/g, caracter => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[caracter]);
+
+        let html = escaparHTML(contenido);
+
+        // NEGRITAS
+        html = html.replace(
+            /\*\*(.*?)\*\*/g,
+            "<strong>$1</strong>"
+        );
+
+        // ENLACES
+        html = html.replace(
+            /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+            '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+        );
+
+        // LISTAS
+        html = html.replace(
+            /(^|\n)- (.+)/g,
+            "$1<li>$2</li>"
+        );
+
+        // AGRUPAR ELEMENTOS DE LISTA
+        html = html.replace(
+            /(<li>.*?<\/li>(?:\n<li>.*?<\/li>)*)/gs,
+            "<ul>$1</ul>"
+        );
+
+        // SALTOS DE LÍNEA
+        html = html.replace(/\n/g, "<br>");
+
+        minuteDetailContent.innerHTML = html;
 
     }
 
@@ -200,6 +252,132 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ==========================================
+    // HERRAMIENTAS DE FORMATO
+    // ==========================================
+
+    // APLICAR FORMATO AL TEXTO SELECCIONADO
+    function aplicarFormato(antes, despues) {
+
+        const inicio = editMinuteContent.selectionStart;
+        const final = editMinuteContent.selectionEnd;
+
+        const texto = editMinuteContent.value;
+        const seleccionado = texto.substring(inicio, final);
+
+        const nuevoTexto = antes + seleccionado + despues;
+
+        editMinuteContent.setRangeText(
+            nuevoTexto,
+            inicio,
+            final,
+            "select"
+        );
+
+        editMinuteContent.focus();
+
+        actualizarVistaPrevia();
+
+    }
+
+
+    // NEGRITA
+    minuteBoldBtn.addEventListener("click", () => {
+
+        aplicarFormato("**", "**");
+
+    });
+
+
+    // CREAR LISTA
+    minuteListBtn.addEventListener("click", () => {
+
+        const inicio = editMinuteContent.selectionStart;
+        const final = editMinuteContent.selectionEnd;
+        const texto = editMinuteContent.value;
+        const seleccionado = texto.substring(inicio, final);
+
+        const contenido = seleccionado || "Elemento de lista";
+
+        const lista = contenido
+            .split("\n")
+            .map(linea => linea.trim() ? "- " + linea : linea)
+            .join("\n");
+
+        editMinuteContent.setRangeText(
+            lista,
+            inicio,
+            final,
+            "select"
+        );
+
+        editMinuteContent.focus();
+
+        actualizarVistaPrevia();
+
+    });
+
+
+    // INSERTAR ENLACE
+    minuteLinkBtn.addEventListener("click", () => {
+
+        const inicio = editMinuteContent.selectionStart;
+        const final = editMinuteContent.selectionEnd;
+
+        const texto = editMinuteContent.value;
+        const seleccionado = texto.substring(inicio, final);
+
+        const url = prompt(
+            "Introduce la dirección del enlace:"
+        );
+
+        if (!url) return;
+
+        try {
+
+            const direccion = new URL(url);
+
+            if (!["http:", "https:"].includes(direccion.protocol)) {
+
+                alert("Solo se permiten enlaces HTTP o HTTPS.");
+                return;
+
+            }
+
+            const textoEnlace = seleccionado || "Texto del enlace";
+
+            const enlace = `[${textoEnlace}](${direccion.href})`;
+
+            editMinuteContent.setRangeText(
+                enlace,
+                inicio,
+                final,
+                "select"
+            );
+
+            editMinuteContent.focus();
+
+            actualizarVistaPrevia();
+
+        } catch {
+
+            alert("Introduce una dirección web válida.");
+
+        }
+
+    });
+
+
+    // SELECCIONAR TODO
+    minuteSelectAllBtn.addEventListener("click", () => {
+
+        editMinuteContent.focus();
+
+        editMinuteContent.select();
+
+    });
+
+
+    // ==========================================
     // DETECTAR CAMBIOS SIN GUARDAR
     // ==========================================
 
@@ -213,7 +391,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const fecha = editMinuteDate.value.trim();
         const contenido = editMinuteContent.value.trim();
 
-        // Si estamos creando una minuta nueva
+        // SI ESTAMOS CREANDO UNA MINUTA
         if (creandoMinuta) {
 
             return (
@@ -224,7 +402,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-        // Si estamos editando una minuta existente
+        // SI ESTAMOS EDITANDO UNA MINUTA EXISTENTE
         if (!datosOriginales) return false;
 
         return (
@@ -282,7 +460,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const date = document.createElement("p");
             date.className = "minute-card-date";
             date.textContent = minuta.date;
-
             const title = document.createElement("h2");
             title.className = "minute-card-title";
             title.textContent = minuta.title;
@@ -296,7 +473,9 @@ document.addEventListener("DOMContentLoaded", () => {
             card.append(cardDetails, arrow);
 
             card.addEventListener("click", () => {
+
                 abrirMinuta(index);
+
             });
 
             minutesList.appendChild(card);
@@ -322,7 +501,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         minuteDetailDate.textContent = minuta.date;
         minuteDetailTitle.textContent = minuta.title;
-        minuteDetailContent.textContent = minuta.content;
+
+        // Mostrar el contenido interpretando su formato
+        editMinuteTitle.value = minuta.title;
+        editMinuteDate.value = minuta.date;
+        editMinuteContent.value = minuta.content;
+
+        actualizarVistaPrevia();
 
         minuteTextLink.href = minuta.file || "#";
         minuteTextLink.hidden = !minuta.file;
@@ -373,7 +558,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         creandoMinuta = false;
 
-        // Guardar una copia de los datos originales
+        // COPIA DE LOS DATOS ORIGINALES
         datosOriginales = {
             title: minuta.title,
             date: minuta.date,
@@ -443,7 +628,6 @@ document.addEventListener("DOMContentLoaded", () => {
         event.preventDefault();
 
         if (!esAdministrador()) return;
-
         if (!creandoMinuta && minutaActual === null) return;
 
         if (!creandoMinuta && !minutasPublicadas[minutaActual]) return;
@@ -484,7 +668,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         guardarMinutas();
 
-        // Limpiar el estado de edición
         datosOriginales = null;
         minutaActual = null;
 
@@ -587,6 +770,3 @@ document.addEventListener("DOMContentLoaded", () => {
     renderizarMinutas();
 
 });
-
-
-
