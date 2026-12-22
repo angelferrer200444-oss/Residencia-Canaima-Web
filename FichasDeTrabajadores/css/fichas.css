@@ -1,3 +1,13 @@
+/* ========================================
+   RESIDENCIA CANAIMA
+   FICHAS DE TRABAJADORES
+   Estilos locales + modo administrador
+======================================== */
+
+/* ========================================
+   ENCABEZADO
+======================================== */
+
 .worker-heading {
     justify-content: center;
 }
@@ -5,6 +15,10 @@
 .worker-heading h2 {
     margin-bottom: 0;
 }
+
+/* ========================================
+   TABLA DE TRABAJADORES
+======================================== */
 
 .worker-profile-table {
     min-width: 0;
@@ -23,6 +37,10 @@
 .worker-profile-table tbody th {
     color: var(--header-ink);
 }
+
+/* ========================================
+   NAVEGACIÓN DE VIGILANTES
+======================================== */
 
 .vigilante-navigation {
     align-items: center;
@@ -65,7 +83,204 @@
     text-align: center;
 }
 
+/* ========================================
+   CONTROLES ADMINISTRATIVOS
+   MISMOS ESTILOS QUE CRONOGRAMA
+======================================== */
+
+#workerAdminControls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+    margin-bottom: 16px;
+    padding: 14px;
+
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+#workerAdminControls[hidden] {
+    display: none !important;
+}
+
+#workerAdminControls p {
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ========================================
+   BOTONES ADMINISTRATIVOS
+======================================== */
+
+#workerAdminControls button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 11px 20px;
+
+    background: var(--accent);
+    color: white;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+
+    font: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#workerAdminControls button:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+#workerAdminControls button:active {
+    transform: translateY(0);
+}
+
+#workerAdminControls button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+#workerAdminControls button[hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   CAMPOS EDITABLES
+   MISMO ESTILO QUE CRONOGRAMA
+======================================== */
+
+.worker-edit-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+
+    padding: 10px 12px;
+
+    border: 1px solid var(--line);
+    border-radius: 7px;
+
+    background: var(--surface);
+    color: var(--ink);
+
+    font-family: inherit;
+    font-size: 0.94rem;
+    line-height: 1.5;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.worker-edit-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.worker-edit-input::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+}
+
+/* ========================================
+   MENSAJE DE GUARDADO
+   MISMO ESTILO QUE CRONOGRAMA
+======================================== */
+    #workerSaveMessage {
+    flex-basis: 100%;
+
+    margin-top: 15px;
+    margin-bottom: 0;
+    padding: 11px 14px;
+
+    border: 1px solid #b9d8b7;
+    border-radius: 7px;
+
+    background: #edf7ed;
+    color: #27834b;
+
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* ========================================
+   MODO OSCURO
+======================================== */
+
+[data-theme="dark"] #workerAdminControls {
+    background: var(--surface);
+    border-color: var(--line);
+}
+
+[data-theme="dark"] .worker-edit-input {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+[data-theme="dark"] #workerSaveMessage {
+    background: #203b29;
+    border-color: #3d6948;
+    color: #a5e0ad;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+
+    #workerAdminControls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #workerAdminControls button {
+        width: 100%;
+    }
+
+    .worker-profile-table {
+        min-width: 0;
+        font-size: 0.88rem;
+    }
+
+    .worker-profile-table th:first-child {
+        width: 32%;
+    }
+
+    .worker-profile-table th:nth-child(2) {
+        width: 68%;
+    }
+
+    .worker-profile-table tbody td,
+    .worker-profile-table tbody th {
+        padding: 9px 6px;
+        overflow-wrap: anywhere;
+    }
+
+    .worker-edit-input {
+        min-height: 44px;
+        padding: 8px;
+        font-size: 0.85rem;
+    }
+}
+
 @media (max-width: 560px) {
+
     .vigilantes-page-header {
         grid-template-areas:
             "back controls"
@@ -81,46 +296,4 @@
         min-width: 0;
         padding: 0;
     }
-}
-
-#workerAdminControls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-#workerAdminControls[hidden],
-#workerAdminControls button[hidden] {
-    display: none;
-}
-
-.worker-edit-input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 9px;
-    border: 1px solid #315b42;
-    border-radius: 6px;
-    background: white;
-    color: #315b42;
-    font: inherit;
-}
-
-#workerAdminControls button {
-    padding: 10px 18px;
-    border: none;
-    border-radius: 6px;
-    background: #315b42;
-    color: white;
-    cursor: pointer;
-}
-
-#workerAdminControls button:hover {
-    background: #477956;
-}
-
-#workerSaveMessage {
-    width: 100%;
-    color: #315b42;
-    margin: 5px 0;
 }
