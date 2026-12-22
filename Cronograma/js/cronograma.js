@@ -31,6 +31,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const saveScheduleBtn = document.getElementById("saveScheduleBtn");
     const scheduleSaveMessage = document.getElementById("scheduleSaveMessage");
 
+    // Control de cambios pendientes
+    let cambiosSinGuardar = false;
+
     /* ========================================
        COMPROBAR ADMINISTRADOR
     ======================================== */
@@ -109,7 +112,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function guardarCronograma() {
 
-        // Recalcular estados antes de guardar
         cronograma.forEach(dia => {
             dia.habilitado = dia.descripcion.trim().length > 0;
         });
@@ -118,6 +120,9 @@ document.addEventListener("DOMContentLoaded", () => {
             CRONOGRAMA_KEY,
             JSON.stringify(cronograma)
         );
+
+        // Ya no existen cambios pendientes
+        cambiosSinGuardar = false;
     }
 
     /* ========================================
@@ -177,9 +182,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     cronograma[index].descripcion = campoDescripcion.value;
 
-                    // Activación automática según la descripción
                     cronograma[index].habilitado =
                         campoDescripcion.value.trim().length > 0;
+
+                    // Detectar cambios pendientes
+                    cambiosSinGuardar = true;
 
                     scheduleSaveMessage.hidden = true;
                 });
@@ -188,7 +195,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             } else {
 
-                // El visitante solo ve la actividad o el mensaje predeterminado
                 celdaDescripcion.textContent = dia.habilitado
                     ? dia.descripcion
                     : "No hay actividad";
@@ -237,18 +243,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
         guardarCronograma();
 
-        scheduleSaveMessage.hidden = false;
-
-        scheduleSaveMessage.textContent =
-            "Cronograma actualizado correctamente.";
-
-        // Actualizar la vista con los estados definitivos
         renderizarCronograma();
 
-        // Mantener el mensaje visible después del renderizado
         scheduleSaveMessage.hidden = false;
+
         scheduleSaveMessage.textContent =
             "Cronograma actualizado correctamente.";
+    });
+
+    /* ========================================
+       ADVERTENCIA DE CAMBIOS SIN GUARDAR
+    ======================================== */
+
+    window.addEventListener("beforeunload", (event) => {
+
+        if (!cambiosSinGuardar || !esAdministrador()) {
+            return;
+        }
+
+        event.preventDefault();
+
+        // Solicitar al navegador que muestre su advertencia
+        event.returnValue = "";
     });
 
     /* ========================================
@@ -258,4 +274,5 @@ document.addEventListener("DOMContentLoaded", () => {
     renderizarCronograma();
 
 });
+
 
