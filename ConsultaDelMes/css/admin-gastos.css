@@ -1,0 +1,417 @@
+/* ========================================
+   MODO ADMINISTRADOR - RESIDENCIA CANAIMA
+======================================== */
+
+/* CAMPOS EDITABLES */
+
+.admin-gastos-active .admin-cell-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 9px 10px;
+    border: 1px solid #c7d8ca;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #315b42;
+    font: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-gastos-active .admin-cell-input:focus {
+    border-color: #477956;
+    box-shadow: 0 0 0 3px rgba(71, 121, 86, 0.14);
+}
+
+/* TEXTO AUXILIAR PARA BÚSQUEDA Y ORDENAMIENTO */
+
+.admin-gastos-active .admin-cell-text-index {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* BOTÓN ELIMINAR */
+
+.admin-gastos-active .admin-actions-cell {
+    min-width: 95px;
+    text-align: center;
+}
+
+.admin-gastos-active .admin-delete-row {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 7px;
+    background: #f8e6e3;
+    color: #a33e32;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.admin-gastos-active .admin-delete-row:hover {
+    background: #f1d0ca;
+    transform: translateY(-1px);
+}
+
+/* AGREGAR MOVIMIENTOS */
+
+.admin-gastos-active .admin-add-row td {
+    padding: 14px;
+    text-align: center;
+    background: #f2f7f1;
+}
+
+.admin-gastos-active .admin-add-button {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px dashed #7b9b80;
+    border-radius: 8px;
+    background: transparent;
+    color: #315b42;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.admin-gastos-active .admin-add-button:hover {
+    background: #e6f0e5;
+    border-color: #477956;
+}
+
+/* RESUMEN FINANCIERO */
+
+.admin-gastos-active .admin-summary-input {
+    width: 100%;
+    max-width: 180px;
+    box-sizing: border-box;
+    padding: 7px 9px;
+    border: 1px solid #c7d8ca;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #315b42;
+    font: inherit;
+    text-align: inherit;
+    outline: none;
+}
+
+.admin-gastos-active .admin-summary-input:focus {
+    border-color: #477956;
+    box-shadow: 0 0 0 3px rgba(71, 121, 86, 0.14);
+}
+
+/* GUARDAR CAMBIOS */
+
+.admin-gastos-active .admin-save-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    margin: 24px auto 30px;
+    padding: 0 12px;
+}
+
+.admin-gastos-active .admin-save-button {
+    min-width: 190px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background: #315b42;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.admin-gastos-active .admin-save-button:hover:not(:disabled) {
+    background: #477956;
+    transform: translateY(-1px);
+}
+
+.admin-gastos-active .admin-save-button:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
+.admin-gastos-active .admin-save-message {
+    min-height: 18px;
+    margin: 0;
+    color: #315b42;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ========================================
+   TABLA - MODO ADMINISTRADOR
+======================================== */
+
+/* Mantener el comportamiento nativo de la tabla */
+body.admin-gastos-active .ledger {
+    display: table;
+    width: 100%;
+    max-width: 100%;
+    table-layout: auto;
+    box-sizing: border-box;
+}
+
+/* Celdas */
+body.admin-gastos-active .ledger th,
+body.admin-gastos-active .ledger td {
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+/* Evitar que los campos sobresalgan */
+body.admin-gastos-active .ledger .admin-cell-input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Cursor para indicar que la tabla se puede arrastrar */
+body.admin-gastos-active .ledger {
+    cursor: grab;
+    user-select: none;
+}
+
+body.admin-gastos-active .ledger:active {
+    cursor: grabbing;
+}
+
+/* Permitir seleccionar y editar los campos */
+body.admin-gastos-active .ledger input,
+body.admin-gastos-active .ledger textarea,
+body.admin-gastos-active .ledger button,
+body.admin-gastos-active .ledger a {
+    user-select: auto;
+}
+
+/* Campo de fecha */
+body.admin-gastos-active .admin-cell-input[type="date"] {
+    width: 145px;
+    min-width: 145px;
+    max-width: 145px;
+    padding: 5px 2px;
+    font-size: 12px;
+}
+
+/* Descripción con altura automática */
+body.admin-gastos-active .ledger td:nth-child(2) textarea.admin-cell-input {
+    display: block;
+    width: 100%;
+    min-width: 180px;
+    max-width: 100%;
+    min-height: 52px;
+    height: auto;
+    padding: 7px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: 18px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    resize: none;
+    overflow: hidden;
+}
+
+/* Facturas */
+body.admin-gastos-active .ledger td.invoice-cell {
+    min-width: 220px;
+    width: auto;
+    white-space: nowrap;
+}
+
+body.admin-gastos-active .ledger td.invoice-cell .admin-cell-input {
+    width: 100%;
+    min-width: 220px;
+    max-width: 100%;
+    height: 36px;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   MODO OSCURO
+======================================== */
+
+[data-theme="dark"] .admin-gastos-active .admin-cell-input,
+[data-theme="dark"] .admin-gastos-active .admin-summary-input {
+    background: #252b27;
+    color: #e5ece6;
+    border-color: #536b59;
+}
+
+[data-theme="dark"] .admin-gastos-active .admin-cell-input:focus,
+[data-theme="dark"] .admin-gastos-active .admin-summary-input:focus {
+    border-color: #85c988;
+    box-shadow: 0 0 0 3px rgba(133, 201, 136, 0.15);
+}
+
+/* Fila para agregar */
+
+[data-theme="dark"] .admin-gastos-active .admin-add-row td {
+    background: #223226;
+}
+
+[data-theme="dark"] .admin-gastos-active .admin-add-button {
+    color: #85c988;
+    border-color: #5ea364;
+}
+
+[data-theme="dark"] .admin-gastos-active .admin-add-button:hover {
+    background: #293f2e;
+    border-color: #85c988;
+}
+
+/* Eliminar */
+
+[data-theme="dark"] .admin-gastos-active .admin-delete-row {
+    background: #492d2b;
+    color: #ffaaa0;
+}
+
+[data-theme="dark"] .admin-gastos-active .admin-delete-row:hover {
+    background: #603936;
+}
+
+/* Guardar */
+
+[data-theme="dark"] .admin-gastos-active .admin-save-button {
+    background: #477956;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .admin-gastos-active .admin-save-button:hover:not(:disabled) {
+    background: #5b9369;
+}
+
+[data-theme="dark"] .admin-gastos-active .admin-save-message {
+    color: #85c988;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 650px) {
+
+    .admin-gastos-active .admin-cell-input {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    .admin-gastos-active .admin-summary-input {
+        max-width: 130px;
+        font-size: 13px;
+    }
+
+    .admin-gastos-active .admin-delete-row {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .admin-gastos-active .admin-add-button {
+        font-size: 13px;
+    }
+
+    .admin-gastos-active .admin-save-button {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    body.admin-gastos-active .ledger th,
+    body.admin-gastos-active .ledger td {
+        padding: 6px;
+        font-size: 12px;
+    }
+
+    body.admin-gastos-active .ledger td:nth-child(2) textarea.admin-cell-input {
+        min-width: 140px;
+    }
+
+    body.admin-gastos-active .ledger td.invoice-cell {
+        min-width: 180px;
+    }
+
+    body.admin-gastos-active .ledger td.invoice-cell .admin-cell-input {
+        min-width: 180px;
+    }
+}
+
+/* ========================================
+   ANIMACIÓN AL AGREGAR MOVIMIENTO
+======================================== */
+
+body.admin-gastos-active .admin-row-enter {
+    animation: canaima-row-appear 450ms ease-out both;
+}
+
+@keyframes canaima-row-appear {
+    from {
+        opacity: 0;
+        transform: translateY(-18px) scaleY(0.85);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+        filter: blur(0);
+    }
+}
+
+/* ========================================
+   EFECTO THANOS AL ELIMINAR
+======================================== */
+
+body.admin-gastos-active .admin-row-disintegrate td {
+    animation: canaima-thanos 650ms ease-in forwards;
+}
+
+@keyframes canaima-thanos {
+    0% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translate(0, 0) scale(1);
+        clip-path: inset(0 0 0 0);
+    }
+
+    35% {
+        opacity: 0.85;
+        filter: blur(1px);
+        transform: translate(8px, -3px) scale(0.98);
+    }
+
+    70% {
+        opacity: 0.35;
+        filter: blur(5px);
+        transform: translate(20px, -8px) scale(0.85);
+        clip-path: inset(10% 5% 15% 10%);
+    }
+
+    100% {
+        opacity: 0;
+        filter: blur(12px);
+        transform: translate(45px, -18px) scale(0.5);
+        clip-path: inset(45% 35% 45% 35%);
+    }
+}
+
+/* Evitar animaciones si el usuario las tiene desactivadas */
+
+@media (prefers-reduced-motion: reduce) {
+    body.admin-gastos-active .admin-row-enter,
+    body.admin-gastos-active .admin-row-disintegrate td {
+        animation-duration: 0.01ms;
+    }
+}
+

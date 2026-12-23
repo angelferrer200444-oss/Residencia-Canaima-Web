@@ -290,3 +290,26 @@
         font-size: 18px;
     }
 }
+
+/* Enlaces de facturas: modo claro */
+.ledger a,
+.ledger a:visited {
+    color: #315b42;
+    text-decoration: underline;
+}
+
+/* Al pasar el mouse en modo claro */
+.ledger a:hover {
+    color: #477956;
+}
+
+/* Enlaces de facturas: modo oscuro */
+[data-theme="dark"] .ledger a,
+[data-theme="dark"] .ledger a:visited {
+    color: #85c988;
+}
+
+/* Al pasar el mouse en modo oscuro */
+[data-theme="dark"] .ledger a:hover {
+    color: #a5e6a8;
+}
