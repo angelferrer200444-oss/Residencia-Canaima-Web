@@ -82,3 +82,122 @@
         padding: 0;
     }
 }
+
+/* Adaptación móvil de Historial de movimientos */
+@media (max-width: 600px) {
+
+    .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: var(--accent) var(--surface);
+    }
+
+    .ledger {
+        width: 100%;
+        min-width: 650px;
+        table-layout: auto;
+    }
+
+    .ledger th,
+    .ledger td {
+        padding: 10px 12px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        line-height: 1.45;
+        vertical-align: middle;
+    }
+
+    /* Barra de desplazamiento horizontal */
+    .table-wrap::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .table-wrap::-webkit-scrollbar-track {
+        background: var(--surface);
+        border-radius: 10px;
+    }
+
+    .table-wrap::-webkit-scrollbar-thumb {
+        background: var(--accent);
+        border-radius: 10px;
+    }
+
+    .table-wrap::-webkit-scrollbar-thumb:hover {
+        background: var(--green);
+    }
+}
+
+/* Adaptación móvil de Historial de movimientos */
+@media (max-width: 600px) {
+
+    .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: var(--accent) var(--surface);
+    }
+
+    .ledger {
+        width: 100%;
+        min-width: 650px;
+        table-layout: fixed;
+        border-collapse: collapse;
+    }
+
+    .ledger th,
+    .ledger td {
+        padding: 10px 12px;
+        box-sizing: border-box;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: normal;
+        line-height: 1.4;
+        vertical-align: middle;
+        font-size: clamp(0.72rem, 2.8vw, 0.88rem);
+    }
+
+    .ledger td {
+        min-width: 0;
+    }
+
+    /* Ajuste de contenido interno */
+    .ledger td *,
+    .ledger th * {
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
+
+    /* Barra de desplazamiento horizontal */
+    .table-wrap::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .table-wrap::-webkit-scrollbar-track {
+        background: var(--surface);
+        border-radius: 10px;
+    }
+
+    .table-wrap::-webkit-scrollbar-thumb {
+        background: var(--accent);
+        border-radius: 10px;
+    }
+
+    .table-wrap::-webkit-scrollbar-thumb:hover {
+        background: var(--green);
+    }
+}
+
+/* Más espacio para la columna Acción */
+.ledger th:last-child,
+.ledger td:last-child {
+    min-width: 160px;
+    width: 160px;
+}
