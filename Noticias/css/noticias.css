@@ -61,6 +61,10 @@
     margin: 0 0 5px;
 }
 
+/* ========================================
+   VENTANA DE NOTICIAS
+======================================== */
+
 .news-dialog {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -115,6 +119,10 @@
     margin: 0;
 }
 
+/* ========================================
+   RESPONSIVE
+======================================== */
+
 @media (max-width: 900px) {
     .news-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -130,4 +138,335 @@
     .news-dialog-content {
         padding: 24px 20px;
     }
+}
+
+/* ========================================
+   CONTROLES ADMINISTRATIVOS
+======================================== */
+
+.news-add-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+.news-add-container[hidden],
+.news-admin-actions[hidden],
+.news-editor[hidden],
+.news-empty[hidden] {
+    display: none !important;
+}
+
+.news-add-container button,
+.news-admin-actions button,
+.news-editor-actions button {
+    background: var(--header-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    padding: 11px 18px;
+}
+
+.news-add-container button {
+    background: var(--accent);
+    color: white;
+}
+
+.news-add-container button:hover,
+.news-admin-actions button:hover,
+.news-editor-actions button:hover {
+    opacity: 0.85;
+}
+
+/* ========================================
+   ACCIONES DE LA NOTICIA
+======================================== */
+
+.news-admin-actions,
+.news-editor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.news-admin-actions button:hover,
+.news-editor-actions button:hover {
+    border-color: var(--accent);
+}
+
+/* ========================================
+   EDITOR
+======================================== */
+
+.news-editor {
+    border-top: 1px solid var(--line);
+    margin-top: 25px;
+    padding-top: 22px;
+}
+
+.news-editor h2 {
+    margin-bottom: 20px;
+}
+
+.news-editor-field {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+.news-editor-field label {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.news-editor-field input,
+.news-editor-field textarea {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-sizing: border-box;
+    color: var(--ink);
+    font: inherit;
+    padding: 12px;
+    width: 100%;
+}
+
+.news-editor-field textarea {
+    min-height: 220px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.news-editor-field input:focus,
+.news-editor-field textarea:focus {
+    border-color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ========================================
+   BARRA DE FORMATO
+======================================== */
+
+.news-toolbar {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 10px;
+}
+
+.news-toolbar button {
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    font-size: 15px;
+    height: 36px;
+    justify-content: center;
+    min-width: 38px;
+    padding: 6px 11px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.news-toolbar button:hover {
+    background: var(--accent);
+    color: white;
+}
+
+.news-toolbar button:active {
+    transform: scale(0.96);
+}
+
+.news-editor-help {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin: 8px 0 15px;
+}
+
+/* ========================================
+   BOTONES DEL EDITOR
+======================================== */
+
+.news-editor-actions button[type="submit"] {
+    background: var(--accent);
+    color: white;
+}
+
+.news-editor-actions button[type="button"] {
+    background: var(--surface);
+}
+
+/* ========================================
+   CONTENIDO FORMATEADO
+======================================== */
+
+.news-description p {
+    line-height: 1.65;
+    margin: 0 0 12px;
+}
+
+.news-description strong {
+    font-weight: 700;
+}
+
+.news-description ul {
+    margin: 8px 0;
+    padding-left: 25px;
+}
+
+.news-description li {
+    line-height: 1.6;
+    margin-bottom: 5px;
+}
+
+.news-description a {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* ========================================
+   NOTICIAS VACÍAS
+======================================== */
+
+.news-empty {
+    color: var(--muted);
+    margin: 0;
+    padding: 15px 0;
+    text-align: center;
+}
+
+/* ========================================
+   RESPONSIVE ADMINISTRADOR
+======================================== */
+
+@media (max-width: 560px) {
+    .news-admin-actions,
+    .news-editor-actions {
+        flex-direction: column;
+    }
+
+    .news-admin-actions button,
+    .news-editor-actions button {
+        width: 100%;
+    }
+
+    .news-editor-field input,
+    .news-editor-field textarea {
+        font-size: 16px;
+    }
+}
+
+/* ==========================================
+   VISTA PREVIA DEL EDITOR
+========================================== */
+
+.news-preview-container {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+.news-preview-heading {
+    color: var(--accent);
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+.news-preview {
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.news-preview #newsPreviewDate {
+    margin-bottom: 10px;
+}
+
+.news-preview #newsPreviewTitle {
+    margin-bottom: 16px;
+    color: var(--ink);
+}
+
+.news-preview-text {
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.news-preview-text p {
+    margin-bottom: 12px;
+}
+
+.news-preview-text ul {
+    padding-left: 22px;
+    margin-bottom: 12px;
+}
+
+.news-preview-text a {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.news-preview-text strong {
+    font-weight: 700;
+}
+
+/* ==========================================
+   MODO CREACIÓN DE NOTICIAS
+========================================== */
+
+/* Ocultar fecha y título superiores únicamente al añadir */
+#newsDialog.news-creating #newsDialogDate,
+#newsDialog.news-creating #newsDialogTitle {
+    display: none !important;
+}
+/* Eliminar separación superior del formulario */
+#newsDialog.news-creating #newsEditor {
+    border-top: none !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Evitar líneas decorativas */
+#newsDialog.news-creating #newsEditor::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* Mantener el título del editor separado de la vista previa */
+#newsDialog.news-creating #newsEditorHeading {
+    margin-top: 15px;
+}
+
+/* La vista previa comienza sin separación adicional */
+#newsDialog.news-creating .news-preview-container {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+}
+
+#newsDialog.news-creating .news-preview-heading {
+    margin-top: 0 !important;
+}
+
+/* Separar el título "Editar noticia" de la vista previa */
+#newsEditorHeading {
+    margin-top: 2rem;          /* lo empuja hacia abajo */
+    padding-top: 1rem;         /* aire interno extra */
+    border-top: 1px solid rgba(0, 0, 0, 0.08); /* línea divisoria opcional */
+}
+
+/* Modo oscuro (si aplica) */
+body.dark-mode #newsEditorHeading,
+[data-theme="dark"] #newsEditorHeading {
+    border-top-color: rgba(255, 255, 255, 0.12);
 }

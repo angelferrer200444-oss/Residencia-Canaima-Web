@@ -22,8 +22,7 @@
     <main class="page" style="position:relative;z-index:1;">
 
         <header class="page-header">
-            <button
-                class="back-button"
+            <button class="back-button"
                 type="button"
                 onclick="window.history.length > 1 ? history.back() : (window.location.href = '../index.html')"
                 aria-label="Volver a la página anterior"
@@ -34,23 +33,177 @@
             <div class="header-info">
                 <p class="eyebrow">RESIDENCIA CANAIMA</p>
                 <h1>Noticias</h1>
-                <p class="subtitle">Últimas novedades de la residencia.</p>
             </div>
         </header>
 
-        <section class="ledger-section news-section" aria-label="Todas las noticias">
+        <section class="ledger-section news-section"
+            aria-label="Todas las noticias">
+
+            <!-- Solo administrador -->
+            <div class="news-add-container" id="newsAddContainer" hidden>
+                <button type="button" id="addNewsBtn">
+                    ＋ Añadir noticia
+                </button>
+            </div>
+
+            <!-- Listado de noticias -->
             <div class="news-list" id="newsList"></div>
+
+            <p class="news-empty" id="newsEmpty" hidden>
+                Aún no hay noticias publicadas.
+            </p>
+
         </section>
 
-        <dialog class="news-dialog" id="newsDialog" aria-labelledby="newsDialogTitle">
+        <!-- Ventana de lectura -->
+        <dialog class="news-dialog" id="newsDialog"
+            aria-labelledby="newsDialogTitle">
+
             <div class="news-dialog-content">
-                <button class="news-dialog-close" id="newsDialogClose" type="button" aria-label="Cerrar noticia">
+
+                <button class="news-dialog-close"
+                    id="newsDialogClose"
+                    type="button"
+                    aria-label="Cerrar noticia">
                     <span aria-hidden="true">&times;</span>
                 </button>
+
                 <p class="news-date" id="newsDialogDate"></p>
+
                 <h2 id="newsDialogTitle">Noticia</h2>
-                <p class="news-description" id="newsDialogDescription"></p>
+
+                <div class="news-description"
+                    id="newsDialogDescription"></div>
+
+                <!-- Acciones administrativas -->
+                <div class="news-admin-actions"
+                    id="newsAdminActions"
+                    hidden>
+
+                    <button type="button" id="editNewsBtn">
+                        Editar noticia
+                    </button>
+
+                    <button type="button" id="deleteNewsBtn">
+                        Eliminar noticia
+                    </button>
+
+                </div>
+
+                <!-- Editor -->
+                <form class="news-editor"
+                    id="newsEditor"
+                    hidden>
+
+                    <!-- VISTA PREVIA DE LA NOTICIA -->
+                        <div class="news-preview-container">
+                            <h3 class="news-preview-heading">Vista previa</h3>
+
+                            <div class="news-preview">
+                                <p id="newsPreviewDate" class="news-date">
+                                    Fecha de la noticia
+                                </p>
+
+                                <h2 id="newsPreviewTitle">
+                                    Título de la noticia
+                                </h2>
+
+                                <div id="newsPreviewText" class="news-preview-text">
+                                    <p>El contenido aparecerá aquí mientras escribes...</p>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    <h2 id="newsEditorHeading">Editar noticia</h2>
+
+                    <div class="news-editor-field">
+                        <label for="editNewsTitle">Título corto</label>
+                        <input type="text"
+                            id="editNewsTitle"
+                            required
+                            maxlength="60">
+                    </div>
+
+                    <div class="news-editor-field">
+                        <label for="editNewsSub">Fecha corta</label>
+                        <input type="text"
+                            id="editNewsSub"
+                            placeholder="Ej. 20 Nov"
+                            required>
+                    </div>
+
+                    <div class="news-editor-field">
+                        <label for="editNewsFullTitle">Título completo</label>
+                        <input type="text"
+                            id="editNewsFullTitle"
+                            required>
+                    </div>
+                    <div class="news-editor-field">
+                        <label for="editNewsDate">Fecha de publicación</label>
+                        <input type="text"
+                            id="editNewsDate"
+                            placeholder="Ej. 20 de Noviembre"
+                            required>
+                    </div>
+
+                    <div class="news-editor-field">
+                        <label for="editNewsText">Contenido</label>
+
+                        <textarea id="editNewsText"
+                            rows="12"
+                            required></textarea>
+                    </div>
+
+                    <div class="news-toolbar">
+
+                        <button type="button"
+                            id="newsBoldBtn"
+                            title="Negrita">
+                            <strong>B</strong>
+                        </button>
+
+                        <button type="button"
+                            id="newsListBtn"
+                            title="Crear lista">
+                            ☷
+                        </button>
+
+                        <button type="button"
+                            id="newsLinkBtn"
+                            title="Insertar enlace">
+                            🔗
+                        </button>
+
+                        <button type="button"
+                            id="newsSelectAllBtn"
+                            title="Seleccionar todo">
+                            ▣
+                        </button>
+
+                    </div>
+
+                    <p class="news-editor-help">
+                        Puedes utilizar las herramientas de formato
+                        para organizar el contenido de la noticia.
+                    </p>
+
+                    <div class="news-editor-actions">
+
+                        <button type="submit">
+                            Guardar noticia
+                        </button>
+
+                        <button type="button" id="cancelNewsEdit">
+                            Cancelar
+                        </button>
+
+                    </div>
+
+                </form>
+
             </div>
+
         </dialog>
 
         <footer class="page-footer">
@@ -63,8 +216,11 @@
     <script src="noticias.js"></script>
     <script src="../nature-leaves.js"></script>
 
-    <button class="theme-toggle" type="button"
-        aria-label="Cambiar modo" title="Cambiar modo"></button>
+    <button class="theme-toggle"
+        type="button"
+        aria-label="Cambiar modo"
+        title="Cambiar modo">
+    </button>
 
 </body>
 </html>

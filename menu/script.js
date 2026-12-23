@@ -345,7 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!noticiasTrack) return;
         noticiasTrack.innerHTML = '';
 
-        noticiasData.forEach((item, idx) => {
+        noticiasData.slice(0, 5).forEach((item, idx) => {
             const card = document.createElement('div');
             card.className = 'scene-card placeholder-card';
             card.setAttribute('data-index', idx);
