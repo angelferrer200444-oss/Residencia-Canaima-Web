@@ -98,12 +98,14 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-    function mostrarMensaje(texto) {
+    function mostrarMensaje(texto, esNeutral = false) {
+        mensaje.classList.toggle("is-neutral", esNeutral);
         mensaje.textContent = texto;
         mensaje.hidden = false;
     }
 
     function ocultarMensaje() {
+        mensaje.classList.remove("is-neutral");
         mensaje.textContent = "";
         mensaje.hidden = true;
     }
@@ -184,6 +186,11 @@ document.addEventListener("DOMContentLoaded", () => {
     function guardarEdicion() {
 
         if (!esAdministrador()) return;
+
+        if (!cambiosSinGuardar) {
+            mostrarMensaje("No hay cambios para guardar.", true);
+            return;
+        }
 
         const nuevosDatos = {};
 

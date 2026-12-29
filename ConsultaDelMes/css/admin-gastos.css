@@ -149,6 +149,10 @@
     text-align: center;
 }
 
+.admin-gastos-active .admin-save-message.is-neutral {
+    color: #5b6470;
+}
+
 /* ========================================
    TABLA - MODO ADMINISTRADOR
 ======================================== */
@@ -305,6 +309,10 @@ body.admin-gastos-active .ledger td.invoice-cell .admin-cell-input {
 
 [data-theme="dark"] .admin-gastos-active .admin-save-message {
     color: #85c988;
+}
+
+[data-theme="dark"] .admin-gastos-active .admin-save-message.is-neutral {
+    color: #b6bec6;
 }
 
 /* ========================================

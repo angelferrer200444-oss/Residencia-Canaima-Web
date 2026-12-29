@@ -535,6 +535,19 @@
     // ========================================
 
     function guardarCambios(contexto) {
+        if (!cambiosSinGuardar) {
+            const mensajeActual = document.querySelector(
+                "#admin-save-container .admin-save-message"
+            );
+
+            if (mensajeActual) {
+                mensajeActual.classList.add("is-neutral");
+                mensajeActual.textContent = "No hay cambios para guardar.";
+            }
+
+            return;
+        }
+
         const {
             tipo,
             mes,
@@ -572,6 +585,7 @@
             );
 
             if (mensajeActual) {
+                mensajeActual.classList.remove("is-neutral");
                 mensajeActual.textContent =
                     "Cambios guardados correctamente.";
             }

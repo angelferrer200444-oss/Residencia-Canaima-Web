@@ -119,6 +119,7 @@ function renderizarFicha() {
                 });
 
                 cancelWorkerBtn.hidden = !cambiosSinGuardar;
+                workerSaveMessage.classList.remove("is-neutral");
                 workerSaveMessage.textContent = "";
             });
 
@@ -140,6 +141,12 @@ function guardarEdicion() {
 
     if (!esAdministrador()) return;
 
+    if (!cambiosSinGuardar) {
+        workerSaveMessage.classList.add("is-neutral");
+        workerSaveMessage.textContent = "No hay cambios para guardar.";
+        return;
+    }
+
     campos.forEach(campo => {
 
         const input = document.querySelector(
@@ -155,6 +162,7 @@ function guardarEdicion() {
 
     renderizarFicha();
 
+    workerSaveMessage.classList.remove("is-neutral");
     workerSaveMessage.textContent =
         "Información guardada correctamente.";
 }
@@ -185,6 +193,7 @@ function cancelarEdicion() {
 
     renderizarFicha();
 
+    workerSaveMessage.classList.remove("is-neutral");
     workerSaveMessage.textContent = "";
 }
 

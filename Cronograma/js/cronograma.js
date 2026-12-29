@@ -241,10 +241,18 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        if (!cambiosSinGuardar) {
+            scheduleSaveMessage.classList.add("is-neutral");
+            scheduleSaveMessage.hidden = false;
+            scheduleSaveMessage.textContent = "No hay cambios para guardar.";
+            return;
+        }
+
         guardarCronograma();
 
         renderizarCronograma();
 
+        scheduleSaveMessage.classList.remove("is-neutral");
         scheduleSaveMessage.hidden = false;
 
         scheduleSaveMessage.textContent =
