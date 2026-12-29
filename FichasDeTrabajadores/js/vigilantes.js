@@ -133,6 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 input.type = "text";
                 input.className = "worker-edit-input";
                 input.value = datos[campo] || "";
+                input.placeholder = "Escribir información...";
                 input.dataset.field = campo;
                 input.setAttribute(
                     "aria-label",
