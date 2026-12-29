@@ -64,18 +64,13 @@
 
 /* AGREGAR MOVIMIENTOS */
 
-.admin-gastos-active .admin-add-row td {
-    padding: 14px;
-    text-align: center;
-    background: #f2f7f1;
-}
-
 .admin-gastos-active .admin-add-button {
     width: 100%;
+    box-sizing: border-box;
     padding: 12px 16px;
     border: 1px dashed #7b9b80;
     border-radius: 8px;
-    background: transparent;
+    background: #f2f7f1;
     color: #315b42;
     font-weight: 600;
     cursor: pointer;
@@ -114,14 +109,17 @@
 .admin-gastos-active .admin-save-container {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 9px;
-    margin: 24px auto 30px;
-    padding: 0 12px;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 20px 0 10px;
+    padding: 0;
 }
 
 .admin-gastos-active .admin-save-button {
-    min-width: 190px;
+    width: 100%;
+    box-sizing: border-box;
     padding: 12px 24px;
     border: none;
     border-radius: 8px;
@@ -266,13 +264,10 @@ body.admin-gastos-active .ledger td.invoice-cell .admin-cell-input {
     box-shadow: 0 0 0 3px rgba(133, 201, 136, 0.15);
 }
 
-/* Fila para agregar */
-
-[data-theme="dark"] .admin-gastos-active .admin-add-row td {
-    background: #223226;
-}
+/* Botón para agregar */
 
 [data-theme="dark"] .admin-gastos-active .admin-add-button {
+    background: #223226;
     color: #85c988;
     border-color: #5ea364;
 }
@@ -335,7 +330,6 @@ body.admin-gastos-active .ledger td.invoice-cell .admin-cell-input {
 
     .admin-gastos-active .admin-save-button {
         width: 100%;
-        max-width: 320px;
     }
 
     body.admin-gastos-active .ledger th,

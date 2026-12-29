@@ -213,18 +213,10 @@
 
 
     // ========================================
-    // FILA PARA AGREGAR MOVIMIENTOS
+    // BOTONES DE ACCIÓN (AGREGAR Y GUARDAR)
     // ========================================
 
-    function crearFilaAgregar(configuracion, tabla) {
-        const fila = document.createElement("tr");
-
-        fila.className = "admin-add-row";
-
-        const celda = document.createElement("td");
-
-        celda.colSpan = configuracion.cantidad + 1;
-
+    function crearBotonAgregar(configuracion, tabla) {
         const boton = document.createElement("button");
 
         boton.type = "button";
@@ -241,14 +233,13 @@
                 configuracion
             );
 
-            fila.before(nuevaFila);
+            tabla.appendChild(nuevaFila);
 
             nuevaFila.classList.add("admin-row-enter");
 
             nuevaFila.addEventListener("animationend", () => {
                 nuevaFila.classList.remove("admin-row-enter");
             }, { once: true });
-
 
             const primerInput = nuevaFila.querySelector("input, textarea");
 
@@ -257,10 +248,7 @@
             }
         });
 
-        celda.appendChild(boton);
-        fila.appendChild(celda);
-
-        return fila;
+        return boton;
     }
 
 
@@ -311,7 +299,7 @@
     // BOTÓN GUARDAR
     // ========================================
 
-    function crearContenedorGuardar(tabla) {
+    function crearContenedorGuardar(tabla, configuracion) {
         let contenedor = document.getElementById(
             "admin-save-container"
         );
@@ -325,6 +313,8 @@
         contenedor.id = "admin-save-container";
         contenedor.className = "admin-save-container";
 
+        const botonAgregar = crearBotonAgregar(configuracion, tabla);
+
         const boton = document.createElement("button");
 
         boton.type = "button";
@@ -336,22 +326,19 @@
         mensaje.className = "admin-save-message";
         mensaje.setAttribute("aria-live", "polite");
 
+        contenedor.appendChild(botonAgregar);
         contenedor.appendChild(boton);
         contenedor.appendChild(mensaje);
 
-        const tablaContenedora = tabla.closest(".ledger");
+        const tablaContenedora =
+            tabla.closest(".table-wrap") ||
+            tabla.closest(".ledger") ||
+            tabla;
 
-        if (tablaContenedora) {
-            tablaContenedora.insertAdjacentElement(
-                "afterend",
-                contenedor
-            );
-        } else {
-            tabla.insertAdjacentElement(
-                "afterend",
-                contenedor
-            );
-        }
+        tablaContenedora.insertAdjacentElement(
+            "afterend",
+            contenedor
+        );
 
         return { contenedor, boton, mensaje };
     }
@@ -671,22 +658,14 @@
             tabla.appendChild(fila);
         });
 
-        // Fila para agregar nuevos movimientos.
-        const filaAgregar = crearFilaAgregar(
-            configuracion,
-            tabla
-        );
-
-        tabla.appendChild(filaAgregar);
-
         // Habilitamos la edición del resumen.
         actualizarResumenEditable(
             resumen,
             configuracion
         );
 
-        // Creamos el botón para guardar.
-        const { boton } = crearContenedorGuardar(tabla);
+        // Creamos los botones de agregar movimiento y guardar cambios fuera del scroll de la tabla.
+        const { boton } = crearContenedorGuardar(tabla, configuracion);
 
         boton.addEventListener("click", () => {
             guardarCambios(contexto);
