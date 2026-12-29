@@ -44,7 +44,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let vigilantes = cargarVigilantes();
     let vigilanteActual = 0;
-    let editando = false;
     let cambiosSinGuardar = false;
 
     const titulo = document.getElementById("vigilanteName");
@@ -52,7 +51,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const tabla = document.getElementById("vigilanteTableBody");
 
     const controlesAdmin = document.getElementById("workerAdminControls");
-    const editarBtn = document.getElementById("editWorkerBtn");
     const guardarBtn = document.getElementById("saveWorkerBtn");
     const cancelarBtn = document.getElementById("cancelWorkerBtn");
     const mensaje = document.getElementById("workerSaveMessage");
@@ -113,6 +111,9 @@ document.addEventListener("DOMContentLoaded", () => {
     function mostrarVigilante() {
 
         const datos = vigilantes[vigilanteActual];
+        const administrador = esAdministrador();
+
+        cambiosSinGuardar = false;
 
         titulo.textContent = `Vigilante ${vigilanteActual + 1}`;
 
@@ -125,54 +126,36 @@ document.addEventListener("DOMContentLoaded", () => {
                 `[data-field="${campo}"]`
             );
 
-            if (celda) {
+            if (!celda) return;
+
+            if (administrador) {
+                const input = document.createElement("input");
+                input.type = "text";
+                input.className = "worker-edit-input";
+                input.value = datos[campo] || "";
+                input.dataset.field = campo;
+                input.setAttribute(
+                    "aria-label",
+                    `Información de ${campo}`
+                );
+
+                input.addEventListener("input", comprobarCambios);
+
+                celda.textContent = "";
+                celda.appendChild(input);
+            } else {
                 celda.textContent = datos[campo] || "—";
             }
 
         });
 
+        if (cancelarBtn) {
+            cancelarBtn.hidden = true;
+        }
+
         const sinNavegacion = vigilantes.length <= 1;
         anteriorBtn.disabled = sinNavegacion;
         siguienteBtn.disabled = sinNavegacion;
-    }
-
-    function activarEdicion() {
-
-        if (!esAdministrador()) return;
-
-        editando = true;
-        cambiosSinGuardar = false;
-
-        ocultarMensaje();
-
-        const datos = vigilantes[vigilanteActual];
-
-        campos.forEach(campo => {
-
-            const celda = tabla.querySelector(
-                `[data-field="${campo}"]`
-            );
-
-            const input = document.createElement("input");
-            input.type = "text";
-            input.className = "worker-edit-input";
-            input.value = datos[campo] || "";
-            input.dataset.field = campo;
-            input.setAttribute(
-                "aria-label",
-                `Información de ${campo}`
-            );
-
-            input.addEventListener("input", comprobarCambios);
-
-            celda.textContent = "";
-            celda.appendChild(input);
-
-        });
-
-        editarBtn.hidden = true;
-        guardarBtn.hidden = false;
-        cancelarBtn.hidden = false;
     }
 
     function comprobarCambios() {
@@ -190,12 +173,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
+        if (cancelarBtn) {
+            cancelarBtn.hidden = !cambiosSinGuardar;
+        }
+
         ocultarMensaje();
     }
 
     function guardarEdicion() {
 
-        if (!editando) return;
+        if (!esAdministrador()) return;
 
         const nuevosDatos = {};
 
@@ -215,25 +202,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         guardarVigilantes();
 
-        editando = false;
         cambiosSinGuardar = false;
 
         mostrarVigilante();
-        restaurarBotones();
 
         mostrarMensaje("Información guardada correctamente.");
     }
 
-    function restaurarBotones() {
-
-        editarBtn.hidden = false;
-        guardarBtn.hidden = true;
-        cancelarBtn.hidden = true;
-    }
-
     function cancelarEdicion() {
 
-        if (!editando) return;
+        if (!esAdministrador()) return;
 
         if (
             cambiosSinGuardar &&
@@ -242,29 +220,23 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        editando = false;
         cambiosSinGuardar = false;
 
         mostrarVigilante();
-        restaurarBotones();
         ocultarMensaje();
     }
 
     function cambiarVigilante(nuevaPosicion) {
 
-        if (editando) {
-
-            if (
-                cambiosSinGuardar &&
-                !confirm("Tienes cambios sin guardar. ¿Deseas descartarlos y cambiar de vigilante?")
-            ) {
-                return;
-            }
-
-            editando = false;
-            cambiosSinGuardar = false;
-            restaurarBotones();
+        if (
+            esAdministrador() &&
+            cambiosSinGuardar &&
+            !confirm("Tienes cambios sin guardar. ¿Deseas descartarlos y cambiar de vigilante?")
+        ) {
+            return;
         }
+
+        cambiosSinGuardar = false;
 
         vigilanteActual = nuevaPosicion;
 
@@ -272,7 +244,6 @@ document.addEventListener("DOMContentLoaded", () => {
         ocultarMensaje();
     }
 
-    editarBtn.addEventListener("click", activarEdicion);
     guardarBtn.addEventListener("click", guardarEdicion);
     cancelarBtn.addEventListener("click", cancelarEdicion);
 
@@ -291,7 +262,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.addEventListener("beforeunload", event => {
 
-        if (editando && cambiosSinGuardar && esAdministrador()) {
+        if (cambiosSinGuardar && esAdministrador()) {
             event.preventDefault();
             event.returnValue = "";
         }

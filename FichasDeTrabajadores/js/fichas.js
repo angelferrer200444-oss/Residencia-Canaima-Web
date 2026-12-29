@@ -19,13 +19,11 @@ const valoresIniciales = {
 };
 
 let fichaTrabajador = cargarFicha();
-let modoEdicion = false;
 let cambiosSinGuardar = false;
 
 const workerTableBody = document.getElementById("workerTableBody");
 const workerAdminControls = document.getElementById("workerAdminControls");
 
-const editWorkerBtn = document.getElementById("editWorkerBtn");
 const saveWorkerBtn = document.getElementById("saveWorkerBtn");
 const cancelWorkerBtn = document.getElementById("cancelWorkerBtn");
 const workerSaveMessage = document.getElementById("workerSaveMessage");
@@ -87,27 +85,8 @@ function guardarFicha() {
 
 function renderizarFicha() {
 
-    campos.forEach(campo => {
+    const administrador = esAdministrador();
 
-        const celda = document.querySelector(
-            `[data-field="${campo}"]`
-        );
-
-        if (!celda) return;
-
-        celda.textContent = fichaTrabajador[campo] || "—";
-    });
-}
-
-/* ========================================
-   ACTIVAR EDICIÓN
-======================================== */
-
-function activarEdicion() {
-
-    if (!esAdministrador()) return;
-
-    modoEdicion = true;
     cambiosSinGuardar = false;
 
     campos.forEach(campo => {
@@ -116,38 +95,41 @@ function activarEdicion() {
             `[data-field="${campo}"]`
         );
 
-        const input = document.createElement("input");
+        if (!celda) return;
 
-        input.type = "text";
-        input.className = "worker-edit-input";
-        input.dataset.editField = campo;
-        input.value = fichaTrabajador[campo] || "";
-        input.placeholder = "Escribir información...";
+        if (administrador) {
+            const input = document.createElement("input");
 
-        input.addEventListener("input", () => {
+            input.type = "text";
+            input.className = "worker-edit-input";
+            input.dataset.editField = campo;
+            input.value = fichaTrabajador[campo] || "";
+            input.placeholder = "Escribir información...";
 
-            cambiosSinGuardar = campos.some(c => {
+            input.addEventListener("input", () => {
 
-                const campoActual = document.querySelector(
-                    `[data-edit-field="${c}"]`
-                );
+                cambiosSinGuardar = campos.some(c => {
 
-                return campoActual &&
-                    campoActual.value !== (fichaTrabajador[c] || "");
+                    const campoActual = document.querySelector(
+                        `[data-edit-field="${c}"]`
+                    );
+
+                    return campoActual &&
+                        campoActual.value.trim() !== (fichaTrabajador[c] || "");
+                });
+
+                cancelWorkerBtn.hidden = !cambiosSinGuardar;
+                workerSaveMessage.textContent = "";
             });
 
-            workerSaveMessage.textContent = "";
-        });
-
-        celda.textContent = "";
-        celda.appendChild(input);
+            celda.textContent = "";
+            celda.appendChild(input);
+        } else {
+            celda.textContent = fichaTrabajador[campo] || "—";
+        }
     });
 
-    editWorkerBtn.hidden = true;
-    saveWorkerBtn.hidden = false;
-    cancelWorkerBtn.hidden = false;
-
-    workerSaveMessage.textContent = "";
+    cancelWorkerBtn.hidden = true;
 }
 
 /* ========================================
@@ -156,7 +138,7 @@ function activarEdicion() {
 
 function guardarEdicion() {
 
-    if (!esAdministrador() || !modoEdicion) return;
+    if (!esAdministrador()) return;
 
     campos.forEach(campo => {
 
@@ -164,18 +146,14 @@ function guardarEdicion() {
             `[data-edit-field="${campo}"]`
         );
 
-        fichaTrabajador[campo] = input.value.trim();
+        if (input) {
+            fichaTrabajador[campo] = input.value.trim();
+        }
     });
 
     guardarFicha();
 
-    modoEdicion = false;
-
     renderizarFicha();
-
-    editWorkerBtn.hidden = false;
-    saveWorkerBtn.hidden = true;
-    cancelWorkerBtn.hidden = true;
 
     workerSaveMessage.textContent =
         "Información guardada correctamente.";
@@ -187,7 +165,7 @@ function guardarEdicion() {
 
 function cancelarEdicion() {
 
-    if (!modoEdicion) return;
+    if (!esAdministrador()) return;
 
     if (cambiosSinGuardar) {
 
@@ -201,16 +179,11 @@ function cancelarEdicion() {
     }
 
     cambiosSinGuardar = false;
-    modoEdicion = false;
 
     // Recuperar los datos guardados
     fichaTrabajador = cargarFicha();
 
     renderizarFicha();
-
-    editWorkerBtn.hidden = false;
-    saveWorkerBtn.hidden = true;
-    cancelWorkerBtn.hidden = true;
 
     workerSaveMessage.textContent = "";
 }
@@ -232,8 +205,6 @@ window.addEventListener("beforeunload", (event) => {
 /* ========================================
    EVENTOS DE LOS BOTONES
 ======================================== */
-
-editWorkerBtn.addEventListener("click", activarEdicion);
 
 saveWorkerBtn.addEventListener("click", guardarEdicion);
 
