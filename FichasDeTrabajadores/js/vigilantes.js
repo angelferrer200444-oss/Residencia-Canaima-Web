@@ -131,8 +131,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
-        anteriorBtn.disabled = vigilanteActual === 0;
-        siguienteBtn.disabled = vigilanteActual === vigilantes.length - 1;
+        const sinNavegacion = vigilantes.length <= 1;
+        anteriorBtn.disabled = sinNavegacion;
+        siguienteBtn.disabled = sinNavegacion;
     }
 
     function activarEdicion() {
@@ -276,15 +277,16 @@ document.addEventListener("DOMContentLoaded", () => {
     cancelarBtn.addEventListener("click", cancelarEdicion);
 
     anteriorBtn.addEventListener("click", () => {
-        if (vigilanteActual > 0) {
-            cambiarVigilante(vigilanteActual - 1);
-        }
+        if (vigilantes.length <= 1) return;
+        const nuevaPosicion =
+            (vigilanteActual - 1 + vigilantes.length) % vigilantes.length;
+        cambiarVigilante(nuevaPosicion);
     });
 
     siguienteBtn.addEventListener("click", () => {
-        if (vigilanteActual < vigilantes.length - 1) {
-            cambiarVigilante(vigilanteActual + 1);
-        }
+        if (vigilantes.length <= 1) return;
+        const nuevaPosicion = (vigilanteActual + 1) % vigilantes.length;
+        cambiarVigilante(nuevaPosicion);
     });
 
     window.addEventListener("beforeunload", event => {
