@@ -58,10 +58,23 @@
             // Ajustar altura automáticamente según el texto.
             const ajustarAltura = () => {
                 input.style.height = "auto";
-                input.style.height = `${input.scrollHeight}px`;
+                if (input.scrollHeight > 0) {
+                    input.style.height = `${input.scrollHeight}px`;
+                }
             };
 
             input.addEventListener("input", ajustarAltura);
+
+            if (typeof ResizeObserver !== "undefined") {
+                let ultimoAncho = 0;
+                const observador = new ResizeObserver(() => {
+                    if (input.clientWidth !== ultimoAncho) {
+                        ultimoAncho = input.clientWidth;
+                        ajustarAltura();
+                    }
+                });
+                observador.observe(input);
+            }
 
         } else {
             input.type = "text";

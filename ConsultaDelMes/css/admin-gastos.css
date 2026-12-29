@@ -343,7 +343,9 @@ body.admin-gastos-active .ledger td.invoice-cell .admin-cell-input {
     }
 
     body.admin-gastos-active .ledger td:nth-child(2) textarea.admin-cell-input {
-        min-width: 140px;
+        min-width: 180px;
+        padding: 8px;
+        font-size: 13px;
     }
 
     body.admin-gastos-active .ledger td.invoice-cell {
