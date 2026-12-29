@@ -1,5 +1,7 @@
 (() => {
 
+    let cambiosSinGuardar = false;
+
     // ========================================
     // COMPROBAR SESIÓN
     // ========================================
@@ -181,6 +183,7 @@
             );
 
             if (confirmar) {
+                cambiosSinGuardar = true;
                 botonEliminar.disabled = true;
 
                 fila.classList.add("admin-row-disintegrate");
@@ -234,6 +237,8 @@
             );
 
             tabla.appendChild(nuevaFila);
+
+            cambiosSinGuardar = true;
 
             nuevaFila.classList.add("admin-row-enter");
 
@@ -530,6 +535,8 @@
                 JSON.stringify(nuevasLineas)
             );
 
+            cambiosSinGuardar = false;
+
             // Actualizamos la tabla principal.
             if (typeof onGuardar === "function") {
                 onGuardar(nuevasLineas);
@@ -585,6 +592,8 @@
     // ========================================
 
     function actualizar(contexto) {
+        cambiosSinGuardar = false;
+
         if (!esAdministrador()) {
             document.body.classList.remove(
                 "admin-gastos-active"
@@ -674,6 +683,47 @@
 
     
 
+
+    // ========================================
+    // ADVERTENCIA DE CAMBIOS SIN GUARDAR
+    // ========================================
+
+    document.addEventListener("input", (event) => {
+        if (!esAdministrador()) return;
+
+        if (event.target.matches(".admin-cell-input, .admin-summary-input")) {
+            cambiosSinGuardar = true;
+        }
+    });
+
+    document.addEventListener("click", (event) => {
+        if (!esAdministrador() || !cambiosSinGuardar) return;
+
+        const accionSalida = event.target.closest(
+            ".back-button, a[href], .period-select-menu button, .period-select-option"
+        );
+
+        if (!accionSalida) return;
+
+        const confirmar = confirm(
+            "Tienes cambios sin guardar. ¿Estás seguro de que deseas salir y perder los cambios?"
+        );
+
+        if (!confirmar) {
+            event.preventDefault();
+            event.stopPropagation();
+            event.stopImmediatePropagation();
+        } else {
+            cambiosSinGuardar = false;
+        }
+    }, true);
+
+    window.addEventListener("beforeunload", (event) => {
+        if (esAdministrador() && cambiosSinGuardar) {
+            event.preventDefault();
+            event.returnValue = "";
+        }
+    });
 
     // ========================================
     // EXPONER FUNCIONES
