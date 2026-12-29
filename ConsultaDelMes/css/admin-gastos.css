@@ -90,8 +90,9 @@
 /* RESUMEN FINANCIERO */
 
 .admin-gastos-active .admin-summary-input {
-    width: 100%;
-    max-width: 180px;
+    width: auto;
+    min-width: 10ch;
+    max-width: 100%;
     box-sizing: border-box;
     padding: 7px 9px;
     border: 1px solid #c7d8ca;
@@ -224,6 +225,14 @@ body.admin-gastos-active .ledger td:nth-child(2) textarea.admin-cell-input {
     overflow: hidden;
 }
 
+/* Celdas numéricas con ancho dinámico según el largo del número */
+body.admin-gastos-active .ledger td.number .admin-cell-input {
+    width: 100%;
+    min-width: 9ch;
+    max-width: none;
+    text-align: right;
+}
+
 /* Facturas */
 body.admin-gastos-active .ledger td.invoice-cell {
     min-width: 220px;
@@ -311,7 +320,7 @@ body.admin-gastos-active .ledger td.invoice-cell .admin-cell-input {
     }
 
     .admin-gastos-active .admin-summary-input {
-        max-width: 130px;
+        max-width: 100%;
         font-size: 13px;
     }
 

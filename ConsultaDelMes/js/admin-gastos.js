@@ -38,6 +38,11 @@
             );
     }
 
+    function ajustarAnchoNumero(input, minCh = 9) {
+        const longitud = (input.value || "").length;
+        input.style.minWidth = `${Math.max(longitud + 3, minCh)}ch`;
+    }
+
     function crearInput(valor, indiceDato) {
         const esDescripcion = indiceDato === 1;
 
@@ -134,6 +139,10 @@
                 indiceCampo >= indiceNumericoInicial
             ) {
                 celda.classList.add("number");
+                ajustarAnchoNumero(input);
+                input.addEventListener("input", () => {
+                    ajustarAnchoNumero(input);
+                });
             }
 
             insertarInputEditable(celda, input);
@@ -287,6 +296,11 @@
                 "aria-label",
                 `Editar valor del resumen ${indice + 1}`
             );
+
+            ajustarAnchoNumero(input, 10);
+            input.addEventListener("input", () => {
+                ajustarAnchoNumero(input, 10);
+            });
 
             elemento.appendChild(input);
         });
