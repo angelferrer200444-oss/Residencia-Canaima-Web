@@ -1,6 +1,6 @@
 /* ==========================================================
    RESIDENCIA CANAIMA - SISTEMA DE NOTICIAS
-   Administración + Vista previa en tiempo real
+   Interfaz tipo lista (como Minutas) + Administración
    + Compatibilidad con menú principal
 ========================================================== */
 
@@ -53,9 +53,7 @@ const NOTICIAS_INICIALES = [
 // ==========================================================
 
 // Conservamos la referencia del array para el menú principal.
-
 let noticias = [...NOTICIAS_INICIALES];
-
 window.CanaimaNoticias = noticias;
 
 let noticiaActual = null;
@@ -66,15 +64,16 @@ let cambiosPendientes = false;
 // 3. ELEMENTOS HTML
 // ==========================================================
 
+const newsListView = document.getElementById("newsListView");
+const newsDetailView = document.getElementById("newsDetailView");
+
 const newsList = document.getElementById("newsList");
 const newsEmpty = document.getElementById("newsEmpty");
 
-const newsDialog = document.getElementById("newsDialog");
-const newsDialogClose = document.getElementById("newsDialogClose");
-
-const newsDialogDate = document.getElementById("newsDialogDate");
-const newsDialogTitle = document.getElementById("newsDialogTitle");
-const newsDialogDescription = document.getElementById("newsDialogDescription");
+const newsDetailDate = document.getElementById("newsDetailDate");
+const newsDetailTitle = document.getElementById("newsDetailTitle");
+const newsDetailContent = document.getElementById("newsDetailContent");
+const newsListBack = document.getElementById("newsListBack");
 
 const newsAddContainer = document.getElementById("newsAddContainer");
 const addNewsBtn = document.getElementById("addNewsBtn");
@@ -94,11 +93,12 @@ const editNewsText = document.getElementById("editNewsText");
 
 const cancelNewsEdit = document.getElementById("cancelNewsEdit");
 
-// Elementos de la vista previa
-
-const newsPreviewDate = document.getElementById("newsPreviewDate");
-const newsPreviewTitle = document.getElementById("newsPreviewTitle");
-const newsPreviewText = document.getElementById("newsPreviewText");
+// Elementos del diálogo del menú principal (index.html)
+const newsDialog = document.getElementById("newsDialog");
+const newsDialogClose = document.getElementById("newsDialogClose");
+const newsDialogDate = document.getElementById("newsDialogDate");
+const newsDialogTitle = document.getElementById("newsDialogTitle");
+const newsDialogDescription = document.getElementById("newsDialogDescription");
 
 // ==========================================================
 // 4. CONTROL DE ADMINISTRADOR
@@ -115,7 +115,6 @@ function esAdministrador() {
             sesion.usuario &&
             sesion.rol === "administrador"
         );
-
     } catch (error) {
         return false;
     }
@@ -128,7 +127,6 @@ function esAdministrador() {
 function cargarNoticias() {
     try {
         const guardadas = localStorage.getItem(NOTICIAS_KEY);
-
         let datos = NOTICIAS_INICIALES;
 
         if (guardadas !== null) {
@@ -140,40 +138,23 @@ function cargarNoticias() {
         }
 
         // Conservamos la referencia global del array.
-
         noticias.splice(0, noticias.length, ...datos);
-
         window.CanaimaNoticias = noticias;
-
     } catch (error) {
         console.error("Error al cargar las noticias:", error);
-
-        noticias.splice(
-            0,
-            noticias.length,
-            ...NOTICIAS_INICIALES
-        );
-
+        noticias.splice(0, noticias.length, ...NOTICIAS_INICIALES);
         window.CanaimaNoticias = noticias;
     }
 }
 
 function guardarNoticias() {
     try {
-        localStorage.setItem(
-            NOTICIAS_KEY,
-            JSON.stringify(noticias)
-        );
-
+        localStorage.setItem(NOTICIAS_KEY, JSON.stringify(noticias));
         window.CanaimaNoticias = noticias;
-
         return true;
-
     } catch (error) {
         console.error("Error al guardar las noticias:", error);
-
         alert("No se pudieron guardar los cambios.");
-
         return false;
     }
 }
@@ -198,7 +179,6 @@ function escaparHTML(texto) {
 
 function renderizarTexto(texto) {
     const lineas = String(texto || "").split("\n");
-
     let resultado = "";
     let listaAbierta = false;
 
@@ -213,14 +193,12 @@ function renderizarTexto(texto) {
         let html = escaparHTML(linea);
 
         // Negritas: **texto**
-
         html = html.replace(
             /\*\*(.+?)\*\*/g,
             "<strong>$1</strong>"
         );
 
         // Enlaces: [texto](https://...)
-
         html = html.replace(
             /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
             '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
@@ -233,14 +211,12 @@ function renderizarTexto(texto) {
         const textoLinea = linea.trim();
 
         if (textoLinea.startsWith("- ")) {
-
             if (!listaAbierta) {
                 resultado += "<ul>";
                 listaAbierta = true;
             }
 
             resultado += `<li>${formatoInline(textoLinea.slice(2))}</li>`;
-
         } else {
             cerrarLista();
 
@@ -256,7 +232,7 @@ function renderizarTexto(texto) {
 }
 
 // ==========================================================
-// 7. RENDERIZAR LISTADO
+// 7. RENDERIZAR LISTADO (TIPO MINUTAS)
 // ==========================================================
 
 function renderizarNoticias() {
@@ -271,41 +247,37 @@ function renderizarNoticias() {
     }
 
     noticias.forEach((noticia, index) => {
-        const article = document.createElement("article");
-        article.className = "news-item";
-
-        const thumbnail = document.createElement("div");
-        thumbnail.className = "news-thumbnail";
-        thumbnail.setAttribute("aria-hidden", "true");
-
-        const details = document.createElement("div");
-        details.className = "news-details";
-
-        const date = document.createElement("p");
-        date.className = "news-date";
-        date.textContent = noticia.date || "";
-
-        const title = document.createElement("h2");
-        title.textContent = noticia.fullTitle || noticia.title || "";
-
         const card = document.createElement("button");
         card.className = "news-card";
         card.type = "button";
 
-        card.setAttribute(
-            "aria-label",
-            `Leer noticia: ${noticia.fullTitle || noticia.title || ""}`
-        );
+        const tituloMostrar = noticia.fullTitle || noticia.title || "";
+
+        card.setAttribute("aria-label", `Abrir noticia: ${tituloMostrar}`);
+
+        const cardDetails = document.createElement("div");
+
+        const date = document.createElement("p");
+        date.className = "news-card-date";
+        date.textContent = noticia.date || "";
+
+        const title = document.createElement("h2");
+        title.className = "news-card-title";
+        title.textContent = tituloMostrar;
+
+        const arrow = document.createElement("span");
+        arrow.className = "news-card-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "›";
+
+        cardDetails.append(date, title);
+        card.append(cardDetails, arrow);
 
         card.addEventListener("click", () => {
             abrirNoticia(index);
         });
 
-        details.append(date, title);
-        card.append(thumbnail, details);
-        article.appendChild(card);
-
-        newsList.appendChild(article);
+        newsList.appendChild(card);
     });
 
     if (newsEmpty) {
@@ -314,33 +286,28 @@ function renderizarNoticias() {
 }
 
 // ==========================================================
-// 8. ABRIR NOTICIA
+// 8. ABRIR NOTICIA (VISTA DETALLE EN PÁGINA)
 // ==========================================================
 
 function abrirNoticia(index) {
-    if (!noticias[index] || !newsDialog) return;
+    if (!noticias[index] || !newsDetailView) return;
 
     noticiaActual = index;
     modoCreacion = false;
-
-    newsDialog.classList.remove("news-creating");
+    cambiosPendientes = false;
 
     const noticia = noticias[index];
 
-    if (newsDialogDate) {
-        newsDialogDate.textContent = noticia.date || "";
+    if (newsDetailDate) {
+        newsDetailDate.textContent = noticia.date || "";
     }
 
-    if (newsDialogTitle) {
-        newsDialogTitle.textContent = noticia.fullTitle || "";
+    if (newsDetailTitle) {
+        newsDetailTitle.textContent = noticia.fullTitle || noticia.title || "";
     }
 
-    if (newsDialogDescription) {
-        newsDialogDescription.innerHTML = renderizarTexto(
-            noticia.fullText
-        );
-
-        newsDialogDescription.hidden = false;
+    if (newsDetailContent) {
+        newsDetailContent.innerHTML = renderizarTexto(noticia.fullText);
     }
 
     if (newsAdminActions) {
@@ -351,53 +318,34 @@ function abrirNoticia(index) {
         newsEditor.hidden = true;
     }
 
-    if (!newsDialog.open) {
-        newsDialog.showModal();
+    if (newsListView) {
+        newsListView.hidden = true;
     }
+
+    newsDetailView.hidden = false;
 }
 
 // ==========================================================
-// 9. FUNCIÓN GLOBAL PARA EL MENÚ PRINCIPAL
+// 9. FUNCIÓN GLOBAL PARA EL MENÚ PRINCIPAL (index.html)
 // ==========================================================
 
 window.CanaimaAbrirNoticia = function(noticia) {
     if (!newsDialog || !noticia) return false;
 
-    const index = noticias.indexOf(noticia);
+    if (newsDialogDate) {
+        newsDialogDate.textContent = noticia.date || "";
+    }
 
-    if (index !== -1) {
-        abrirNoticia(index);
+    if (newsDialogTitle) {
+        newsDialogTitle.textContent = noticia.fullTitle || noticia.title || "";
+    }
 
-    } else {
-        noticiaActual = null;
+    if (newsDialogDescription) {
+        newsDialogDescription.innerHTML = renderizarTexto(noticia.fullText);
+    }
 
-        if (newsDialogDate) {
-            newsDialogDate.textContent = noticia.date || "";
-        }
-
-        if (newsDialogTitle) {
-            newsDialogTitle.textContent = noticia.fullTitle || "";
-        }
-
-        if (newsDialogDescription) {
-            newsDialogDescription.innerHTML = renderizarTexto(
-                noticia.fullText
-            );
-
-            newsDialogDescription.hidden = false;
-        }
-
-        if (newsAdminActions) {
-            newsAdminActions.hidden = true;
-        }
-
-        if (newsEditor) {
-            newsEditor.hidden = true;
-        }
-
-        if (!newsDialog.open) {
-            newsDialog.showModal();
-        }
+    if (!newsDialog.open) {
+        newsDialog.showModal();
     }
 
     return true;
@@ -408,55 +356,52 @@ window.CanaimaAbrirNoticia = function(noticia) {
 // ==========================================================
 
 function actualizarVistaPrevia() {
-    if (!newsPreviewDate || !newsPreviewTitle || !newsPreviewText) {
+    if (!newsDetailDate || !newsDetailTitle || !newsDetailContent) {
         return;
     }
 
-    // Fecha
+    newsDetailDate.textContent =
+        editNewsDate.value.trim() || "Fecha de publicación";
 
-    newsPreviewDate.textContent =
-        editNewsDate.value.trim() || "Fecha de la noticia";
-
-    // Título
-
-    newsPreviewTitle.textContent =
+    newsDetailTitle.textContent =
         editNewsFullTitle.value.trim() ||
         editNewsTitle.value.trim() ||
         "Título de la noticia";
 
-    // Contenido
-
     const contenido = editNewsText.value.trim();
 
-    newsPreviewText.innerHTML = contenido
+    newsDetailContent.innerHTML = contenido
         ? renderizarTexto(contenido)
-        : "<p>El contenido aparecerá aquí mientras escribes...</p>";
+        : "<p>El contenido aparecerá aquí...</p>";
 }
 
 // ==========================================================
-// 11. ABRIR EDITOR
+// 11. CONFIRMAR SALIDA SIN GUARDAR
+// ==========================================================
+
+function confirmarSalida() {
+    if (!newsEditor || newsEditor.hidden || !cambiosPendientes) {
+        return true;
+    }
+
+    return confirm(
+        "Tienes cambios sin guardar.\n\n¿Estás seguro de que deseas salir y perder los cambios?"
+    );
+}
+
+// ==========================================================
+// 12. ABRIR EDITOR
 // ==========================================================
 
 function abrirEditor(crearNueva = false) {
     if (!esAdministrador() || !newsEditor) return;
 
     modoCreacion = crearNueva;
-
-    if (newsDialog) {
-    newsDialog.classList.toggle("news-creating", crearNueva);
-    }
-
     cambiosPendientes = false;
 
     if (newsAdminActions) {
-        newsAdminActions.hidden = true;
+        newsAdminActions.hidden = crearNueva;
     }
-
-    if (newsDialogDescription) {
-        newsDialogDescription.hidden = true;
-    }
-
-    newsEditor.hidden = false;
 
     if (newsEditorHeading) {
         newsEditorHeading.textContent = crearNueva
@@ -473,9 +418,10 @@ function abrirEditor(crearNueva = false) {
 
         noticiaActual = null;
 
+        if (newsListView) newsListView.hidden = true;
+        if (newsDetailView) newsDetailView.hidden = false;
     } else {
         const noticia = noticias[noticiaActual];
-
         if (!noticia) return;
 
         editNewsTitle.value = noticia.title || "";
@@ -485,48 +431,59 @@ function abrirEditor(crearNueva = false) {
         editNewsText.value = noticia.fullText || "";
     }
 
-    // Actualizar la vista previa al abrir el editor.
-
     actualizarVistaPrevia();
 
-    if (editNewsTitle) {
-        editNewsTitle.focus();
-    }
+    newsEditor.hidden = false;
+
+    newsEditor.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 }
 
 // ==========================================================
-// 12. CANCELAR EDICIÓN
+// 13. VOLVER A LA LISTA / CANCELAR EDICIÓN
 // ==========================================================
 
-function cancelarEdicion() {
-    if (cambiosPendientes) {
-        const confirmar = confirm(
-            "Tienes cambios sin guardar. ¿Deseas descartarlos?"
-        );
+function volverALaLista() {
+    if (!confirmarSalida()) return;
 
-        if (!confirmar) return;
-    }
+    cambiosPendientes = false;
+    noticiaActual = null;
+    modoCreacion = false;
+
+    if (newsEditor) newsEditor.hidden = true;
+    if (newsDetailView) newsDetailView.hidden = true;
+    if (newsListView) newsListView.hidden = false;
+
+    renderizarNoticias();
+}
+
+function cancelarEdicion() {
+    if (!confirmarSalida()) return;
 
     cambiosPendientes = false;
 
-    if (modoCreacion) {
-        if (newsDialog) {
-            newsDialog.close();
-        }
+    if (newsEditor) newsEditor.hidden = true;
 
+    if (modoCreacion) {
+        modoCreacion = false;
+        noticiaActual = null;
+
+        if (newsDetailView) newsDetailView.hidden = true;
+        if (newsListView) newsListView.hidden = false;
+
+        renderizarNoticias();
         return;
     }
 
     if (noticiaActual !== null) {
         abrirNoticia(noticiaActual);
-
-    } else if (newsDialog) {
-        newsDialog.close();
     }
 }
 
 // ==========================================================
-// 13. GUARDAR NOTICIA
+// 14. GUARDAR NOTICIA
 // ==========================================================
 
 function guardarNoticia(event) {
@@ -562,17 +519,12 @@ function guardarNoticia(event) {
     if (modoCreacion) {
         noticias.unshift(nuevaNoticia);
         noticiaActual = 0;
-
     } else {
-        if (
-            noticiaActual === null ||
-            !noticias[noticiaActual]
-        ) {
+        if (noticiaActual === null || !noticias[noticiaActual]) {
             return;
         }
 
         noticiaAnterior = noticias[noticiaActual];
-
         noticias[noticiaActual] = nuevaNoticia;
     }
 
@@ -583,24 +535,29 @@ function guardarNoticia(event) {
             noticias[noticiaActual] = noticiaAnterior;
             noticiaActual = indiceAnterior;
         }
-
         return;
     }
 
+    const fueCreacion = modoCreacion;
     cambiosPendientes = false;
+    modoCreacion = false;
+    noticiaActual = null;
+
+    if (newsEditor) newsEditor.hidden = true;
+    if (newsDetailView) newsDetailView.hidden = true;
+    if (newsListView) newsListView.hidden = false;
 
     renderizarNoticias();
-    abrirNoticia(noticiaActual);
 
     alert(
-        modoCreacion
+        fueCreacion
             ? "La noticia se ha publicado correctamente."
             : "La noticia se ha actualizado correctamente."
     );
 }
 
 // ==========================================================
-// 14. ELIMINAR NOTICIA
+// 15. ELIMINAR NOTICIA
 // ==========================================================
 
 function eliminarNoticia() {
@@ -609,40 +566,30 @@ function eliminarNoticia() {
         return;
     }
 
-    if (
-        noticiaActual === null ||
-        !noticias[noticiaActual]
-    ) {
+    if (noticiaActual === null || !noticias[noticiaActual]) {
         return;
     }
 
     const noticia = noticias[noticiaActual];
 
-    if (!confirm(
-        `¿Estás seguro de eliminar "${noticia.fullTitle}"?`
-    )) {
+    if (!confirm(`¿Estás seguro de eliminar "${noticia.fullTitle || noticia.title}"?`)) {
         return;
     }
 
     const copiaAnterior = [...noticias];
-
     noticias.splice(noticiaActual, 1);
 
     if (!guardarNoticias()) {
-        noticias.splice(
-            0,
-            noticias.length,
-            ...copiaAnterior
-        );
-
+        noticias.splice(0, noticias.length, ...copiaAnterior);
         return;
     }
 
     noticiaActual = null;
+    cambiosPendientes = false;
 
-    if (newsDialog) {
-        newsDialog.close();
-    }
+    if (newsEditor) newsEditor.hidden = true;
+    if (newsDetailView) newsDetailView.hidden = true;
+    if (newsListView) newsListView.hidden = false;
 
     renderizarNoticias();
 
@@ -650,32 +597,22 @@ function eliminarNoticia() {
 }
 
 // ==========================================================
-// 15. HERRAMIENTAS DE FORMATO
+// 16. HERRAMIENTAS DE FORMATO
 // ==========================================================
 
 function insertarFormato(inicio, final = "") {
     if (!editNewsText) return;
 
     const textarea = editNewsText;
-
     const start = textarea.selectionStart;
     const end = textarea.selectionEnd;
-
     const seleccion = textarea.value.substring(start, end);
-
     const reemplazo = inicio + seleccion + final;
 
-    textarea.setRangeText(
-        reemplazo,
-        start,
-        end,
-        "select"
-    );
-
+    textarea.setRangeText(reemplazo, start, end, "select");
     textarea.focus();
 
     cambiosPendientes = true;
-
     actualizarVistaPrevia();
 }
 
@@ -683,25 +620,20 @@ function insertarLista() {
     if (!editNewsText) return;
 
     const textarea = editNewsText;
-
     const start = textarea.selectionStart;
     const end = textarea.selectionEnd;
-
     const seleccion = textarea.value.substring(start, end);
-
     const texto = seleccion || "Elemento de lista";
 
     const lista = texto
         .split("\n")
-        .map(linea => linea.trim() ? `- ${linea}` : "")
+        .map(linea => linea.trim() ? `- ${linea}` : linea)
         .join("\n");
 
     textarea.setRangeText(lista, start, end, "select");
-
     textarea.focus();
 
     cambiosPendientes = true;
-
     actualizarVistaPrevia();
 }
 
@@ -709,16 +641,12 @@ function insertarEnlace() {
     if (!editNewsText) return;
 
     const textarea = editNewsText;
-
     const start = textarea.selectionStart;
     const end = textarea.selectionEnd;
-
     const seleccion = textarea.value.substring(start, end);
-
     const texto = seleccion || "Texto del enlace";
 
     const url = prompt("Introduce la dirección del enlace:");
-
     if (!url) return;
 
     let urlValidada;
@@ -729,28 +657,22 @@ function insertarEnlace() {
         if (!["http:", "https:"].includes(urlValidada.protocol)) {
             throw new Error("Protocolo no permitido");
         }
-
     } catch (error) {
-        alert(
-            "Introduce una dirección válida que comience con https:// o http://"
-        );
-
+        alert("Introduce una dirección válida que comience con https:// o http://");
         return;
     }
 
     const enlace = `[${texto}](${urlValidada.href})`;
 
     textarea.setRangeText(enlace, start, end, "select");
-
     textarea.focus();
 
     cambiosPendientes = true;
-
     actualizarVistaPrevia();
 }
 
 // ==========================================================
-// 16. EVENTOS
+// 17. EVENTOS
 // ==========================================================
 
 function conectarEvento(elemento, evento, funcion) {
@@ -759,39 +681,21 @@ function conectarEvento(elemento, evento, funcion) {
     }
 }
 
-// Añadir noticia
+conectarEvento(newsListBack, "click", volverALaLista);
 
 conectarEvento(addNewsBtn, "click", () => {
     if (!esAdministrador()) return;
-
-    if (newsDialog && !newsDialog.open) {
-        newsDialog.showModal();
-    }
-
     abrirEditor(true);
 });
 
-// Editar noticia
-
 conectarEvento(editNewsBtn, "click", () => {
-    if (!esAdministrador()) return;
-
+    if (!esAdministrador() || noticiaActual === null) return;
     abrirEditor(false);
 });
 
-// Eliminar noticia
-
 conectarEvento(deleteNewsBtn, "click", eliminarNoticia);
-
-// Guardar formulario
-
 conectarEvento(newsEditor, "submit", guardarNoticia);
-
-// Cancelar edición
-
 conectarEvento(cancelNewsEdit, "click", cancelarEdicion);
-
-// Negritas
 
 conectarEvento(
     document.getElementById("newsBoldBtn"),
@@ -799,15 +703,11 @@ conectarEvento(
     () => insertarFormato("**", "**")
 );
 
-// Lista
-
 conectarEvento(
     document.getElementById("newsListBtn"),
     "click",
     insertarLista
 );
-
-// Enlace
 
 conectarEvento(
     document.getElementById("newsLinkBtn"),
@@ -815,72 +715,35 @@ conectarEvento(
     insertarEnlace
 );
 
-// Seleccionar todo
-
 conectarEvento(
     document.getElementById("newsSelectAllBtn"),
     "click",
     () => {
         if (!editNewsText) return;
-
         editNewsText.focus();
         editNewsText.select();
     }
 );
-
-// Actualización automática de la vista previa.
 
 conectarEvento(newsEditor, "input", () => {
     cambiosPendientes = true;
     actualizarVistaPrevia();
 });
 
-// ==========================================================
-// 17. CIERRE DEL DIÁLOGO
-// ==========================================================
-
-function cerrarDialogo() {
-    if (
-        newsEditor &&
-        !newsEditor.hidden &&
-        cambiosPendientes
-    ) {
-        const confirmar = confirm(
-            "Tienes cambios sin guardar. ¿Deseas cerrar y descartarlos?"
-        );
-
-        if (!confirmar) return;
-    }
-
-    cambiosPendientes = false;
-
-    if (newsDialog) {
-        newsDialog.close();
-    }
-}
-
-conectarEvento(newsDialogClose, "click", cerrarDialogo);
+// Cierre del diálogo en index.html
+conectarEvento(newsDialogClose, "click", () => {
+    if (newsDialog) newsDialog.close();
+});
 
 conectarEvento(newsDialog, "click", event => {
     if (event.target === newsDialog) {
-        cerrarDialogo();
+        newsDialog.close();
     }
 });
 
-conectarEvento(newsDialog, "close", () => {
-    cambiosPendientes = false;
-    noticiaActual = null;
-    modoCreacion = false;
-});
-
-// Evitar perder cambios al recargar o abandonar la página.
-
+// Evitar perder cambios al recargar o abandonar la página
 window.addEventListener("beforeunload", event => {
-    if (
-        newsEditor &&
-        !newsEditor.hidden &&
-        cambiosPendientes
-    ) {
+    if (newsEditor && !newsEditor.hidden && cambiosPendientes) {
         event.preventDefault();
         event.returnValue = "";
     }
@@ -890,12 +753,8 @@ window.addEventListener("beforeunload", event => {
 // 18. INICIALIZACIÓN
 // ==========================================================
 
-// Cargamos los datos inmediatamente para que la referencia
-// global esté disponible desde el inicio.
-
 cargarNoticias();
 
 document.addEventListener("DOMContentLoaded", () => {
     renderizarNoticias();
 });
-
