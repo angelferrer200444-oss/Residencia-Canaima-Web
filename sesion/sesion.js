@@ -9,18 +9,130 @@ try {
     // Ignorar si localStorage no está disponible
 }
 
-const usuariosPredeterminados = [
-    {
-        usuario: "admin",
-        contrasena: "admin123",
-        rol: "administrador"
-    },
-    {
-        usuario: "visitante",
-        contrasena: "visitante123",
-        rol: "visitante"
+function obtenerConfigEmergencia() {
+    return (
+        window.CanaimaSupabase?.emergency ||
+        window.CANAIMA_SUPABASE_CONFIG?.emergency ||
+        null
+    );
+}
+
+function hexABytes(hex) {
+    const limpio = String(hex || "").trim();
+    const bytes = new Uint8Array(limpio.length / 2);
+
+    for (let i = 0; i < limpio.length; i += 2) {
+        bytes[i / 2] = parseInt(limpio.slice(i, i + 2), 16);
     }
-];
+
+    return bytes;
+}
+
+function bytesAHex(buffer) {
+    return Array.from(new Uint8Array(buffer))
+        .map((byte) => byte.toString(16).padStart(2, "0"))
+        .join("");
+}
+
+function compararTextoConstante(a, b) {
+    if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) {
+        return false;
+    }
+
+    let diff = 0;
+    for (let i = 0; i < a.length; i++) {
+        diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    }
+
+    return diff === 0;
+}
+
+async function derivarHashEmergencia(texto, saltHex, iterations) {
+    if (!window.crypto || !window.crypto.subtle) {
+        throw new Error(
+            "El navegador requiere HTTPS o localhost para validar la clave de emergencia."
+        );
+    }
+
+    const encoder = new TextEncoder();
+    const claveBase = await window.crypto.subtle.importKey(
+        "raw",
+        encoder.encode(texto),
+        "PBKDF2",
+        false,
+        ["deriveBits"]
+    );
+
+    const bits = await window.crypto.subtle.deriveBits(
+        {
+            name: "PBKDF2",
+            salt: hexABytes(saltHex),
+            iterations: Number(iterations) || 100000,
+            hash: "SHA-256"
+        },
+        claveBase,
+        256
+    );
+
+    return bytesAHex(bits);
+}
+
+async function esUsuarioEmergencia(usuario) {
+    const emergency = obtenerConfigEmergencia();
+    if (!emergency) return false;
+
+    const normalizado = String(usuario || "").trim().toLowerCase();
+    if (!normalizado) return false;
+
+    if (emergency.userHash && emergency.userSalt) {
+        const hash = await derivarHashEmergencia(
+            normalizado,
+            emergency.userSalt,
+            emergency.iterations
+        );
+        return compararTextoConstante(hash, emergency.userHash);
+    }
+
+    if (typeof emergency.usuario === "string") {
+        return compararTextoConstante(
+            normalizado,
+            emergency.usuario.trim().toLowerCase()
+        );
+    }
+
+    return false;
+}
+
+async function verificarCredencialesEmergencia(usuario, contrasena) {
+    const emergency = obtenerConfigEmergencia();
+    if (!emergency) return null;
+
+    const coincideUsuario = await esUsuarioEmergencia(usuario);
+    if (!coincideUsuario) return null;
+
+    let coincideContrasena = false;
+
+    if (emergency.passHash && emergency.passSalt) {
+        const hash = await derivarHashEmergencia(
+            String(contrasena || ""),
+            emergency.passSalt,
+            emergency.iterations
+        );
+        coincideContrasena = compararTextoConstante(hash, emergency.passHash);
+    } else if (typeof emergency.contrasena === "string") {
+        coincideContrasena = compararTextoConstante(
+            String(contrasena || ""),
+            emergency.contrasena
+        );
+    }
+
+    if (!coincideContrasena) return null;
+
+    return {
+        usuario: String(usuario).trim().toLowerCase(),
+        rol: "administrador"
+    };
+}
 
 function obtenerConexionSupabase() {
     if (!window.CanaimaSupabase) {
@@ -306,27 +418,24 @@ formulario.addEventListener("submit", async (e) => {
 
         if (usuarioRemoto) {
             usuarioEncontrado = usuarioRemoto;
-        } else {
-            const respaldoLocal = usuariosPredeterminados.find((u) => (
-                u.usuario === usuarioIngresado &&
-                u.contrasena === contrasenaIngresada
-            )) || null;
-
-            if (respaldoLocal) {
-                const existeEnBd = await usuarioExisteSupabase(usuarioIngresado);
-                if (!existeEnBd) {
-                    usuarioEncontrado = respaldoLocal;
-                }
-            }
         }
     } catch (error) {
         console.error("Error al consultar Supabase:", error);
         errorSupabase = error;
+    }
 
-        usuarioEncontrado = usuariosPredeterminados.find((u) => (
-            u.usuario === usuarioIngresado &&
-            u.contrasena === contrasenaIngresada
-        )) || null;
+    if (!usuarioEncontrado) {
+        try {
+            usuarioEncontrado = await verificarCredencialesEmergencia(
+                usuarioIngresado,
+                contrasenaIngresada
+            );
+        } catch (error) {
+            console.error("Error al validar usuario de emergencia:", error);
+            if (!errorSupabase) {
+                errorSupabase = error;
+            }
+        }
     }
 
     if (!usuarioEncontrado) {
@@ -568,16 +677,20 @@ formularioRegistro.addEventListener("submit", async (e) => {
         return;
     }
 
-    // Comprobar si el usuario ya existe en predeterminados o en Supabase
+    // Comprobar si el usuario ya existe en la cuenta de emergencia o en Supabase
 
     if (botonRegistro) {
         botonRegistro.disabled = true;
         botonRegistro.textContent = "Creando cuenta...";
     }
 
-    let usuarioExiste = usuariosPredeterminados.some(
-        (u) => u.usuario === usuario
-    );
+    let usuarioExiste = false;
+
+    try {
+        usuarioExiste = await esUsuarioEmergencia(usuario);
+    } catch (error) {
+        console.error("Error al verificar cuenta de emergencia:", error);
+    }
 
     if (!usuarioExiste) {
         try {

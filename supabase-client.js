@@ -74,6 +74,7 @@
     window.CanaimaSupabase = {
         url: SUPABASE_URL,
         key: SUPABASE_KEY,
+        emergency: config.emergency || null,
         cliente,
         restRequest
     };

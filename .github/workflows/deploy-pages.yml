@@ -26,18 +26,54 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          EMERGENCY_USER: ${{ secrets.EMERGENCY_USER }}
+          EMERGENCY_PASSWORD: ${{ secrets.EMERGENCY_PASSWORD }}
         run: |
           if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
             echo "::error::Faltan los secrets SUPABASE_URL y/o SUPABASE_KEY en Settings -> Secrets and variables -> Actions."
             exit 1
           fi
           python3 - <<'EOF'
-          import json, os
+          import hashlib, json, os, secrets
 
           cfg = {
               "url": os.environ["SUPABASE_URL"].strip().rstrip("/"),
               "key": os.environ["SUPABASE_KEY"].strip(),
           }
+
+          emergency_user = os.environ.get("EMERGENCY_USER", "").strip().lower()
+          emergency_password = os.environ.get("EMERGENCY_PASSWORD", "")
+
+          if emergency_user and emergency_password:
+              iterations = 100000
+              user_salt = secrets.token_hex(16)
+              pass_salt = secrets.token_hex(16)
+              user_hash = hashlib.pbkdf2_hmac(
+                  "sha256",
+                  emergency_user.encode("utf-8"),
+                  bytes.fromhex(user_salt),
+                  iterations,
+                  dklen=32,
+              ).hex()
+              pass_hash = hashlib.pbkdf2_hmac(
+                  "sha256",
+                  emergency_password.encode("utf-8"),
+                  bytes.fromhex(pass_salt),
+                  iterations,
+                  dklen=32,
+              ).hex()
+              cfg["emergency"] = {
+                  "iterations": iterations,
+                  "userSalt": user_salt,
+                  "userHash": user_hash,
+                  "passSalt": pass_salt,
+                  "passHash": pass_hash,
+              }
+          elif emergency_user or emergency_password:
+              print("::warning::Configura tanto EMERGENCY_USER como EMERGENCY_PASSWORD en GitHub Secrets para habilitar la cuenta de emergencia.")
+          else:
+              print("::notice::No se configuraron EMERGENCY_USER ni EMERGENCY_PASSWORD; el acceso usará únicamente los usuarios registrados en Supabase.")
+
           with open("supabase-config.js", "w", encoding="utf-8") as f:
               f.write("// Generado automáticamente durante el despliegue en GitHub Pages\n")
               f.write("window.CANAIMA_SUPABASE_CONFIG = " + json.dumps(cfg, indent=4) + ";\n")
