@@ -2214,31 +2214,18 @@ body.admin-panel-open {
     }
 }
 
-/* Modo oscuro */
-[data-theme="dark"] .url-modal {
-    background: #202b23;
-    color: #edf5ed;
-}
-
-[data-theme="dark"] .url-field input {
-    background: #29372d;
-    color: white;
-    border-color: #465849;
-}
-
-[data-theme="dark"] #cancelUrlModal {
-    background: #39483c;
-    color: white;
-}
-
 /* INTERACCIONES DE LOS CAMPOS */
 
 .url-field {
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .url-field:hover {
     transform: translateY(-2px);
+}
+
+.url-field:focus-within span {
+    color: #315b42;
 }
 
 .url-field input {
@@ -2266,20 +2253,138 @@ body.admin-panel-open {
     transition:
         transform 0.2s ease,
         background 0.2s ease,
-        box-shadow 0.2s ease;
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
 }
 
-.url-modal-actions button:hover {
+.url-modal-actions button:hover:not(:disabled) {
     transform: translateY(-2px);
+}
+
+.url-modal-actions button:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+}
+
+.url-modal-actions button:focus-visible {
+    outline: 2px solid #477956;
+    outline-offset: 2px;
+}
+
+.url-modal-actions button:disabled {
+    opacity: 0.65;
+    cursor: wait;
 }
 
 #cancelUrlModal:hover {
     background: #dce8dc;
 }
 
-#saveUrlChanges:hover {
+#saveUrlChanges:hover:not(:disabled) {
     background: #477956;
     box-shadow: 0 5px 15px rgba(49, 91, 66, 0.2);
+}
+
+/* Modo oscuro e interacciones en modo oscuro */
+[data-theme="dark"] .url-modal-backdrop {
+    background: rgba(6, 12, 8, 0.72);
+}
+
+[data-theme="dark"] .url-modal {
+    background: #1b241e;
+    color: #edf5ed;
+    border: 1px solid #35473a;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .url-modal-header {
+    background: linear-gradient(135deg, #254532, #345c41);
+    border-bottom: 1px solid rgba(168, 230, 166, 0.14);
+}
+
+[data-theme="dark"] .url-field span {
+    color: #cfe0d0;
+}
+
+[data-theme="dark"] .url-field:focus-within span {
+    color: #8fd196;
+}
+
+[data-theme="dark"] .url-field input {
+    background: #243128;
+    color: #edf5ed;
+    border-color: #415546;
+}
+
+[data-theme="dark"] .url-field input::placeholder {
+    color: #8ca08f;
+}
+
+[data-theme="dark"] .url-field input:hover {
+    border-color: #6ea876;
+    background: #2a392e;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="dark"] .url-field input:focus {
+    border-color: #85c988;
+    background: #2f4034;
+    color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(133, 201, 136, 0.18);
+}
+
+[data-theme="dark"] #cancelUrlModal {
+    background: #2e3c32;
+    color: #e2ede3;
+    border: 1px solid #445749;
+}
+
+[data-theme="dark"] #cancelUrlModal:hover {
+    background: #3a4c3f;
+    border-color: #5d7763;
+}
+
+[data-theme="dark"] #saveUrlChanges {
+    background: #477956;
+    color: #ffffff;
+}
+
+[data-theme="dark"] #saveUrlChanges:hover:not(:disabled) {
+    background: #5a946b;
+    box-shadow: 0 5px 16px rgba(133, 201, 136, 0.22);
+}
+
+[data-theme="dark"] .url-modal-actions button:focus-visible {
+    outline-color: #85c988;
+}
+
+/* Estado de URL inválida */
+.url-field input.is-invalid,
+.url-field input.is-invalid:hover,
+.url-field input.is-invalid:focus {
+    border-color: #c94a3c;
+    box-shadow: 0 0 0 4px rgba(201, 74, 60, 0.16);
+}
+
+.url-field-error {
+    color: #c94a3c;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.url-field-error[hidden] {
+    display: none;
+}
+
+[data-theme="dark"] .url-field input.is-invalid,
+[data-theme="dark"] .url-field input.is-invalid:hover,
+[data-theme="dark"] .url-field input.is-invalid:focus {
+    border-color: #ff8c80;
+    box-shadow: 0 0 0 4px rgba(255, 140, 128, 0.2);
+}
+
+[data-theme="dark"] .url-field-error {
+    color: #ff9d91;
 }
 
 .url-modal-close {

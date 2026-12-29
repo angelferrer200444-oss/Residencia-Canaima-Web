@@ -575,7 +575,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    /* VENTANA EDITAR URL */
+    /* VENTANA EDITAR URL Y ENLACES DE DOCUMENTOS (SUPABASE) */
+
+    const SUPABASE_TABLA_URLS = 'documentos_urls';
+
+    try {
+        localStorage.removeItem('canaimaURLs');
+    } catch {
+        // Ignorar si localStorage no está disponible
+    }
 
     const editUrlBtn = document.getElementById('editUrlBtn');
     const urlModalBackdrop = document.getElementById('urlModalBackdrop');
@@ -590,42 +598,284 @@ document.addEventListener('DOMContentLoaded', () => {
         acta: document.getElementById('urlActa')
     };
 
-    // Cargar direcciones guardadas
-    function cargarURLs() {
-        try {
-            const urls = JSON.parse(localStorage.getItem('canaimaURLs')) || {};
+    const nombresDocumentosURL = {
+        normaTrabajador: 'Norma del trabajador',
+        normaConvivencia: 'Norma de convivencia',
+        rif: 'RIF Residencia',
+        acta: 'Acta Constitutiva'
+    };
 
-            Object.keys(camposURL).forEach(clave => {
-                if (camposURL[clave]) {
-                    camposURL[clave].value = urls[clave] || '';
+    const botonesDocumentosURL = {
+        normaTrabajador: document.getElementById('btnNormasTrabajadores'),
+        normaConvivencia: document.getElementById('btnNormasConvivencia'),
+        rif: document.getElementById('btnConvivenciaLink'),
+        acta: document.getElementById('btnActaConstitutiva')
+    };
+
+    function normalizarUrlHttp(valor) {
+        const limpio = String(valor || '').trim();
+        if (!limpio) return '';
+
+        try {
+            const url = new URL(limpio);
+            if (!['http:', 'https:'].includes(url.protocol)) {
+                return '';
+            }
+            return url.href;
+        } catch {
+            return '';
+        }
+    }
+
+    function aplicarURLsEnMenu(urls) {
+        Object.entries(botonesDocumentosURL).forEach(([clave, boton]) => {
+            if (!boton) return;
+
+            const urlValida = normalizarUrlHttp(urls[clave]);
+
+            if (urlValida) {
+                boton.href = urlValida;
+                boton.target = '_blank';
+                boton.rel = 'noopener noreferrer';
+                boton.dataset.urlConfigurada = 'true';
+            } else {
+                boton.setAttribute('href', '#');
+                boton.removeAttribute('target');
+                boton.removeAttribute('rel');
+                boton.dataset.urlConfigurada = 'false';
+            }
+        });
+    }
+
+    Object.entries(botonesDocumentosURL).forEach(([clave, boton]) => {
+        if (!boton) return;
+
+        // Respetar enlaces iniciales mientras responde la consulta de BD
+        const hrefInicial = boton.getAttribute('href') || '';
+        boton.dataset.urlConfigurada = normalizarUrlHttp(hrefInicial) ? 'true' : 'false';
+
+        boton.addEventListener('click', (event) => {
+            if (boton.dataset.urlConfigurada !== 'true') {
+                event.preventDefault();
+                const nombre = nombresDocumentosURL[clave] || 'este documento';
+                showToast(`Aún no se ha configurado el enlace de ${nombre}.`);
+            }
+        });
+    });
+
+    async function obtenerURLsSupabase() {
+        const conexion = window.CanaimaSupabase;
+        if (!conexion) {
+            throw new Error('No se inicializó la conexión con Supabase.');
+        }
+
+        let registros = null;
+
+        if (conexion.cliente) {
+            const { data, error } = await conexion.cliente
+                .from(SUPABASE_TABLA_URLS)
+                .select('clave, url');
+
+            if (error) {
+                throw new Error(error.message || 'Error al consultar las URLs en Supabase.');
+            }
+            registros = data;
+        } else {
+            registros = await conexion.restRequest(`${SUPABASE_TABLA_URLS}?select=clave,url`);
+        }
+
+        const urls = {};
+        if (Array.isArray(registros)) {
+            registros.forEach((fila) => {
+                if (fila && fila.clave) {
+                    urls[fila.clave] = fila.url || '';
                 }
             });
+        }
+
+        return urls;
+    }
+
+    async function guardarURLsSupabase(nuevasURLs) {
+        const conexion = window.CanaimaSupabase;
+        if (!conexion) {
+            throw new Error('No se inicializó la conexión con Supabase.');
+        }
+
+        const filas = Object.keys(camposURL).map((clave) => ({
+            clave,
+            nombre: nombresDocumentosURL[clave] || clave,
+            url: nuevasURLs[clave] || '',
+            updated_at: new Date().toISOString()
+        }));
+
+        if (conexion.cliente) {
+            const { data, error } = await conexion.cliente
+                .from(SUPABASE_TABLA_URLS)
+                .upsert(filas, { onConflict: 'clave' })
+                .select('clave, url');
+
+            if (error) {
+                throw new Error(error.message || 'Error al guardar las URLs en Supabase.');
+            }
+
+            if (!Array.isArray(data) || data.length === 0) {
+                throw new Error('La base de datos no confirmó el guardado de las URLs.');
+            }
+
+            return data;
+        }
+
+        const datos = await conexion.restRequest(`${SUPABASE_TABLA_URLS}?on_conflict=clave`, {
+            method: 'POST',
+            headers: {
+                Prefer: 'resolution=merge-duplicates,return=representation'
+            },
+            body: filas
+        });
+
+        if (!Array.isArray(datos) || datos.length === 0) {
+            throw new Error('La base de datos no confirmó el guardado de las URLs.');
+        }
+
+        return datos;
+    }
+
+    let urlsOriginales = {
+        normaTrabajador: '',
+        normaConvivencia: '',
+        rif: '',
+        acta: ''
+    };
+
+    function validarCampoURL(campo, mostrarAviso = false) {
+        if (!campo) return true;
+
+        const valor = campo.value.trim();
+        let mensajeError = campo.parentElement?.querySelector('.url-field-error');
+
+        if (!mensajeError && campo.parentElement) {
+            mensajeError = document.createElement('small');
+            mensajeError.className = 'url-field-error';
+            mensajeError.setAttribute('role', 'alert');
+            mensajeError.hidden = true;
+            campo.parentElement.appendChild(mensajeError);
+        }
+
+        if (valor === '') {
+            campo.classList.remove('is-invalid');
+            campo.removeAttribute('aria-invalid');
+            if (mensajeError) {
+                mensajeError.textContent = '';
+                mensajeError.hidden = true;
+            }
+            return true;
+        }
+
+        const urlValida = normalizarUrlHttp(valor);
+        if (!urlValida) {
+            campo.classList.add('is-invalid');
+            campo.setAttribute('aria-invalid', 'true');
+            if (mensajeError && (mostrarAviso || document.activeElement !== campo)) {
+                mensajeError.textContent = 'Introduce una URL válida que comience con https:// o http://';
+                mensajeError.hidden = false;
+            }
+            return false;
+        }
+
+        campo.classList.remove('is-invalid');
+        campo.removeAttribute('aria-invalid');
+        if (mensajeError) {
+            mensajeError.textContent = '';
+            mensajeError.hidden = true;
+        }
+        return true;
+    }
+
+    function capturarURLsActuales() {
+        const estado = {};
+        Object.entries(camposURL).forEach(([clave, campo]) => {
+            estado[clave] = campo ? campo.value.trim() : '';
+        });
+        return estado;
+    }
+
+    function hayCambiosUrlSinGuardar() {
+        if (!urlModalBackdrop || !urlModalBackdrop.classList.contains('active')) {
+            return false;
+        }
+
+        return Object.entries(camposURL).some(([clave, campo]) => {
+            if (!campo) return false;
+            return campo.value.trim() !== (urlsOriginales[clave] || '');
+        });
+    }
+
+    Object.values(camposURL).forEach((campo) => {
+        if (!campo) return;
+
+        campo.addEventListener('input', () => {
+            validarCampoURL(campo, false);
+        });
+
+        campo.addEventListener('blur', () => {
+            validarCampoURL(campo, true);
+        });
+    });
+
+    // Cargar direcciones guardadas desde Supabase
+    async function cargarURLs() {
+        try {
+            const urls = await obtenerURLsSupabase();
+
+            Object.keys(camposURL).forEach((clave) => {
+                if (camposURL[clave]) {
+                    camposURL[clave].value = urls[clave] || '';
+                    validarCampoURL(camposURL[clave], false);
+                }
+            });
+
+            urlsOriginales = capturarURLsActuales();
+            aplicarURLsEnMenu(urls);
         } catch (error) {
-            console.error('Error al cargar las URL:', error);
+            console.error('Error al cargar las URL desde Supabase:', error);
         }
     }
 
     // Abrir ventana
-    function abrirVentanaUrl() {
-        cargarURLs();
+    async function abrirVentanaUrl() {
+        await cargarURLs();
+        urlsOriginales = capturarURLsActuales();
+        Object.values(camposURL).forEach((campo) => validarCampoURL(campo, false));
         urlModalBackdrop.classList.add('active');
         document.body.style.overflow = 'hidden';
     }
 
     // Cerrar ventana
-    function cerrarVentanaUrl() {
+    function cerrarVentanaUrl(forzar = false) {
+        if (!forzar && hayCambiosUrlSinGuardar()) {
+            const confirmar = confirm(
+                'Tienes cambios sin guardar en las URLs.\n\n¿Estás seguro de que deseas cerrar y perder los cambios?'
+            );
+
+            if (!confirmar) {
+                return false;
+            }
+        }
+
         urlModalBackdrop.classList.remove('active');
         document.body.style.overflow = '';
+        return true;
     }
 
     // Eventos de apertura y cierre
     editUrlBtn?.addEventListener('click', abrirVentanaUrl);
-    closeUrlModal?.addEventListener('click', cerrarVentanaUrl);
-    cancelUrlModal?.addEventListener('click', cerrarVentanaUrl);
+    closeUrlModal?.addEventListener('click', () => cerrarVentanaUrl(false));
+    cancelUrlModal?.addEventListener('click', () => cerrarVentanaUrl(false));
 
     urlModalBackdrop?.addEventListener('click', (event) => {
         if (event.target === urlModalBackdrop) {
-            cerrarVentanaUrl();
+            cerrarVentanaUrl(false);
         }
     });
 
@@ -635,40 +885,70 @@ document.addEventListener('DOMContentLoaded', () => {
             event.key === 'Escape' &&
             urlModalBackdrop.classList.contains('active')
         ) {
-            cerrarVentanaUrl();
+            cerrarVentanaUrl(false);
         }
     });
 
-    // Guardar URL
-    saveUrlChanges?.addEventListener('click', () => {
+    // Advertencia al intentar cerrar la pestaña o recargar con cambios sin guardar
+    window.addEventListener('beforeunload', (event) => {
+        if (hayCambiosUrlSinGuardar()) {
+            event.preventDefault();
+            event.returnValue = '';
+        }
+    });
+
+    // Guardar URL en Supabase
+    saveUrlChanges?.addEventListener('click', async () => {
+        if (!esAdministrador) {
+            alert('No tienes permisos para realizar esta acción.');
+            return;
+        }
+
         const nuevasURLs = {};
 
         for (const [clave, campo] of Object.entries(camposURL)) {
             const valor = campo.value.trim();
 
             if (valor !== '') {
-                try {
-                    const url = new URL(valor);
+                const urlValida = normalizarUrlHttp(valor);
 
-                    if (!['http:', 'https:'].includes(url.protocol)) {
-                        throw new Error('Protocolo no permitido');
-                    }
-
-                } catch (error) {
-                    alert(`La dirección de "${campo.previousElementSibling?.textContent || clave}" no es válida.`);
+                if (!urlValida) {
+                    validarCampoURL(campo, true);
+                    const nombre = nombresDocumentosURL[clave] || clave;
+                    alert(`La dirección de "${nombre}" no es válida. Debe comenzar con https:// o http://`);
                     campo.focus();
                     return;
                 }
-            }
 
-            nuevasURLs[clave] = valor;
+                nuevasURLs[clave] = urlValida;
+            } else {
+                nuevasURLs[clave] = '';
+            }
         }
 
-        localStorage.setItem('canaimaURLs', JSON.stringify(nuevasURLs));
+        if (!hayCambiosUrlSinGuardar()) {
+            alert('No has realizado ningún cambio para guardar.');
+            return;
+        }
 
-        alert('Las direcciones URL se han guardado correctamente.');
+        const textoOriginal = saveUrlChanges.textContent;
+        saveUrlChanges.disabled = true;
+        saveUrlChanges.textContent = 'Guardando...';
 
-        cerrarVentanaUrl();
+        try {
+            await guardarURLsSupabase(nuevasURLs);
+            urlsOriginales = { ...nuevasURLs };
+            aplicarURLsEnMenu(nuevasURLs);
+
+            alert('Las direcciones URL se han guardado correctamente en la base de datos.');
+            cerrarVentanaUrl(true);
+        } catch (error) {
+            console.error('Error al guardar las URL en Supabase:', error);
+            alert(`No se pudieron guardar las URLs en Supabase (${error.message}).`);
+        } finally {
+            saveUrlChanges.disabled = false;
+            saveUrlChanges.textContent = textoOriginal;
+        }
     });
 
     // Cargar al iniciar

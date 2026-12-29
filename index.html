@@ -195,7 +195,7 @@
 
                 <div class="url-modal-header">
                     <div>
-                        <h2 id="urlModalTitle">EDITAR URL</h>
+                        <h2 id="urlModalTitle">EDITAR URL</h2>
                     </div>
 
                     <button type="button" id="closeUrlModal"
@@ -392,7 +392,7 @@
                     <div class="noticias-viewport normas-viewport">
                         <div class="noticias-track normas-track" id="normasTrack">
                             <!-- Card 1A: Norma del Trabajador -->
-                            <article class="character-card" id="btnNormasTrabajadores">
+                            <a href="#" class="character-card doc-link-card" id="btnNormasTrabajadores">
                                 <div class="char-thumb placeholder-thumb">
                                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                         <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
@@ -402,7 +402,7 @@
                                 <div class="char-info">
                                     <h3 class="char-name">Norma del Trabajador</h3>
                                 </div>
-                            </article>
+                            </a>
 
                             <!-- Card 1B: Fichas de vigilantes -->
                             <a href="FichasDeTrabajadores/vigilantes.html" class="character-card doc-link-card" id="btnFichasVigilantes">
@@ -455,7 +455,7 @@
                     <div class="noticias-viewport normas-viewport">
                         <div class="noticias-track normas-track" id="convivenciaTrack">
                             <!-- Card 2A: Norma de Convivencia -->
-                            <article class="character-card" id="btnNormasConvivencia">
+                            <a href="#" class="character-card doc-link-card" id="btnNormasConvivencia">
                                 <div class="char-thumb placeholder-thumb">
                                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -466,10 +466,10 @@
                                 <div class="char-info">
                                     <h3 class="char-name">Norma de Convivencia</h3>
                                 </div>
-                            </article>
+                            </a>
 
-                            <!-- Card 2B: Enlace externo (pendiente) -->
-                            <a href="https://drive.google.com/drive/folders/1ptpamtNv5s1ikB00Tw6JxDgJ1-S9UEv6" class="character-card doc-link-card" id="btnConvivenciaLink">
+                            <!-- Card 2B: RIF Residencia -->
+                            <a href="https://drive.google.com/drive/folders/1ptpamtNv5s1ikB00Tw6JxDgJ1-S9UEv6" target="_blank" rel="noopener noreferrer" class="character-card doc-link-card" id="btnConvivenciaLink">
                                 <div class="char-thumb placeholder-thumb">
                                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -545,7 +545,10 @@
     <div class="toast" id="toastMessage"></div>
 
     <script defer src="nature-leaves.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="supabase-config.js?v=2"></script>
+    <script defer src="supabase-client.js?v=4"></script>
     <script defer src="Noticias/noticias.js"></script>
-    <script defer src="menu/script.js"></script>
+    <script defer src="menu/script.js?v=2"></script>
 </body>
 </html>
