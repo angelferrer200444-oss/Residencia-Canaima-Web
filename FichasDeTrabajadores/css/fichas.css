@@ -90,9 +90,8 @@
 
 #workerAdminControls {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: stretch;
     gap: 12px;
     margin-top: 20px;
     margin-bottom: 16px;
@@ -101,6 +100,13 @@
     border: 1px solid var(--line);
     border-radius: 8px;
     background: var(--surface);
+}
+
+#workerAdminControls > div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
 }
 
 #workerAdminControls[hidden] {
@@ -118,9 +124,11 @@
 ======================================== */
 
 #workerAdminControls button {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
 
     min-height: 44px;
     padding: 11px 20px;
