@@ -516,6 +516,21 @@ function guardarNoticia(event) {
     const indiceAnterior = noticiaActual;
     let noticiaAnterior = null;
 
+    if (!modoCreacion && noticiaActual !== null && noticias[noticiaActual]) {
+        const actual = noticias[noticiaActual];
+        const sinCambios =
+            nuevaNoticia.title === (actual.title || "").trim() &&
+            nuevaNoticia.sub === (actual.sub || "").trim() &&
+            nuevaNoticia.fullTitle === (actual.fullTitle || "").trim() &&
+            nuevaNoticia.date === (actual.date || "").trim() &&
+            nuevaNoticia.fullText === (actual.fullText || "").trim();
+
+        if (sinCambios) {
+            alert("No has realizado ningún cambio para guardar.");
+            return;
+        }
+    }
+
     if (modoCreacion) {
         noticias.unshift(nuevaNoticia);
         noticiaActual = 0;
