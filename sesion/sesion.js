@@ -2,8 +2,6 @@
 // CONFIGURACIÓN DE SUPABASE Y USUARIOS
 // ========================================
 
-const SUPABASE_TABLA_USUARIOS = "usuarios";
-
 // Limpiar cualquier registro antiguo en localStorage para garantizar uso exclusivo de BD
 try {
     localStorage.removeItem("canaimaUsuarios");
@@ -32,19 +30,18 @@ function obtenerConexionSupabase() {
     return window.CanaimaSupabase;
 }
 
-async function buscarUsuarioSupabase(usuario) {
+async function llamarRpcSupabase(nombreFuncion, parametros = {}) {
     const conexion = obtenerConexionSupabase();
 
     if (conexion.cliente) {
-        const { data, error } = await conexion.cliente
-            .from(SUPABASE_TABLA_USUARIOS)
-            .select("usuario, contrasena, rol")
-            .eq("usuario", usuario)
-            .maybeSingle();
+        const { data, error } = await conexion.cliente.rpc(
+            nombreFuncion,
+            parametros
+        );
 
         if (error) {
             const err = new Error(
-                error.message || "Error al consultar usuarios en Supabase."
+                error.message || `Error al ejecutar ${nombreFuncion} en Supabase.`
             );
             err.code = error.code;
             throw err;
@@ -53,55 +50,49 @@ async function buscarUsuarioSupabase(usuario) {
         return data;
     }
 
-    const datos = await conexion.restRequest(
-        `${SUPABASE_TABLA_USUARIOS}?usuario=eq.${encodeURIComponent(usuario)}&select=usuario,contrasena,rol&limit=1`
-    );
+    return conexion.restRequest(`rpc/${nombreFuncion}`, {
+        method: "POST",
+        body: parametros
+    });
+}
 
-    return Array.isArray(datos) && datos.length > 0 ? datos[0] : null;
+async function verificarLoginSupabase(usuario, contrasena) {
+    const data = await llamarRpcSupabase("verificar_login_canaima", {
+        p_usuario: usuario,
+        p_contrasena: contrasena
+    });
+
+    if (Array.isArray(data)) {
+        return data.length > 0 ? data[0] : null;
+    }
+
+    return data || null;
+}
+
+async function usuarioExisteSupabase(usuario) {
+    const existe = await llamarRpcSupabase("usuario_existe_canaima", {
+        p_usuario: usuario
+    });
+
+    return Boolean(existe);
 }
 
 async function crearUsuarioSupabase(cuentaNueva) {
-    const conexion = obtenerConexionSupabase();
-
-    if (conexion.cliente) {
-        const { data, error } = await conexion.cliente
-            .from(SUPABASE_TABLA_USUARIOS)
-            .insert([cuentaNueva])
-            .select("usuario, rol")
-            .single();
-
-        if (error) {
-            const err = new Error(
-                error.message || "Error al registrar usuario en Supabase."
-            );
-            err.code = error.code;
-            throw err;
-        }
-
-        if (!data || !data.usuario) {
-            throw new Error(
-                "La base de datos no confirmó el guardado del usuario."
-            );
-        }
-
-        return data;
-    }
-
-    const datos = await conexion.restRequest(SUPABASE_TABLA_USUARIOS, {
-        method: "POST",
-        headers: {
-            Prefer: "return=representation"
-        },
-        body: cuentaNueva
+    const data = await llamarRpcSupabase("registrar_usuario_canaima", {
+        p_usuario: cuentaNueva.usuario,
+        p_contrasena: cuentaNueva.contrasena,
+        p_rol: cuentaNueva.rol || "administrador"
     });
 
-    if (!Array.isArray(datos) || !datos[0]?.usuario) {
+    const creado = Array.isArray(data) ? data[0] : data;
+
+    if (!creado || !creado.usuario) {
         throw new Error(
             "La base de datos no confirmó el guardado del usuario."
         );
     }
 
-    return datos[0];
+    return creado;
 }
 
 
@@ -308,17 +299,25 @@ formulario.addEventListener("submit", async (e) => {
     let errorSupabase = null;
 
     try {
-        const usuarioRemoto = await buscarUsuarioSupabase(usuarioIngresado);
+        const usuarioRemoto = await verificarLoginSupabase(
+            usuarioIngresado,
+            contrasenaIngresada
+        );
 
         if (usuarioRemoto) {
-            if (usuarioRemoto.contrasena === contrasenaIngresada) {
-                usuarioEncontrado = usuarioRemoto;
-            }
+            usuarioEncontrado = usuarioRemoto;
         } else {
-            usuarioEncontrado = usuariosPredeterminados.find((u) => (
+            const respaldoLocal = usuariosPredeterminados.find((u) => (
                 u.usuario === usuarioIngresado &&
                 u.contrasena === contrasenaIngresada
             )) || null;
+
+            if (respaldoLocal) {
+                const existeEnBd = await usuarioExisteSupabase(usuarioIngresado);
+                if (!existeEnBd) {
+                    usuarioEncontrado = respaldoLocal;
+                }
+            }
         }
     } catch (error) {
         console.error("Error al consultar Supabase:", error);
@@ -582,8 +581,7 @@ formularioRegistro.addEventListener("submit", async (e) => {
 
     if (!usuarioExiste) {
         try {
-            const usuarioRemoto = await buscarUsuarioSupabase(usuario);
-            usuarioExiste = Boolean(usuarioRemoto);
+            usuarioExiste = await usuarioExisteSupabase(usuario);
         } catch (error) {
             console.error("Error al verificar usuario en Supabase:", error);
 
