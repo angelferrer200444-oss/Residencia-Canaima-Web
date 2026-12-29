@@ -1,8 +1,15 @@
 // ========================================
-// CONFIGURACIÓN DE USUARIOS
+// CONFIGURACIÓN DE SUPABASE Y USUARIOS
 // ========================================
 
-const USUARIOS_KEY = "canaimaUsuarios";
+const SUPABASE_TABLA_USUARIOS = "usuarios";
+
+// Limpiar cualquier registro antiguo en localStorage para garantizar uso exclusivo de BD
+try {
+    localStorage.removeItem("canaimaUsuarios");
+} catch {
+    // Ignorar si localStorage no está disponible
+}
 
 const usuariosPredeterminados = [
     {
@@ -17,25 +24,85 @@ const usuariosPredeterminados = [
     }
 ];
 
-// Cargar usuarios guardados
-function cargarUsuarios() {
-    try {
-        const guardados = JSON.parse(
-            localStorage.getItem(USUARIOS_KEY)
-        );
-
-        if (Array.isArray(guardados)) {
-            return [...usuariosPredeterminados, ...guardados];
-        }
-
-    } catch (error) {
-        console.error("Error al cargar usuarios:", error);
+function obtenerConexionSupabase() {
+    if (!window.CanaimaSupabase) {
+        throw new Error("No se inicializó la conexión con Supabase.");
     }
 
-    return [...usuariosPredeterminados];
+    return window.CanaimaSupabase;
 }
 
-let usuarios = cargarUsuarios();
+async function buscarUsuarioSupabase(usuario) {
+    const conexion = obtenerConexionSupabase();
+
+    if (conexion.cliente) {
+        const { data, error } = await conexion.cliente
+            .from(SUPABASE_TABLA_USUARIOS)
+            .select("usuario, contrasena, rol")
+            .eq("usuario", usuario)
+            .maybeSingle();
+
+        if (error) {
+            const err = new Error(
+                error.message || "Error al consultar usuarios en Supabase."
+            );
+            err.code = error.code;
+            throw err;
+        }
+
+        return data;
+    }
+
+    const datos = await conexion.restRequest(
+        `${SUPABASE_TABLA_USUARIOS}?usuario=eq.${encodeURIComponent(usuario)}&select=usuario,contrasena,rol&limit=1`
+    );
+
+    return Array.isArray(datos) && datos.length > 0 ? datos[0] : null;
+}
+
+async function crearUsuarioSupabase(cuentaNueva) {
+    const conexion = obtenerConexionSupabase();
+
+    if (conexion.cliente) {
+        const { data, error } = await conexion.cliente
+            .from(SUPABASE_TABLA_USUARIOS)
+            .insert([cuentaNueva])
+            .select("usuario, rol")
+            .single();
+
+        if (error) {
+            const err = new Error(
+                error.message || "Error al registrar usuario en Supabase."
+            );
+            err.code = error.code;
+            throw err;
+        }
+
+        if (!data || !data.usuario) {
+            throw new Error(
+                "La base de datos no confirmó el guardado del usuario."
+            );
+        }
+
+        return data;
+    }
+
+    const datos = await conexion.restRequest(SUPABASE_TABLA_USUARIOS, {
+        method: "POST",
+        headers: {
+            Prefer: "return=representation"
+        },
+        body: cuentaNueva
+    });
+
+    if (!Array.isArray(datos) || !datos[0]?.usuario) {
+        throw new Error(
+            "La base de datos no confirmó el guardado del usuario."
+        );
+    }
+
+    return datos[0];
+}
 
 
 // ========================================
@@ -59,6 +126,7 @@ const nuevaContrasena = document.getElementById("nuevaContrasena");
 const confirmarContrasena = document.getElementById("confirmarContrasena");
 
 const mensajeRegistro = document.getElementById("registerMensaje");
+const botonRegistro = document.getElementById("registerButton");
 
 const botonMostrarNueva = document.getElementById("toggleNewPassword");
 
@@ -92,6 +160,13 @@ function esAdministradorActivo() {
 // CAMBIAR ENTRE FORMULARIOS
 // ========================================
 
+function restaurarBotonRegistro() {
+    if (!botonRegistro) return;
+
+    botonRegistro.disabled = false;
+    botonRegistro.textContent = "Crear cuenta";
+}
+
 function mostrarFormularioRegistro() {
 
     formulario.hidden = true;
@@ -102,6 +177,7 @@ function mostrarFormularioRegistro() {
     mensajeRegistro.textContent = "";
     mensajeRegistro.className = "mensaje";
 
+    restaurarBotonRegistro();
     actualizarRequisitos();
 
 }
@@ -204,7 +280,7 @@ configurarVisibilidad(botonMostrarNueva, nuevaContrasena);
 // INICIO DE SESIÓN
 // ========================================
 
-formulario.addEventListener("submit", (e) => {
+formulario.addEventListener("submit", async (e) => {
 
     e.preventDefault();
 
@@ -225,22 +301,44 @@ formulario.addEventListener("submit", (e) => {
         return;
     }
 
-    // Recargar usuarios por si hubo un registro reciente
-    usuarios = cargarUsuarios();
+    botonLogin.disabled = true;
+    botonLogin.textContent = "Verificando...";
 
-    const usuarioEncontrado = usuarios.find((u) => {
+    let usuarioEncontrado = null;
+    let errorSupabase = null;
 
-        return (
+    try {
+        const usuarioRemoto = await buscarUsuarioSupabase(usuarioIngresado);
+
+        if (usuarioRemoto) {
+            if (usuarioRemoto.contrasena === contrasenaIngresada) {
+                usuarioEncontrado = usuarioRemoto;
+            }
+        } else {
+            usuarioEncontrado = usuariosPredeterminados.find((u) => (
+                u.usuario === usuarioIngresado &&
+                u.contrasena === contrasenaIngresada
+            )) || null;
+        }
+    } catch (error) {
+        console.error("Error al consultar Supabase:", error);
+        errorSupabase = error;
+
+        usuarioEncontrado = usuariosPredeterminados.find((u) => (
             u.usuario === usuarioIngresado &&
             u.contrasena === contrasenaIngresada
-        );
-
-    });
+        )) || null;
+    }
 
     if (!usuarioEncontrado) {
 
+        botonLogin.disabled = false;
+        botonLogin.textContent = "Iniciar sesión";
+
         mostrarMensaje(
-            "Usuario o contraseña incorrectos.",
+            errorSupabase
+                ? `No se pudo conectar con Supabase (${errorSupabase.message}).`
+                : "Usuario o contraseña incorrectos.",
             "error"
         );
 
@@ -359,7 +457,7 @@ nuevaContrasena.addEventListener("input", actualizarRequisitos);
 // REGISTRAR NUEVO USUARIO
 // ========================================
 
-formularioRegistro.addEventListener("submit", (e) => {
+formularioRegistro.addEventListener("submit", async (e) => {
 
     e.preventDefault();
 
@@ -437,28 +535,6 @@ formularioRegistro.addEventListener("submit", (e) => {
         return;
     }
 
-    // Comprobar si el usuario ya existe
-
-    usuarios = cargarUsuarios();
-
-    const usuarioExiste = usuarios.some(
-        (u) => u.usuario === usuario
-    );
-
-    if (usuarioExiste) {
-
-        mostrarMensajeRegistro(
-            "Ese nombre de usuario ya está registrado.",
-            "error"
-        );
-
-        agitarTarjeta();
-
-        nuevoUsuario.focus();
-
-        return;
-    }
-
     // Validar seguridad de contraseña
 
     const requisitos = comprobarRequisitos();
@@ -493,7 +569,51 @@ formularioRegistro.addEventListener("submit", (e) => {
         return;
     }
 
-    // Crear cuenta administrativa
+    // Comprobar si el usuario ya existe en predeterminados o en Supabase
+
+    if (botonRegistro) {
+        botonRegistro.disabled = true;
+        botonRegistro.textContent = "Creando cuenta...";
+    }
+
+    let usuarioExiste = usuariosPredeterminados.some(
+        (u) => u.usuario === usuario
+    );
+
+    if (!usuarioExiste) {
+        try {
+            const usuarioRemoto = await buscarUsuarioSupabase(usuario);
+            usuarioExiste = Boolean(usuarioRemoto);
+        } catch (error) {
+            console.error("Error al verificar usuario en Supabase:", error);
+
+            restaurarBotonRegistro();
+
+            mostrarMensajeRegistro(
+                `No se pudo conectar con Supabase (${error.message}).`,
+                "error"
+            );
+            return;
+        }
+    }
+
+    if (usuarioExiste) {
+
+        restaurarBotonRegistro();
+
+        mostrarMensajeRegistro(
+            "Ese nombre de usuario ya está registrado.",
+            "error"
+        );
+
+        agitarTarjeta();
+
+        nuevoUsuario.focus();
+
+        return;
+    }
+
+    // Crear cuenta administrativa en Supabase
 
     const cuentaNueva = {
         usuario: usuario,
@@ -503,28 +623,27 @@ formularioRegistro.addEventListener("submit", (e) => {
 
     try {
 
-        const cuentasGuardadas = JSON.parse(
-            localStorage.getItem(USUARIOS_KEY)
-        ) || [];
-
-        cuentasGuardadas.push(cuentaNueva);
-
-        localStorage.setItem(
-            USUARIOS_KEY,
-            JSON.stringify(cuentasGuardadas)
-        );
+        await crearUsuarioSupabase(cuentaNueva);
 
     } catch (error) {
 
-        console.error("Error al guardar usuario:", error);
+        console.error("Error al guardar usuario en Supabase:", error);
+
+        restaurarBotonRegistro();
+
+        const mensajeError = error?.code === "23505"
+            ? "Ese nombre de usuario ya está registrado."
+            : `No se pudo guardar el usuario en Supabase (${error.message}).`;
 
         mostrarMensajeRegistro(
-            "No se pudo guardar el usuario en este navegador.",
+            mensajeError,
             "error"
         );
 
         return;
     }
+
+    restaurarBotonRegistro();
 
     // Registro correcto
 

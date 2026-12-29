@@ -10,6 +10,7 @@ env/
 # Configuración local y secretos
 .env
 .env.*
+supabase-config.js
 
 # Archivos del sistema operativo
 .DS_Store
