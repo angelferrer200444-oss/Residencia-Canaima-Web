@@ -195,13 +195,17 @@ body.admin-gastos-active .ledger a {
     user-select: auto;
 }
 
-/* Campo de fecha */
+/* Campo de fecha con ancho dinámico según el texto */
+body.admin-gastos-active .ledger td:first-child .admin-cell-input {
+    width: 100%;
+    min-width: 7ch;
+    max-width: none;
+}
+
 body.admin-gastos-active .admin-cell-input[type="date"] {
-    width: 145px;
-    min-width: 145px;
-    max-width: 145px;
-    padding: 5px 2px;
-    font-size: 12px;
+    width: auto;
+    min-width: 7ch;
+    max-width: none;
 }
 
 /* Descripción con altura automática */
@@ -210,9 +214,9 @@ body.admin-gastos-active .ledger td:nth-child(2) textarea.admin-cell-input {
     width: 100%;
     min-width: 180px;
     max-width: 100%;
-    min-height: 52px;
+    min-height: 0;
     height: auto;
-    padding: 7px;
+    padding: 9px 10px;
     box-sizing: border-box;
     font-family: inherit;
     font-size: inherit;

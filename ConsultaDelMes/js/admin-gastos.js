@@ -53,7 +53,7 @@
         );
 
         if (esDescripcion) {
-            input.rows = 2;
+            input.rows = 1;
 
             // Ajustar altura automáticamente según el texto.
             const ajustarAltura = () => {
@@ -135,6 +135,13 @@
                 configuracion.indiceNumericoInicial === undefined
                     ? 2
                     : configuracion.indiceNumericoInicial;
+
+            if (indiceDato === 0) {
+                ajustarAnchoNumero(input, 7);
+                input.addEventListener("input", () => {
+                    ajustarAnchoNumero(input, 7);
+                });
+            }
 
             if (
                 configuracion.tieneNumeros &&
