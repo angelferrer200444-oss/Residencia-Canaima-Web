@@ -2,12 +2,17 @@
 // CONFIGURACIÓN DE SUPABASE Y USUARIOS
 // ========================================
 
-// Limpiar cualquier registro antiguo en localStorage para garantizar uso exclusivo de BD
+// Limpiar cualquier registro antiguo en localStorage
 try {
     localStorage.removeItem("canaimaUsuarios");
 } catch {
     // Ignorar si localStorage no está disponible
 }
+
+
+// ========================================
+// CUENTA DE EMERGENCIA
+// ========================================
 
 function obtenerConfigEmergencia() {
     return (
@@ -35,11 +40,16 @@ function bytesAHex(buffer) {
 }
 
 function compararTextoConstante(a, b) {
-    if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) {
+    if (
+        typeof a !== "string" ||
+        typeof b !== "string" ||
+        a.length !== b.length
+    ) {
         return false;
     }
 
     let diff = 0;
+
     for (let i = 0; i < a.length; i++) {
         diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
     }
@@ -55,6 +65,7 @@ async function derivarHashEmergencia(texto, saltHex, iterations) {
     }
 
     const encoder = new TextEncoder();
+
     const claveBase = await window.crypto.subtle.importKey(
         "raw",
         encoder.encode(texto),
@@ -79,9 +90,11 @@ async function derivarHashEmergencia(texto, saltHex, iterations) {
 
 async function esUsuarioEmergencia(usuario) {
     const emergency = obtenerConfigEmergencia();
+
     if (!emergency) return false;
 
     const normalizado = String(usuario || "").trim().toLowerCase();
+
     if (!normalizado) return false;
 
     if (emergency.userHash && emergency.userSalt) {
@@ -90,6 +103,7 @@ async function esUsuarioEmergencia(usuario) {
             emergency.userSalt,
             emergency.iterations
         );
+
         return compararTextoConstante(hash, emergency.userHash);
     }
 
@@ -105,9 +119,11 @@ async function esUsuarioEmergencia(usuario) {
 
 async function verificarCredencialesEmergencia(usuario, contrasena) {
     const emergency = obtenerConfigEmergencia();
+
     if (!emergency) return null;
 
     const coincideUsuario = await esUsuarioEmergencia(usuario);
+
     if (!coincideUsuario) return null;
 
     let coincideContrasena = false;
@@ -118,7 +134,12 @@ async function verificarCredencialesEmergencia(usuario, contrasena) {
             emergency.passSalt,
             emergency.iterations
         );
-        coincideContrasena = compararTextoConstante(hash, emergency.passHash);
+
+        coincideContrasena = compararTextoConstante(
+            hash,
+            emergency.passHash
+        );
+
     } else if (typeof emergency.contrasena === "string") {
         coincideContrasena = compararTextoConstante(
             String(contrasena || ""),
@@ -133,6 +154,11 @@ async function verificarCredencialesEmergencia(usuario, contrasena) {
         rol: "administrador"
     };
 }
+
+
+// ========================================
+// CONEXIÓN CON SUPABASE
+// ========================================
 
 function obtenerConexionSupabase() {
     if (!window.CanaimaSupabase) {
@@ -155,7 +181,9 @@ async function llamarRpcSupabase(nombreFuncion, parametros = {}) {
             const err = new Error(
                 error.message || `Error al ejecutar ${nombreFuncion} en Supabase.`
             );
+
             err.code = error.code;
+
             throw err;
         }
 
@@ -209,6 +237,113 @@ async function crearUsuarioSupabase(cuentaNueva) {
 
 
 // ========================================
+// GESTIÓN DE SESIONES ADMINISTRATIVAS
+// ========================================
+
+async function llamarFuncionSesionAdmin(datos) {
+    const conexion = obtenerConexionSupabase();
+
+    if (!conexion.url || !conexion.key) {
+        throw new Error("La configuración de Supabase está incompleta.");
+    }
+
+    const url = `${conexion.url.replace(/\/+$/, "")}/functions/v1/gestionar-sesion-admin`;
+
+    console.log("[sesion-admin] Enviando:", {
+        url,
+        accion: datos.accion,
+        usuario: datos.usuario,
+        tieneToken: Boolean(datos.token)
+    });
+
+    const respuesta = await fetch(url, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "apikey": conexion.key,
+            // 🔑 CLAVE: sin este header, el gateway de Supabase
+            // rechaza la petición antes de ejecutar la Edge Function.
+            "Authorization": `Bearer ${conexion.key}`
+        },
+        body: JSON.stringify(datos)
+    });
+
+    console.log("[sesion-admin] Respuesta HTTP:", respuesta.status);
+
+    let resultado;
+
+    try {
+        resultado = await respuesta.json();
+    } catch {
+        throw new Error(
+            `Supabase devolvió una respuesta no válida (HTTP ${respuesta.status}).`
+        );
+    }
+
+    console.log("[sesion-admin] Cuerpo:", resultado);
+
+    if (!respuesta.ok || !resultado.exito) {
+        throw new Error(
+            resultado.error ||
+            `No se pudo gestionar la sesión administrativa (HTTP ${respuesta.status}).`
+        );
+    }
+
+    return resultado;
+}
+
+
+// ========================================
+// ELIMINAR CUENTA ADMINISTRATIVA
+// ========================================
+
+async function eliminarCuentaAdministrador(contrasena) {
+    let sesion;
+
+    try {
+        sesion = JSON.parse(
+            sessionStorage.getItem("canaimaSesion") || "null"
+        );
+    } catch {
+        throw new Error("No se pudo leer la sesión administrativa.");
+    }
+
+    if (!sesion || sesion.rol !== "administrador") {
+        throw new Error("No hay una sesión administrativa activa.");
+    }
+
+    if (sesion.tipoCuenta === "emergencia" || !sesion.token) {
+        throw new Error(
+            "La cuenta de emergencia no puede eliminarse desde aquí."
+        );
+    }
+
+    if (!contrasena) {
+        throw new Error("Debes introducir tu contraseña.");
+    }
+
+    const resultado = await llamarFuncionSesionAdmin({
+        accion: "eliminar",
+        usuario: sesion.usuario,
+        contrasena: contrasena,
+        token: sesion.token
+    });
+
+    if (resultado.exito) {
+        sessionStorage.removeItem("canaimaSesion");
+
+        window.location.href = "../index.html";
+    }
+
+    return resultado;
+}
+
+
+// Exponer la función para conectarla desde la interfaz de perfil.
+window.eliminarCuentaAdministrador = eliminarCuentaAdministrador;
+
+
+// ========================================
 // ELEMENTOS HTML
 // ========================================
 
@@ -244,7 +379,6 @@ const tarjetaLogin = document.querySelector(".login-card");
 // ========================================
 
 function esAdministradorActivo() {
-
     try {
         const sesion = JSON.parse(
             sessionStorage.getItem("canaimaSesion")
@@ -252,10 +386,9 @@ function esAdministradorActivo() {
 
         return sesion && sesion.rol === "administrador";
 
-    } catch (error) {
+    } catch {
         return false;
     }
-
 }
 
 
@@ -271,7 +404,6 @@ function restaurarBotonRegistro() {
 }
 
 function mostrarFormularioRegistro() {
-
     formulario.hidden = true;
     formularioRegistro.hidden = false;
 
@@ -281,12 +413,11 @@ function mostrarFormularioRegistro() {
     mensajeRegistro.className = "mensaje";
 
     restaurarBotonRegistro();
-    actualizarRequisitos();
 
+    actualizarRequisitos();
 }
 
 function mostrarFormularioLogin() {
-
     formularioRegistro.hidden = true;
     formulario.hidden = false;
 
@@ -297,7 +428,6 @@ function mostrarFormularioLogin() {
 
     botonLogin.disabled = false;
     botonLogin.textContent = "Iniciar sesión";
-
 }
 
 
@@ -310,7 +440,6 @@ const parametros = new URLSearchParams(window.location.search);
 const modoRegistro = parametros.get("modo") === "registro";
 
 if (modoRegistro) {
-
     if (esAdministradorActivo()) {
         mostrarFormularioRegistro();
     } else {
@@ -321,27 +450,20 @@ if (modoRegistro) {
             "error"
         );
     }
-
 }
 
-botonMostrarRegistro?.addEventListener(
-    "click",
-    () => {
+botonMostrarRegistro?.addEventListener("click", () => {
+    if (!esAdministradorActivo()) {
+        mostrarMensaje(
+            "Solo un administrador puede registrar usuarios.",
+            "error"
+        );
 
-        if (!esAdministradorActivo()) {
-
-            mostrarMensaje(
-                "Solo un administrador puede registrar usuarios.",
-                "error"
-            );
-
-            return;
-        }
-
-        mostrarFormularioRegistro();
-
+        return;
     }
-);
+
+    mostrarFormularioRegistro();
+});
 
 botonMostrarLogin?.addEventListener(
     "click",
@@ -354,11 +476,9 @@ botonMostrarLogin?.addEventListener(
 // ========================================
 
 function configurarVisibilidad(boton, campo) {
-
     if (!boton || !campo) return;
 
     boton.addEventListener("click", () => {
-
         const estaOculta = campo.type === "password";
 
         campo.type = estaOculta ? "text" : "password";
@@ -369,9 +489,7 @@ function configurarVisibilidad(boton, campo) {
             "aria-label",
             estaOculta ? "Ocultar contraseña" : "Mostrar contraseña"
         );
-
     });
-
 }
 
 configurarVisibilidad(botonMostrar, campoContrasena);
@@ -384,7 +502,6 @@ configurarVisibilidad(botonMostrarNueva, nuevaContrasena);
 // ========================================
 
 formulario.addEventListener("submit", async (e) => {
-
     e.preventDefault();
 
     const usuarioIngresado = campoUsuario.value.trim().toLowerCase();
@@ -393,7 +510,6 @@ formulario.addEventListener("submit", async (e) => {
     mostrarMensaje("", "");
 
     if (!usuarioIngresado || !contrasenaIngresada) {
-
         mostrarMensaje(
             "Debes completar todos los campos.",
             "error"
@@ -409,6 +525,7 @@ formulario.addEventListener("submit", async (e) => {
 
     let usuarioEncontrado = null;
     let errorSupabase = null;
+    let esEmergencia = false;
 
     try {
         const usuarioRemoto = await verificarLoginSupabase(
@@ -419,8 +536,10 @@ formulario.addEventListener("submit", async (e) => {
         if (usuarioRemoto) {
             usuarioEncontrado = usuarioRemoto;
         }
+
     } catch (error) {
         console.error("Error al consultar Supabase:", error);
+
         errorSupabase = error;
     }
 
@@ -430,8 +549,17 @@ formulario.addEventListener("submit", async (e) => {
                 usuarioIngresado,
                 contrasenaIngresada
             );
+
+            if (usuarioEncontrado) {
+                esEmergencia = true;
+            }
+
         } catch (error) {
-            console.error("Error al validar usuario de emergencia:", error);
+            console.error(
+                "Error al validar usuario de emergencia:",
+                error
+            );
+
             if (!errorSupabase) {
                 errorSupabase = error;
             }
@@ -439,7 +567,6 @@ formulario.addEventListener("submit", async (e) => {
     }
 
     if (!usuarioEncontrado) {
-
         botonLogin.disabled = false;
         botonLogin.textContent = "Iniciar sesión";
 
@@ -458,9 +585,50 @@ formulario.addEventListener("submit", async (e) => {
         return;
     }
 
+    // Crear sesión segura para cuentas almacenadas en Supabase.
+    let tokenSesion = null;
+
+    if (!esEmergencia) {
+        try {
+            const resultadoSesion = await llamarFuncionSesionAdmin({
+                accion: "crear",
+                usuario: usuarioIngresado,
+                contrasena: contrasenaIngresada
+            });
+
+            tokenSesion = resultadoSesion.token;
+
+            if (!tokenSesion) {
+                throw new Error(
+                    "Supabase no devolvió el token de sesión."
+                );
+            }
+
+        } catch (error) {
+            console.error(
+                "Error al crear sesión administrativa:",
+                error
+            );
+
+            botonLogin.disabled = false;
+            botonLogin.textContent = "Iniciar sesión";
+
+            mostrarMensaje(
+                `No se pudo iniciar la sesión segura (${error.message}).`,
+                "error"
+            );
+
+            agitarTarjeta();
+
+            return;
+        }
+    }
+
     const sesion = {
         usuario: usuarioEncontrado.usuario,
-        rol: usuarioEncontrado.rol
+        rol: usuarioEncontrado.rol,
+        token: tokenSesion,
+        tipoCuenta: esEmergencia ? "emergencia" : "supabase"
     };
 
     sessionStorage.setItem(
@@ -479,7 +647,6 @@ formulario.addEventListener("submit", async (e) => {
     setTimeout(() => {
         window.location.href = "../index.html";
     }, 800);
-
 });
 
 
@@ -488,12 +655,10 @@ formulario.addEventListener("submit", async (e) => {
 // ========================================
 
 function comprobarRequisitos() {
-
     const usuario = nuevoUsuario.value.trim().toLowerCase();
     const contrasena = nuevaContrasena.value;
 
     return {
-
         longitud: contrasena.length >= 12,
 
         mayuscula: /[A-Z]/.test(contrasena),
@@ -506,9 +671,7 @@ function comprobarRequisitos() {
 
         usuario: usuario.length > 0 &&
             !contrasena.toLowerCase().includes(usuario)
-
     };
-
 }
 
 
@@ -517,11 +680,9 @@ function comprobarRequisitos() {
 // ========================================
 
 function actualizarRequisitos() {
-
     const requisitos = comprobarRequisitos();
 
     const indicadores = {
-
         longitud: document.getElementById("ruleLength"),
 
         mayuscula: document.getElementById("ruleUpper"),
@@ -533,11 +694,9 @@ function actualizarRequisitos() {
         especial: document.getElementById("ruleSpecial"),
 
         usuario: document.getElementById("ruleUsername")
-
     };
 
     for (const [clave, elemento] of Object.entries(indicadores)) {
-
         if (!elemento) continue;
 
         const cumplido = requisitos[clave];
@@ -552,12 +711,11 @@ function actualizarRequisitos() {
         elemento.textContent = cumplido
             ? `✓ ${textoOriginal}`
             : `○ ${textoOriginal}`;
-
     }
-
 }
 
 nuevoUsuario.addEventListener("input", actualizarRequisitos);
+
 nuevaContrasena.addEventListener("input", actualizarRequisitos);
 
 
@@ -566,16 +724,13 @@ nuevaContrasena.addEventListener("input", actualizarRequisitos);
 // ========================================
 
 formularioRegistro.addEventListener("submit", async (e) => {
-
     e.preventDefault();
 
     mensajeRegistro.textContent = "";
     mensajeRegistro.className = "mensaje";
 
-    // Comprobar permisos administrativos
-
+    // Comprobar permisos administrativos.
     if (!esAdministradorActivo()) {
-
         mostrarMensajeRegistro(
             "No tienes autorización para crear usuarios.",
             "error"
@@ -594,15 +749,13 @@ formularioRegistro.addEventListener("submit", async (e) => {
 
     const contrasenaConfirmada = confirmarContrasena.value;
 
-    // Comprobar campos vacíos
-
+    // Comprobar campos vacíos.
     if (
         !usuario ||
         !usuarioConfirmado ||
         !contrasena ||
         !contrasenaConfirmada
     ) {
-
         mostrarMensajeRegistro(
             "Debes completar todos los campos.",
             "error"
@@ -613,10 +766,8 @@ formularioRegistro.addEventListener("submit", async (e) => {
         return;
     }
 
-    // Validar formato del nombre de usuario
-
+    // Validar formato del nombre de usuario.
     if (!/^[a-z0-9_-]{4,30}$/.test(usuario)) {
-
         mostrarMensajeRegistro(
             "El usuario debe tener entre 4 y 30 caracteres. Solo se permiten letras, números, guiones y guiones bajos.",
             "error"
@@ -627,10 +778,8 @@ formularioRegistro.addEventListener("submit", async (e) => {
         return;
     }
 
-    // Confirmar nombre de usuario
-
+    // Confirmar nombre de usuario.
     if (usuario !== usuarioConfirmado) {
-
         mostrarMensajeRegistro(
             "Los nombres de usuario no coinciden.",
             "error"
@@ -643,14 +792,12 @@ formularioRegistro.addEventListener("submit", async (e) => {
         return;
     }
 
-    // Validar seguridad de contraseña
-
+    // Validar seguridad de contraseña.
     const requisitos = comprobarRequisitos();
 
     const todosCumplidos = Object.values(requisitos).every(Boolean);
 
     if (!todosCumplidos) {
-
         mostrarMensajeRegistro(
             "La contraseña no cumple todos los requisitos de seguridad.",
             "error"
@@ -661,10 +808,8 @@ formularioRegistro.addEventListener("submit", async (e) => {
         return;
     }
 
-    // Confirmar contraseña
-
+    // Confirmar contraseña.
     if (contrasena !== contrasenaConfirmada) {
-
         mostrarMensajeRegistro(
             "Las contraseñas no coinciden.",
             "error"
@@ -677,8 +822,7 @@ formularioRegistro.addEventListener("submit", async (e) => {
         return;
     }
 
-    // Comprobar si el usuario ya existe en la cuenta de emergencia o en Supabase
-
+    // Comprobar si el usuario ya existe.
     if (botonRegistro) {
         botonRegistro.disabled = true;
         botonRegistro.textContent = "Creando cuenta...";
@@ -688,15 +832,23 @@ formularioRegistro.addEventListener("submit", async (e) => {
 
     try {
         usuarioExiste = await esUsuarioEmergencia(usuario);
+
     } catch (error) {
-        console.error("Error al verificar cuenta de emergencia:", error);
+        console.error(
+            "Error al verificar cuenta de emergencia:",
+            error
+        );
     }
 
     if (!usuarioExiste) {
         try {
             usuarioExiste = await usuarioExisteSupabase(usuario);
+
         } catch (error) {
-            console.error("Error al verificar usuario en Supabase:", error);
+            console.error(
+                "Error al verificar usuario en Supabase:",
+                error
+            );
 
             restaurarBotonRegistro();
 
@@ -704,12 +856,12 @@ formularioRegistro.addEventListener("submit", async (e) => {
                 `No se pudo conectar con Supabase (${error.message}).`,
                 "error"
             );
+
             return;
         }
     }
 
     if (usuarioExiste) {
-
         restaurarBotonRegistro();
 
         mostrarMensajeRegistro(
@@ -724,8 +876,7 @@ formularioRegistro.addEventListener("submit", async (e) => {
         return;
     }
 
-    // Crear cuenta administrativa en Supabase
-
+    // Crear cuenta administrativa en Supabase.
     const cuentaNueva = {
         usuario: usuario,
         contrasena: contrasena,
@@ -733,12 +884,13 @@ formularioRegistro.addEventListener("submit", async (e) => {
     };
 
     try {
-
         await crearUsuarioSupabase(cuentaNueva);
 
     } catch (error) {
-
-        console.error("Error al guardar usuario en Supabase:", error);
+        console.error(
+            "Error al guardar usuario en Supabase:",
+            error
+        );
 
         restaurarBotonRegistro();
 
@@ -756,8 +908,7 @@ formularioRegistro.addEventListener("submit", async (e) => {
 
     restaurarBotonRegistro();
 
-    // Registro correcto
-
+    // Registro correcto.
     mostrarMensajeRegistro(
         "¡Usuario creado correctamente! Ya puedes iniciar sesión.",
         "exito"
@@ -767,19 +918,17 @@ formularioRegistro.addEventListener("submit", async (e) => {
 
     actualizarRequisitos();
 
-    // Preparar el formulario de inicio de sesión
-
+    // Preparar el formulario de inicio de sesión.
     campoUsuario.value = usuario;
 
     setTimeout(() => {
-
         mostrarFormularioLogin();
 
         campoUsuario.value = usuario;
+
         campoContrasena.focus();
 
     }, 1500);
-
 });
 
 
@@ -788,20 +937,19 @@ formularioRegistro.addEventListener("submit", async (e) => {
 // ========================================
 
 function mostrarMensaje(texto, tipo) {
-
     mensaje.textContent = texto;
-    mensaje.className = tipo ? `mensaje ${tipo}` : "mensaje";
 
+    mensaje.className = tipo
+        ? `mensaje ${tipo}`
+        : "mensaje";
 }
 
 function mostrarMensajeRegistro(texto, tipo) {
-
     mensajeRegistro.textContent = texto;
 
     mensajeRegistro.className = tipo
         ? `mensaje ${tipo}`
         : "mensaje";
-
 }
 
 
@@ -810,11 +958,11 @@ function mostrarMensajeRegistro(texto, tipo) {
 // ========================================
 
 function agitarTarjeta() {
+    if (!tarjetaLogin) return;
 
     tarjetaLogin.classList.remove("error-shake");
 
     void tarjetaLogin.offsetWidth;
 
     tarjetaLogin.classList.add("error-shake");
-
 }
