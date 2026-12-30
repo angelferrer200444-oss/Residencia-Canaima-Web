@@ -696,43 +696,63 @@ document.addEventListener('DOMContentLoaded', () => {
         return urls;
     }
 
-    async function guardarURLsSupabase(nuevasURLs) {
+    async function llamarFuncionSesionAdmin(datos) {
         const conexion = window.CanaimaSupabase;
-        if (!conexion) {
-            throw new Error('No se inicializó la conexión con Supabase.');
+
+        if (!conexion || !conexion.url || !conexion.key) {
+            throw new Error('La configuración de Supabase está incompleta.');
         }
 
-        const filas = Object.keys(camposURL).map((clave) => ({
-            clave,
-            nombre: nombresDocumentosURL[clave] || clave,
-            url: nuevasURLs[clave] || '',
-            updated_at: new Date().toISOString()
-        }));
+        const url = `${conexion.url.replace(/\/+$/, '')}/functions/v1/gestionar-sesion-admin`;
 
-        if (conexion.cliente) {
-            const { data, error } = await conexion.cliente
-                .from(SUPABASE_TABLA_URLS)
-                .upsert(filas, { onConflict: 'clave' })
-                .select('clave, url');
-
-            if (error) {
-                throw new Error(error.message || 'Error al guardar las URLs en Supabase.');
-            }
-
-            if (!Array.isArray(data) || data.length === 0) {
-                throw new Error('La base de datos no confirmó el guardado de las URLs.');
-            }
-
-            return data;
-        }
-
-        const datos = await conexion.restRequest(`${SUPABASE_TABLA_URLS}?on_conflict=clave`, {
+        const respuesta = await fetch(url, {
             method: 'POST',
             headers: {
-                Prefer: 'resolution=merge-duplicates,return=representation'
+                'Content-Type': 'application/json',
+                'apikey': conexion.key,
+                'Authorization': `Bearer ${conexion.key}`
             },
-            body: filas
+            body: JSON.stringify(datos)
         });
+
+        let resultado;
+
+        try {
+            resultado = await respuesta.json();
+        } catch {
+            throw new Error(`Supabase devolvió una respuesta no válida (HTTP ${respuesta.status}).`);
+        }
+
+        if (!respuesta.ok || !resultado.exito) {
+            throw new Error(
+                resultado.error ||
+                `No se pudo completar la operación (HTTP ${respuesta.status}).`
+            );
+        }
+
+        return resultado;
+    }
+
+    async function guardarURLsSupabase(nuevasURLs) {
+        let sesion;
+
+        try {
+            sesion = JSON.parse(sessionStorage.getItem('canaimaSesion') || 'null');
+        } catch {
+            sesion = null;
+        }
+
+        if (!sesion || sesion.rol !== 'administrador' || !sesion.token) {
+            throw new Error('No hay una sesión administrativa válida. Inicia sesión de nuevo.');
+        }
+
+        const resultado = await llamarFuncionSesionAdmin({
+            accion: 'actualizar_urls',
+            token: sesion.token,
+            urls: nuevasURLs
+        });
+
+        const datos = resultado.data;
 
         if (!Array.isArray(datos) || datos.length === 0) {
             throw new Error('La base de datos no confirmó el guardado de las URLs.');
